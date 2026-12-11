@@ -60,7 +60,7 @@
     <header>
       <div>
         <h1>🎤 Nối Âm Tiếng Anh</h1>
-        <p>Âm cuối → Âm đầu (vd: but → teen)</p>
+        <p>Âm cuối → Âm đầu (vd: long → goat)</p>
       </div>
       <button class="btn btn-a btn-sm" onclick="newRoundSetup()">➕ Lượt mới</button>
     </header>
@@ -142,11 +142,11 @@
 
     const cleanPhrase = s => (s || '').toLowerCase().replace(/[^a-z\s']/g, ' ').replace(/\s+/g, ' ').trim();
     const clean = s => { const m = (s||'').toLowerCase().trim().match(/[a-z]+/); return m ? m[0] : ''; };
-    const endCh = w => !w ? null : (w.endsWith('ck')?'k':w.endsWith('sh')?'s':(w.endsWith('ch')||w.endsWith('th'))?'t':w.endsWith('ng')?'n':w[w.length-1]);
-    const startCh = w => !w ? null : ((w.startsWith('kn')||w.startsWith('wr'))?w[1]:w.startsWith('ph')?'f':w[0]);
+    const endCh = w => !w ? null : w[w.length - 1];
+    const startCh = w => !w ? null : w[0];
     const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c]||'/'+c+'/'})` : 'Tự do';
 
-    const KEY = 'noi_am_gon_v5';
+    const KEY = 'noi_am_gon_v6';
     let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
     let starter = 0, timer = null, lastPracticeText = '';
     let st = { round: hist.length+1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
@@ -165,13 +165,13 @@
 
     function speakTypedOrLast() {
       const typed = cleanPhrase(document.getElementById('ansInput').value);
-      const target = typed || lastPracticeText || st.last || 'english';
+      const target = typed || lastPracticeText || st.last || 'goat';
       speakEnglish(target);
       say('warn', `🔊 Đang đọc từ/câu: <strong>${target}</strong>`);
     }
 
     function replayTargetSpeech() {
-      const target = lastPracticeText || cleanPhrase(document.getElementById('ansInput').value) || st.last || 'english';
+      const target = lastPracticeText || cleanPhrase(document.getElementById('ansInput').value) || st.last || 'goat';
       speakEnglish(target);
       say('warn', `🔊 Đang phát âm chuẩn: <strong>${target}</strong>`);
     }
@@ -251,11 +251,11 @@
     }
 
     function giveHint() {
-      const pool = st.need ? (SAMPLES[st.need] || ['teen','tiger','apple']) : ['but','sun','cat'];
+      const pool = st.need ? (SAMPLES[st.need] || ['goat','girl','apple']) : ['long','goat','sun'];
       const pick = pool.find(w => !st.used.includes(w)) || pool[0];
       lastPracticeText = pick;
       speakEnglish(pick);
-      say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong> (bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, âm cuối <strong>${labelCh(endCh(pick))}</strong>) — bấm <b>🔊 Nghe phát âm chuẩn</b> để nghe lại.`);
+      say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong> (bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, kết thúc bằng <strong>${labelCh(endCh(pick))}</strong>) — bấm <b>🔊 Nghe phát âm chuẩn</b> để nghe lại.`);
     }
 
     function checkWord(raw, src) {
@@ -282,12 +282,12 @@
 
     function badWord(p, raw, phraseToSpeak, reason) {
       p.strikes++;
-      const speakTarget = phraseToSpeak || clean(raw) || 'teen';
+      const speakTarget = phraseToSpeak || clean(raw) || 'goat';
       lastPracticeText = speakTarget;
       speakEnglish(speakTarget);
       addLog(p.name, `${raw} (sai ${p.strikes}/3)`, speakTarget, false);
 
-      const target = clean(raw) || 'teen';
+      const target = clean(raw) || 'goat';
       const sp = document.getElementById('spellBox');
       sp.className = 'msg msg-warn';
       sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>": ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ') + ` <button class="btn btn-b btn-sm" style="margin-left:6px;" onclick="speakEnglish('${speakTarget.replace(/'/g,"\\'")}')">🔊 Nghe lại</button>`;
