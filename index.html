@@ -20,9 +20,9 @@
     .tab { border: 2px solid var(--border); background: #fff; padding: 10px 6px; border-radius: 14px; font-weight: 800; cursor: pointer; }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
-    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
     .badge { width: 30px; height: 30px; border-radius: 50%; background: #fff0e2; color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
-    input[type="text"] { width: 100%; padding: 11px 13px; border-radius: 13px; border: 2px solid #e5e7eb; font-size: 1rem; }
+    input[type="text"] { flex: 1 1 200px; width: 100%; padding: 11px 13px; border-radius: 13px; border: 2px solid #e5e7eb; font-size: 1rem; }
     .btn { border: none; border-radius: 13px; padding: 11px 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-p { background: var(--primary); color: #fff; }
     .btn-s { background: var(--secondary); color: #fff; }
@@ -104,7 +104,8 @@
         </div>
 
         <div class="row">
-          <input type="text" id="ansInput" placeholder="Gõ từ hoặc câu tiếng Anh (vd: but, teen, I like apples)..." />
+          <input type="text" id="ansInput" placeholder="Gõ từ hoặc câu bé muốn nghe/kiểm tra..." />
+          <button class="btn btn-b" id="speakTypedBtn" onclick="speakTypedOrLast()">🔊 Nghe từ đang viết</button>
           <button class="btn btn-s" onclick="checkWord(document.getElementById('ansInput').value, 'Gõ từ')">Kiểm tra</button>
         </div>
 
@@ -145,7 +146,7 @@
     const startCh = w => !w ? null : ((w.startsWith('kn')||w.startsWith('wr'))?w[1]:w.startsWith('ph')?'f':w[0]);
     const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c]||'/'+c+'/'})` : 'Tự do';
 
-    const KEY = 'noi_am_gon_v4';
+    const KEY = 'noi_am_gon_v5';
     let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
     let starter = 0, timer = null, lastPracticeText = '';
     let st = { round: hist.length+1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
@@ -158,15 +159,21 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(phrase);
       utter.lang = 'en-US';
-      utter.rate = 0.88;
+      utter.rate = 0.85;
       window.speechSynthesis.speak(utter);
     }
 
-    function replayTargetSpeech() {
+    function speakTypedOrLast() {
       const typed = cleanPhrase(document.getElementById('ansInput').value);
-      const target = typed || lastPracticeText || st.last || 'teen';
+      const target = typed || lastPracticeText || st.last || 'english';
       speakEnglish(target);
-      say('warn', `🔊 Đang phát âm chuẩn tiếng Anh: <strong>${target}</strong>`);
+      say('warn', `🔊 Đang đọc từ/câu: <strong>${target}</strong>`);
+    }
+
+    function replayTargetSpeech() {
+      const target = lastPracticeText || cleanPhrase(document.getElementById('ansInput').value) || st.last || 'english';
+      speakEnglish(target);
+      say('warn', `🔊 Đang phát âm chuẩn: <strong>${target}</strong>`);
     }
 
     function renderNames(arr = ['Bé Minh', 'Bé An']) {
@@ -355,7 +362,7 @@
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const okHost = window.isSecureContext || ['localhost','127.0.0.1'].includes(location.hostname);
       if (!okHost || !SR) {
-        return say('warn', 'Trình duyệt đang chặn Micro. Bé hãy dùng ô <strong>Gõ từ/câu tiếng Anh</strong> và bấm <strong>🔊 Nghe phát âm chuẩn</strong>.');
+        return say('warn', 'Trình duyệt đang chặn Micro. Bé hãy dùng ô <strong>Gõ từ/câu</strong> và bấm <strong>🔊 Nghe từ đang viết</strong>.');
       }
       const r = new SR();
       r.lang = 'en-US';
@@ -364,7 +371,7 @@
         lastPracticeText = cleanPhrase(heard);
         checkWord(heard, 'Micro');
       };
-      r.onerror = () => say('warn', 'Chưa bật được Micro. Bé hãy gõ từ/câu vào ô nhập và bấm <strong>🔊 Nghe phát âm chuẩn</strong>.');
+      r.onerror = () => say('warn', 'Chưa bật được Micro. Bé hãy gõ từ/câu vào ô nhập và bấm <strong>🔊 Nghe từ đang viết</strong>.');
       r.start();
     }
 
