@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nối Âm Tiếng Anh — Bản Gọn Cho Bé</title>
+  <title>Nối Âm Tiếng Anh — Bản Luyện Nghe &amp; Nói</title>
   <style>
     :root {
       --bg: #fff9f0; --card: #ffffff; --primary: #ff7b29; --primary-dark: #d95a0c;
@@ -29,6 +29,7 @@
     .btn-a { background: var(--accent); color: #3b2600; }
     .btn-d { background: var(--danger); color: #fff; }
     .btn-g { background: #f3f4f6; color: var(--text); }
+    .btn-b { background: #3b82f6; color: #fff; }
     .btn-sm { padding: 8px 11px; font-size: 0.84rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -46,7 +47,7 @@
     .p-box.cur { border-color: var(--primary); background: #fff5eb; }
     .p-box.out { opacity: 0.5; text-decoration: line-through; }
     .log { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-    .log-row { padding: 8px 10px; border-radius: 11px; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .log-row { padding: 8px 10px; border-radius: 11px; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; }
     .hidden { display: none !important; }
     .note { font-size: 0.82rem; color: var(--muted); }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -103,12 +104,13 @@
         </div>
 
         <div class="row">
-          <input type="text" id="ansInput" placeholder="Gõ từ tiếng Anh (vd: but, teen, tiger)..." />
+          <input type="text" id="ansInput" placeholder="Gõ từ hoặc câu tiếng Anh (vd: but, teen, I like apples)..." />
           <button class="btn btn-s" onclick="checkWord(document.getElementById('ansInput').value, 'Gõ từ')">Kiểm tra</button>
         </div>
 
         <div class="actions">
-          <button class="btn btn-p btn-sm" id="micBtn" onclick="tryMic()">🎙️ Thử Micro (cần link https://)</button>
+          <button class="btn btn-p btn-sm" id="micBtn" onclick="tryMic()">🎙️ Nói tiếng Anh</button>
+          <button class="btn btn-b btn-sm" id="listenBtn" onclick="replayTargetSpeech()">🔊 Nghe phát âm chuẩn</button>
           <button class="btn btn-a btn-sm" onclick="giveHint()">💡 Gợi ý từ</button>
           <button class="btn btn-g btn-sm" onclick="skipP()">⏭️ Bỏ lượt</button>
           <button class="btn btn-d btn-sm" onclick="finishMatch('Kết thúc lượt')">🏁 Kết thúc</button>
@@ -137,15 +139,35 @@
     const IPA = { a:'/æ/',b:'/b/',c:'/k/',d:'/d/',e:'/e/',f:'/f/',g:'/ɡ/',h:'/h/',i:'/ɪ/',j:'/dʒ/',k:'/k/',l:'/l/',m:'/m/',n:'/n/',o:'/ɒ/',p:'/p/',q:'/kw/',r:'/r/',s:'/s/',t:'/t/',u:'/ʌ/',v:'/v/',w:'/w/',x:'/ks/',y:'/j/',z:'/z/' };
     const SAMPLES = { a:['apple','ant','arm'], b:['but','ball','bat'], c:['cat','cup','car'], d:['dog','desk','day'], e:['egg','ear','eye'], f:['fish','fox','fan'], g:['goat','girl','game'], h:['hat','hand','hen'], i:['ink','ice','igloo'], j:['jam','jet','jump'], k:['kite','king','key'], l:['lion','leaf','lamp'], m:['moon','map','milk'], n:['nest','nose','net'], o:['owl','orange','ox'], p:['pen','pig','pan'], q:['queen','quick'], r:['rose','run','red'], s:['sun','star','sea'], t:['teen','tiger','tree'], u:['umbrella','up','use'], v:['van','vase'], w:['wolf','water','wind'], x:['xylophone','box'], y:['yak','yellow'], z:['zebra','zoo'] };
 
+    const cleanPhrase = s => (s || '').toLowerCase().replace(/[^a-z\s']/g, ' ').replace(/\s+/g, ' ').trim();
     const clean = s => { const m = (s||'').toLowerCase().trim().match(/[a-z]+/); return m ? m[0] : ''; };
     const endCh = w => !w ? null : (w.endsWith('ck')?'k':w.endsWith('sh')?'s':(w.endsWith('ch')||w.endsWith('th'))?'t':w.endsWith('ng')?'n':w[w.length-1]);
     const startCh = w => !w ? null : ((w.startsWith('kn')||w.startsWith('wr'))?w[1]:w.startsWith('ph')?'f':w[0]);
     const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c]||'/'+c+'/'})` : 'Tự do';
 
-    const KEY = 'noi_am_gon_v3';
+    const KEY = 'noi_am_gon_v4';
     let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
-    let starter = 0, timer = null;
+    let starter = 0, timer = null, lastPracticeText = '';
     let st = { round: hist.length+1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
+
+    function speakEnglish(text) {
+      const phrase = cleanPhrase(text);
+      if (!phrase) return;
+      lastPracticeText = phrase;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(phrase);
+      utter.lang = 'en-US';
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function replayTargetSpeech() {
+      const typed = cleanPhrase(document.getElementById('ansInput').value);
+      const target = typed || lastPracticeText || st.last || 'teen';
+      speakEnglish(target);
+      say('warn', `🔊 Đang phát âm chuẩn tiếng Anh: <strong>${target}</strong>`);
+    }
 
     function renderNames(arr = ['Bé Minh', 'Bé An']) {
       document.getElementById('nameList').innerHTML = arr.map((v,i) =>
@@ -181,6 +203,7 @@
       const names = getNames();
       if (!names.length) return alert('Nhập ít nhất 1 tên!');
       clearInterval(timer);
+      lastPracticeText = '';
       st = { round: hist.length+1, players: names.map(name=>({name,score:0,strikes:0,out:false})), turn: starter % names.length, need: null, last: '', used: [], logs: [], sec: 180, run: true };
       document.getElementById('spellBox').classList.add('hidden');
       document.getElementById('playMsg').classList.add('hidden');
@@ -207,7 +230,7 @@
           const p = st.players[st.turn];
           if (p && !p.out) {
             p.out = true;
-            addLog(p.name, 'HẾT 3 PHÚT', false);
+            addLog(p.name, 'HẾT 3 PHÚT', '', false);
             say('err', `⏰ Hết 3 phút! <strong>${p.name}</strong> bị thua.`);
             nextP(true);
           }
@@ -223,44 +246,52 @@
     function giveHint() {
       const pool = st.need ? (SAMPLES[st.need] || ['teen','tiger','apple']) : ['but','sun','cat'];
       const pick = pool.find(w => !st.used.includes(w)) || pool[0];
-      say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong> (bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, âm cuối <strong>${labelCh(endCh(pick))}</strong>)`);
+      lastPracticeText = pick;
+      speakEnglish(pick);
+      say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong> (bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, âm cuối <strong>${labelCh(endCh(pick))}</strong>) — bấm <b>🔊 Nghe phát âm chuẩn</b> để nghe lại.`);
     }
 
     function checkWord(raw, src) {
       if (!st.run || !raw.trim()) return;
+      const fullPhrase = cleanPhrase(raw);
       document.getElementById('ansInput').value = '';
       const p = st.players[st.turn];
       if (!p || p.out) return nextP(true);
       const w = clean(raw);
-      if (!w) return badWord(p, raw, 'Chưa nhận ra từ tiếng Anh hợp lệ.');
-      if (st.used.includes(w)) return badWord(p, w, `Từ "<b>${w}</b>" bị trùng! Chọn từ khác.`);
+      if (!w) return badWord(p, raw, fullPhrase, 'Chưa nhận ra từ tiếng Anh hợp lệ.');
+      if (st.used.includes(w)) return badWord(p, w, fullPhrase || w, `Từ "<b>${w}</b>" bị trùng! Chọn từ khác.`);
       const sc = startCh(w);
-      if (st.need && sc !== st.need) return badWord(p, w, `Cần <b>${labelCh(st.need)}</b>, nhưng "<b>${w}</b>" bắt đầu bằng <b>${labelCh(sc)}</b>.`);
+      if (st.need && sc !== st.need) return badWord(p, w, fullPhrase || w, `Cần <b>${labelCh(st.need)}</b>, nhưng "<b>${w}</b>" bắt đầu bằng <b>${labelCh(sc)}</b>.`);
 
       const nx = endCh(w);
       p.score++; p.strikes = 0;
       st.used.push(w); st.last = w; st.need = nx;
+      lastPracticeText = fullPhrase || w;
       document.getElementById('spellBox').classList.add('hidden');
-      addLog(p.name, `${w} (${src})`, true);
-      say('ok', `✅ Chính xác! <strong>${p.name}</strong> nói "<b>${w}</b>" → kế tiếp cần <b>${labelCh(nx)}</b>.`);
+      addLog(p.name, `${fullPhrase || w} (${src})`, fullPhrase || w, true);
+      say('ok', `✅ Chính xác! <strong>${p.name}</strong> nói "<b>${fullPhrase || w}</b>" → kế tiếp cần <b>${labelCh(nx)}</b>.`);
       nextP(true);
     }
 
-    function badWord(p, raw, reason) {
+    function badWord(p, raw, phraseToSpeak, reason) {
       p.strikes++;
-      addLog(p.name, `${raw} (sai ${p.strikes}/3)`, false);
+      const speakTarget = phraseToSpeak || clean(raw) || 'teen';
+      lastPracticeText = speakTarget;
+      speakEnglish(speakTarget);
+      addLog(p.name, `${raw} (sai ${p.strikes}/3)`, speakTarget, false);
+
       const target = clean(raw) || 'teen';
       const sp = document.getElementById('spellBox');
       sp.className = 'msg msg-warn';
-      sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>": ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ');
+      sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>": ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ') + ` <button class="btn btn-b btn-sm" style="margin-left:6px;" onclick="speakEnglish('${speakTarget.replace(/'/g,"\\'")}')">🔊 Nghe lại</button>`;
       sp.classList.remove('hidden');
 
       if (p.strikes >= 3) {
         p.out = true;
-        say('err', `❌ <strong>${p.name}</strong> sai 3 lần nên bị thua!`);
+        say('err', `❌ <strong>${p.name}</strong> sai 3 lần nên bị thua! Bấm <b>🔊 Nghe phát âm chuẩn</b> để luyện đọc "<b>${speakTarget}</b>".`);
         nextP(true);
       } else {
-        say('err', `⚠️ ${reason} (Sai <b>${p.strikes}/3</b>).`);
+        say('err', `⚠️ ${reason} (Sai <b>${p.strikes}/3</b>). Đã phát âm mẫu "<b>${speakTarget}</b>" — bấm <b>🔊 Nghe phát âm chuẩn</b> để nghe lại.`);
         paint();
       }
     }
@@ -283,7 +314,7 @@
 
     function skipP() {
       if (!st.run) return;
-      addLog(st.players[st.turn].name, '(Bỏ lượt)', false);
+      addLog(st.players[st.turn].name, '(Bỏ lượt)', '', false);
       nextP(true);
     }
 
@@ -296,10 +327,10 @@
       say('warn', `🏁 Lượt #${st.round} kết thúc: <strong>${note}</strong>. Xem tổng hợp ở tab <b>3. Kết quả</b>.`);
     }
 
-    function addLog(who, txt, ok) {
-      st.logs.unshift({ who, txt, ok });
+    function addLog(who, txt, speakWord, ok) {
+      st.logs.unshift({ who, txt, speakWord, ok });
       document.getElementById('logBox').innerHTML = st.logs.map(x =>
-        `<div class="log-row"><span><strong>${x.who}</strong>: ${x.txt}</span><span>${x.ok?'✅':'❌'}</span></div>`
+        `<div class="log-row"><span><strong>${x.who}</strong>: ${x.txt}</span><span style="display:flex;align-items:center;gap:6px;">${x.speakWord ? `<button class="btn btn-g btn-sm" onclick="speakEnglish('${x.speakWord.replace(/'/g,"\\'")}')">🔊</button>` : ''}<span>${x.ok?'✅':'❌'}</span></span></div>`
       ).join('');
     }
     function say(type, html) {
@@ -324,12 +355,16 @@
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const okHost = window.isSecureContext || ['localhost','127.0.0.1'].includes(location.hostname);
       if (!okHost || !SR) {
-        return say('warn', 'Trình duyệt đang chặn Micro do mở qua khung nhúng/tệp cục bộ. Bé hãy dùng ô <strong>Gõ từ tiếng Anh</strong> hoặc <strong>Gợi ý từ</strong> ngay trên.');
+        return say('warn', 'Trình duyệt đang chặn Micro. Bé hãy dùng ô <strong>Gõ từ/câu tiếng Anh</strong> và bấm <strong>🔊 Nghe phát âm chuẩn</strong>.');
       }
       const r = new SR();
       r.lang = 'en-US';
-      r.onresult = e => checkWord(e.results[0][0].transcript, 'Micro');
-      r.onerror = () => say('warn', 'Không bật được Micro. Bé hãy gõ từ trực tiếp vào ô nhập phía trên.');
+      r.onresult = e => {
+        const heard = e.results[0][0].transcript;
+        lastPracticeText = cleanPhrase(heard);
+        checkWord(heard, 'Micro');
+      };
+      r.onerror = () => say('warn', 'Chưa bật được Micro. Bé hãy gõ từ/câu vào ô nhập và bấm <strong>🔊 Nghe phát âm chuẩn</strong>.');
       r.start();
     }
 
