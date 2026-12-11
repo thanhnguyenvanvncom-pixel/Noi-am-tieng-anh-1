@@ -136,6 +136,7 @@
   <script>
     const IPA = { a:'/æ/',b:'/b/',c:'/k/',d:'/d/',e:'/e/',f:'/f/',g:'/ɡ/',h:'/h/',i:'/ɪ/',j:'/dʒ/',k:'/k/',l:'/l/',m:'/m/',n:'/n/',o:'/ɒ/',p:'/p/',q:'/kw/',r:'/r/',s:'/s/',t:'/t/',u:'/ʌ/',v:'/v/',w:'/w/',x:'/ks/',y:'/j/',z:'/z/' };
     const SAMPLES = { a:['apple','ant','arm'], b:['but','ball','bat'], c:['cat','cup','car'], d:['dog','desk','day'], e:['egg','ear','eye'], f:['fish','fox','fan'], g:['goat','girl','game'], h:['hat','hand','hen'], i:['ink','ice','igloo'], j:['jam','jet','jump'], k:['kite','king','key'], l:['lion','leaf','lamp'], m:['moon','map','milk'], n:['nest','nose','net'], o:['owl','orange','ox'], p:['pen','pig','pan'], q:['queen','quick'], r:['rose','run','red'], s:['sun','star','sea'], t:['teen','tiger','tree'], u:['umbrella','up','use'], v:['van','vase'], w:['wolf','water','wind'], x:['xylophone','box'], y:['yak','yellow'], z:['zebra','zoo'] };
+
     const clean = s => { const m = (s||'').toLowerCase().trim().match(/[a-z]+/); return m ? m[0] : ''; };
     const endCh = w => !w ? null : (w.endsWith('ck')?'k':w.endsWith('sh')?'s':(w.endsWith('ch')||w.endsWith('th'))?'t':w.endsWith('ng')?'n':w[w.length-1]);
     const startCh = w => !w ? null : ((w.startsWith('kn')||w.startsWith('wr'))?w[1]:w.startsWith('ph')?'f':w[0]);
@@ -203,7 +204,139 @@
         st.sec--;
         paintClock();
         if (st.sec <= 0) {
-          box.innerHTML = `<table><thead><tr><th>Lượt</th><th>Thời gian</th><th>Từ đúng</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${
+          const p = st.players[st.turn];
+          if (p && !p.out) {
+            p.out = true;
+            addLog(p.name, 'HẾT 3 PHÚT', false);
+            say('err', `⏰ Hết 3 phút! <strong>${p.name}</strong> bị thua.`);
+            nextP(true);
+          }
+        }
+      }, 1000);
+    }
+    function paintClock() {
+      const m = String(Math.floor(Math.max(0, st.sec)/60)).padStart(2,'0');
+      const s = String(Math.max(0, st.sec)%60).padStart(2,'0');
+      document.getElementById('sClock').textContent = `${m}:${s}`;
+    }
+
+    function giveHint() {
+      const pool = st.need ? (SAMPLES[st.need] || ['teen','tiger','apple']) : ['but','sun','cat'];
+      const pick = pool.find(w => !st.used.includes(w)) || pool[0];
+      say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong> (bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, âm cuối <strong>${labelCh(endCh(pick))}</strong>)`);
+    }
+
+    function checkWord(raw, src) {
+      if (!st.run || !raw.trim()) return;
+      document.getElementById('ansInput').value = '';
+      const p = st.players[st.turn];
+      if (!p || p.out) return nextP(true);
+      const w = clean(raw);
+      if (!w) return badWord(p, raw, 'Chưa nhận ra từ tiếng Anh hợp lệ.');
+      if (st.used.includes(w)) return badWord(p, w, `Từ "<b>${w}</b>" bị trùng! Chọn từ khác.`);
+      const sc = startCh(w);
+      if (st.need && sc !== st.need) return badWord(p, w, `Cần <b>${labelCh(st.need)}</b>, nhưng "<b>${w}</b>" bắt đầu bằng <b>${labelCh(sc)}</b>.`);
+
+      const nx = endCh(w);
+      p.score++; p.strikes = 0;
+      st.used.push(w); st.last = w; st.need = nx;
+      document.getElementById('spellBox').classList.add('hidden');
+      addLog(p.name, `${w} (${src})`, true);
+      say('ok', `✅ Chính xác! <strong>${p.name}</strong> nói "<b>${w}</b>" → kế tiếp cần <b>${labelCh(nx)}</b>.`);
+      nextP(true);
+    }
+
+    function badWord(p, raw, reason) {
+      p.strikes++;
+      addLog(p.name, `${raw} (sai ${p.strikes}/3)`, false);
+      const target = clean(raw) || 'teen';
+      const sp = document.getElementById('spellBox');
+      sp.className = 'msg msg-warn';
+      sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>": ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ');
+      sp.classList.remove('hidden');
+
+      if (p.strikes >= 3) {
+        p.out = true;
+        say('err', `❌ <strong>${p.name}</strong> sai 3 lần nên bị thua!`);
+        nextP(true);
+      } else {
+        say('err', `⚠️ ${reason} (Sai <b>${p.strikes}/3</b>).`);
+        paint();
+      }
+    }
+
+    function nextP(reset) {
+      const alive = st.players.filter(x=>!x.out);
+      if (st.players.length > 1 && alive.length <= 1) return finishMatch(alive[0] ? `Thắng: ${alive[0].name}` : 'Kết thúc');
+      if (st.players.length === 1 && alive.length === 0) return finishMatch('Kết thúc');
+      for (let i=1; i<=st.players.length; i++) {
+        const idx = (st.turn + i) % st.players.length;
+        if (!st.players[idx].out) {
+          st.turn = idx;
+          if (reset) startClock();
+          paint();
+          return;
+        }
+      }
+      finishMatch('Hết lượt');
+    }
+
+    function skipP() {
+      if (!st.run) return;
+      addLog(st.players[st.turn].name, '(Bỏ lượt)', false);
+      nextP(true);
+    }
+
+    function finishMatch(note) {
+      clearInterval(timer);
+      st.run = false;
+      hist.unshift({ round: st.round, time: new Date().toLocaleString('vi-VN'), words: st.used.length, note, players: [...st.players].sort((a,b)=>b.score-a.score) });
+      localStorage.setItem(KEY, JSON.stringify(hist));
+      paint();
+      say('warn', `🏁 Lượt #${st.round} kết thúc: <strong>${note}</strong>. Xem tổng hợp ở tab <b>3. Kết quả</b>.`);
+    }
+
+    function addLog(who, txt, ok) {
+      st.logs.unshift({ who, txt, ok });
+      document.getElementById('logBox').innerHTML = st.logs.map(x =>
+        `<div class="log-row"><span><strong>${x.who}</strong>: ${x.txt}</span><span>${x.ok?'✅':'❌'}</span></div>`
+      ).join('');
+    }
+    function say(type, html) {
+      const el = document.getElementById('playMsg');
+      el.className = `msg msg-${type}`;
+      el.innerHTML = html;
+      el.classList.remove('hidden');
+    }
+    function paint() {
+      document.getElementById('sRound').textContent = `#${st.round}`;
+      const cur = st.players[st.turn] || { name: '—', strikes: 0 };
+      document.getElementById('curName').textContent = cur.name;
+      document.getElementById('sStrike').textContent = `${cur.strikes}/3`;
+      document.getElementById('needSound').textContent = labelCh(st.need);
+      document.getElementById('lastW').textContent = st.last ? st.last.toUpperCase() : '—';
+      document.getElementById('pGrid').innerHTML = st.players.map((p,i)=>
+        `<div class="p-box ${i===st.turn&&!p.out?'cur':''} ${p.out?'out':''}"><strong>${p.name}</strong><div class="note">Điểm: <b>${p.score}</b> • Sai: ${p.strikes}/3</div></div>`
+      ).join('');
+    }
+
+    function tryMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const okHost = window.isSecureContext || ['localhost','127.0.0.1'].includes(location.hostname);
+      if (!okHost || !SR) {
+        return say('warn', 'Trình duyệt đang chặn Micro do mở qua khung nhúng/tệp cục bộ. Bé hãy dùng ô <strong>Gõ từ tiếng Anh</strong> hoặc <strong>Gợi ý từ</strong> ngay trên.');
+      }
+      const r = new SR();
+      r.lang = 'en-US';
+      r.onresult = e => checkWord(e.results[0][0].transcript, 'Micro');
+      r.onerror = () => say('warn', 'Không bật được Micro. Bé hãy gõ từ trực tiếp vào ô nhập phía trên.');
+      r.start();
+    }
+
+    function drawHist() {
+      const box = document.getElementById('histBox');
+      if (!hist.length) return box.innerHTML = '<div class="note">Chưa có lượt chơi nào.</div>';
+      box.innerHTML = `<table><thead><tr><th>Lượt</th><th>Thời gian</th><th>Từ đúng</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${
         hist.map(r=>`<tr><td>#${r.round}</td><td>${r.time}</td><td>${r.words}</td><td>${r.players.map(p=>`${p.name}: <b>${p.score}</b>`).join(', ')}</td><td>${r.note}</td></tr>`).join('')
       }</tbody></table>`;
     }
