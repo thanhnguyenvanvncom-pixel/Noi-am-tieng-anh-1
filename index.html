@@ -30,6 +30,7 @@
     .btn-d { background: var(--danger); color: #fff; }
     .btn-g { background: #f3f4f6; color: var(--text); }
     .btn-b { background: #3b82f6; color: #fff; }
+    .btn-v { background: #7c3aed; color: #fff; }
     .btn-sm { padding: 8px 11px; font-size: 0.84rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -38,10 +39,14 @@
     .stat-v { font-size: 1.05rem; font-weight: 900; }
     .banner { background: #eefaf8; border: 2px solid #90e0ef; border-radius: 15px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .pill { background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 800; }
+    .mode-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .mode-btn { border: 2px solid #e5e7eb; background: #fff; padding: 8px 12px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 0.86rem; }
+    .mode-btn.active { border-color: #7c3aed; background: #f3e8ff; color: #5b21b6; }
     .msg { padding: 10px 12px; border-radius: 12px; margin-top: 8px; font-size: 0.9rem; line-height: 1.4; }
     .msg-ok { background: #d8f8ee; color: #064e3b; }
     .msg-err { background: #ffe3e8; color: #7a0c24; }
     .msg-warn { background: #fff3cd; color: #5c4400; }
+    .msg-bot { background: #ede9fe; color: #4c1d95; }
     .p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
     .p-box { border: 2px solid #e5e7eb; border-radius: 12px; padding: 8px; font-size: 0.86rem; }
     .p-box.cur { border-color: var(--primary); background: #fff5eb; }
@@ -73,12 +78,16 @@
     </div>
 
     <section id="v-setup" class="card">
-      <h3 style="margin:0 0 8px;">Nhập tên người chơi &amp; bốc thăm</h3>
+      <h3 style="margin:0 0 8px;">Chọn chế độ &amp; nhập tên người chơi</h3>
+      <div class="mode-bar">
+        <button type="button" class="mode-btn active" id="m-bot" onclick="setPlayMode('bot')">🤖 1 Bé đấu với Robot</button>
+        <button type="button" class="mode-btn" id="m-multi" onclick="setPlayMode('multi')">👨‍👩‍👧‍👦 Nhiều người chơi</button>
+      </div>
       <div id="nameList"></div>
       <div class="actions">
-        <button class="btn btn-g btn-sm" onclick="addName()">+ Thêm người</button>
-        <button class="btn btn-p" onclick="drawStarter()">🎲 Bốc thăm người nói trước</button>
-        <button class="btn btn-s" onclick="startMatch()">🚀 Vào chơi</button>
+        <button type="button" class="btn btn-g btn-sm" id="addBtn" onclick="addName()">+ Thêm người</button>
+        <button type="button" class="btn btn-p" onclick="drawStarter()">🎲 Bốc thăm người nói trước</button>
+        <button type="button" class="btn btn-s" onclick="startMatch()">🚀 Vào chơi</button>
       </div>
       <div id="drawBox" class="msg msg-warn hidden"></div>
     </section>
@@ -106,16 +115,16 @@
 
         <div class="row">
           <input type="text" id="ansInput" placeholder="Gõ từ hoặc câu bé muốn nghe/kiểm tra..." />
-          <button class="btn btn-b" id="speakTypedBtn" onclick="speakTypedOrLast()">🔊 Nghe từ đang viết</button>
-          <button class="btn btn-s" onclick="checkWord(document.getElementById('ansInput').value, 'Gõ từ')">Kiểm tra</button>
+          <button type="button" class="btn btn-b" id="speakTypedBtn" onclick="speakTypedOrLast()">🔊 Nghe từ đang viết</button>
+          <button type="button" class="btn btn-s" id="checkBtn" onclick="checkWord(document.getElementById('ansInput').value, 'Gõ từ')">Kiểm tra</button>
         </div>
 
         <div class="actions">
-          <button class="btn btn-p btn-sm" id="micBtn" onclick="tryMic()">🎙️ Nói tiếng Anh</button>
-          <button class="btn btn-b btn-sm" id="listenBtn" onclick="replayTargetSpeech()">🔊 Nghe phát âm chuẩn</button>
-          <button class="btn btn-a btn-sm" onclick="giveHint()">💡 Gợi ý từ</button>
-          <button class="btn btn-g btn-sm" onclick="skipP()">⏭️ Bỏ lượt</button>
-          <button class="btn btn-d btn-sm" onclick="finishMatch('Kết thúc lượt')">🏁 Kết thúc</button>
+          <button type="button" class="btn btn-p btn-sm" id="micBtn" onclick="tryMic()">🎙️ Nói tiếng Anh</button>
+          <button type="button" class="btn btn-b btn-sm" id="listenBtn" onclick="replayTargetSpeech()">🔊 Nghe phát âm chuẩn</button>
+          <button type="button" class="btn btn-a btn-sm" id="hintBtn" onclick="giveHint()">💡 Gợi ý từ</button>
+          <button type="button" class="btn btn-g btn-sm" id="skipBtn" onclick="skipP()">⏭️ Bỏ lượt</button>
+          <button type="button" class="btn btn-d btn-sm" onclick="finishMatch('Kết thúc lượt')">🏁 Kết thúc</button>
         </div>
 
         <div id="playMsg" class="msg hidden"></div>
@@ -131,46 +140,104 @@
     <section id="v-hist" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <h3 style="margin:0;">Tổng hợp theo từng lần chơi</h3>
-        <button class="btn btn-g btn-sm" onclick="clearHist()">Xóa lịch sử</button>
+        <button type="button" class="btn btn-g btn-sm" onclick="clearHist()">Xóa lịch sử</button>
       </div>
       <div id="histBox" style="margin-top:10px;overflow-x:auto;"></div>
     </section>
   </div>
 
   <script>
+    const ROBOT_NAME = 'Robot';
     const IPA = { a:'/æ/',b:'/b/',c:'/k/',d:'/d/',e:'/e/',f:'/f/',g:'/ɡ/',h:'/h/',i:'/ɪ/',j:'/dʒ/',k:'/k/',l:'/l/',m:'/m/',n:'/n/',o:'/ɒ/',p:'/p/',q:'/kw/',r:'/r/',s:'/s/',t:'/t/',u:'/ʌ/',v:'/v/',w:'/w/',x:'/ks/',y:'/j/',z:'/z/' };
-    const SAMPLES = { a:['apple','ant','arm'], b:['but','ball','bat'], c:['cat','cup','car'], d:['dog','desk','day'], e:['egg','ear','eye'], f:['fish','fox','fan'], g:['goat','girl','game'], h:['hat','hand','hen'], i:['ink','ice','igloo'], j:['jam','jet','jump'], k:['kite','king','key'], l:['lion','leaf','lamp'], m:['moon','map','milk'], n:['nest','nose','net'], o:['owl','orange','ox'], p:['pen','pig','pan'], q:['queen','quick'], r:['rose','run','red'], s:['sun','star','sea'], t:['teen','tiger','tree'], u:['umbrella','up','use'], v:['van','vase'], w:['wolf','water','wind'], x:['xylophone','box'], y:['yak','yellow'], z:['zebra','zoo'] };
+    const SAMPLES = {
+      a:['apple','ant','arm','animal','airplane','alligator'],
+      b:['but','ball','bat','book','bird','banana','bear','bee','blue','black','boy'],
+      c:['cat','cup','car','cake','cow','cloud','color','crown'],
+      d:['dog','desk','day','duck','door','doll','drum','dolphin'],
+      e:['egg','ear','eye','elephant','english','evening','earth'],
+      f:['fish','fox','fan','frog','flower','fruit','forest','fire'],
+      g:['goat','girl','game','green','grape','grass','guitar','gift'],
+      h:['hat','hand','hen','house','horse','heart','happy','hill'],
+      i:['ink','ice','igloo','island','idea','insect'],
+      j:['jam','jet','jump','juice','jacket','joy'],
+      k:['kite','king','key','kangaroo','koala','kitchen'],
+      l:['lion','leaf','lamp','long','lemon','light','lake'],
+      m:['moon','map','milk','monkey','mouse','morning','music'],
+      n:['nest','nose','net','night','name','number','nurse'],
+      o:['owl','orange','ox','ocean','open','octopus'],
+      p:['pen','pig','pan','panda','pear','pencil','plane','play'],
+      q:['queen','quick','quiet','quilt'],
+      r:['rose','run','red','rabbit','rain','river','robot'],
+      s:['sun','star','sea','school','ship','shoe','snake','smile'],
+      t:['teen','tiger','tree','table','train','turtle','tea','time'],
+      u:['umbrella','up','use','uncle','uniform'],
+      v:['van','vase','violin','village','voice'],
+      w:['wolf','water','wind','window','white','whale','walk'],
+      x:['xylophone','box','fox','six'],
+      y:['yak','yellow','yard','year','yo-yo'],
+      z:['zebra','zoo','zero','zipper']
+    };
     const VI_DICT = {
-      english:'tiếng Anh', apple:'quả táo', ant:'con kiến', arm:'cánh tay', but:'nhưng', ball:'quả bóng', bat:'con dơi / gậy bóng chày',
-      cat:'con mèo', cup:'cái cốc', car:'xe hơi', dog:'con chó', desk:'cái bàn', day:'ngày',
-      egg:'quả trứng', ear:'cái tai', eye:'con mắt', fish:'con cá', fox:'con cáo', fan:'cái quạt',
-      goat:'con dê', girl:'bé gái', game:'trò chơi', hat:'cái mũ', hand:'bàn tay', hen:'con gà mái',
-      ink:'mực', ice:'nước đá', igloo:'lều băng', jam:'mứt', jet:'máy bay phản lực', jump:'nhảy',
-      kite:'con diều', king:'nhà vua', key:'chìa khóa', lion:'sư tử', leaf:'chiếc lá', lamp:'cái đèn',
-      moon:'mặt trăng', map:'bản đồ', milk:'sữa', nest:'cái tổ', nose:'cái mũi', net:'cái lưới',
-      owl:'con cú', orange:'quả cam', ox:'con bò đực', pen:'cây bút', pig:'con lợn', pan:'cái chảo',
-      queen:'nữ hoàng', quick:'nhanh', rose:'hoa hồng', run:'chạy', red:'màu đỏ',
-      sun:'mặt trời', star:'ngôi sao', sea:'biển', teen:'thiếu niên', tiger:'con hổ', tree:'cái cây',
-      umbrella:'cái ô / dù', up:'lên trên', use:'sử dụng', van:'xe tải nhỏ', vase:'bình hoa',
-      wolf:'con sói', water:'nước', wind:'gió', xylophone:'đàn mộc cầm', box:'cái hộp',
-      yak:'bò tây tạng', yellow:'màu vàng', zebra:'ngựa vằn', zoo:'sở thú',
-      long:'dài', short:'ngắn', big:'to lớn', small:'nhỏ bé', book:'quyển sách', boy:'bé trai',
-      bird:'con chim', bear:'con gấu', bee:'con ong', banana:'quả chuối', blue:'màu xanh dương',
-      black:'màu đen', white:'màu trắng', green:'màu xanh lá', house:'ngôi nhà', school:'trường học',
-      drink:'uống', eat:'ăn', sleep:'ngủ', walk:'đi bộ', swim:'bơi', fly:'bay',
-      happy:'vui vẻ', sad:'buồn', good:'tốt / giỏi', hello:'xin chào', thank:'cảm ơn'
+      english:'tiếng Anh', apple:'quả táo', ant:'con kiến', arm:'cánh tay', animal:'con vật', airplane:'máy bay', alligator:'cá sấu Mỹ',
+      but:'nhưng', ball:'quả bóng', bat:'con dơi / gậy bóng chày', book:'quyển sách', bird:'con chim', banana:'quả chuối',
+      bear:'con gấu', bee:'con ong', blue:'màu xanh dương', black:'màu đen', boy:'bé trai',
+      cat:'con mèo', cup:'cái cốc', car:'xe hơi', cake:'bánh ngọt', cow:'con bò', cloud:'đám mây', color:'màu sắc', crown:'vương miện',
+      dog:'con chó', desk:'cái bàn', day:'ngày', duck:'con vịt', door:'cánh cửa', doll:'búp bê', drum:'cái trống', dolphin:'cá heo',
+      egg:'quả trứng', ear:'cái tai', eye:'con mắt', elephant:'con voi', evening:'buổi tối', earth:'trái đất',
+      fish:'con cá', fox:'con cáo', fan:'cái quạt', frog:'con ếch', flower:'bông hoa', fruit:'trái cây', forest:'khu rừng', fire:'ngọn lửa',
+      goat:'con dê', girl:'bé gái', game:'trò chơi', green:'màu xanh lá', grape:'quả nho', grass:'cỏ', guitar:'đàn ghi-ta', gift:'món quà',
+      hat:'cái mũ', hand:'bàn tay', hen:'con gà mái', house:'ngôi nhà', horse:'con ngựa', heart:'trái tim', happy:'vui vẻ', hill:'ngọn đồi',
+      ink:'mực', ice:'nước đá', igloo:'lều băng', island:'hòn đảo', idea:'ý tưởng', insect:'côn trùng',
+      jam:'mứt', jet:'máy bay phản lực', jump:'nhảy', juice:'nước ép', jacket:'áo khoác', joy:'niềm vui',
+      kite:'con diều', king:'nhà vua', key:'chìa khóa', kangaroo:'chuột túi', koala:'gấu túi', kitchen:'nhà bếp',
+      lion:'sư tử', leaf:'chiếc lá', lamp:'cái đèn', long:'dài', lemon:'quả chanh', light:'ánh sáng', lake:'cái hồ',
+      moon:'mặt trăng', map:'bản đồ', milk:'sữa', monkey:'con khỉ', mouse:'con chuột', morning:'buổi sáng', music:'âm nhạc',
+      nest:'cái tổ', nose:'cái mũi', net:'cái lưới', night:'ban đêm', name:'tên', number:'con số', nurse:'y tá',
+      owl:'con cú', orange:'quả cam', ox:'con bò đực', ocean:'đại dương', open:'mở', octopus:'bạch tuộc',
+      pen:'cây bút', pig:'con lợn', pan:'cái chảo', panda:'gấu trúc', pear:'quả lê', pencil:'bút chì', plane:'máy bay', play:'chơi',
+      queen:'nữ hoàng', quick:'nhanh', quiet:'yên tĩnh', quilt:'chăn bông',
+      rose:'hoa hồng', run:'chạy', red:'màu đỏ', rabbit:'con thỏ', rain:'mưa', river:'dòng sông', robot:'người máy',
+      sun:'mặt trời', star:'ngôi sao', sea:'biển', school:'trường học', ship:'con tàu', shoe:'chiếc giày', snake:'con rắn', smile:'nụ cười',
+      teen:'thiếu niên', tiger:'con hổ', tree:'cái cây', table:'cái bàn', train:'tàu hỏa', turtle:'con rùa', tea:'trà', time:'thời gian',
+      umbrella:'cái ô / dù', up:'lên trên', use:'sử dụng', uncle:'chú / bác / cậu', uniform:'đồng phục',
+      van:'xe tải nhỏ', vase:'bình hoa', violin:'đàn vĩ cầm', village:'ngôi làng', voice:'giọng nói',
+      wolf:'con sói', water:'nước', wind:'gió', window:'cửa sổ', white:'màu trắng', whale:'cá voi', walk:'đi bộ',
+      xylophone:'đàn mộc cầm', box:'cái hộp', six:'số sáu',
+      yak:'bò tây tạng', yellow:'màu vàng', yard:'cái sân', year:'năm', 'yo-yo':'con quay yo-yo',
+      zebra:'ngựa vằn', zoo:'sở thú', zero:'số không', zipper:'khóa kéo'
     };
 
-    const cleanPhrase = s => (s || '').toLowerCase().replace(/[^a-z\s']/g, ' ').replace(/\s+/g, ' ').trim();
+    const cleanPhrase = s => (s || '').toLowerCase().replace(/[^a-z\s'-]/g, ' ').replace(/\s+/g, ' ').trim();
     const clean = s => { const m = (s||'').toLowerCase().trim().match(/[a-z]+/); return m ? m[0] : ''; };
     const endCh = w => !w ? null : w[w.length - 1];
     const startCh = w => !w ? null : w[0];
     const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c]||'/'+c+'/'})` : 'Tự do';
 
-    const KEY = 'noi_am_gon_v8';
+    const KEY = 'noi_am_gon_v9';
     let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
-    let starter = 0, timer = null, lastPracticeText = '';
+    let playMode = 'bot', starter = 0, timer = null, robotTimer = null, lastPracticeText = '';
     let st = { round: hist.length+1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
+
+    const isRobotTurn = () => {
+      const p = st.players[st.turn];
+      return Boolean(p && !p.out && p.name === ROBOT_NAME);
+    };
+
+    function setPlayMode(mode) {
+      playMode = mode;
+      document.getElementById('m-bot').classList.toggle('active', mode === 'bot');
+      document.getElementById('m-multi').classList.toggle('active', mode === 'multi');
+      document.getElementById('addBtn').classList.toggle('hidden', mode === 'bot');
+      if (mode === 'bot') {
+        const cur = Array.from(document.querySelectorAll('.nm')).map(x => x.value.trim()).filter(Boolean);
+        const childName = (cur[0] && cur[0] !== ROBOT_NAME) ? cur[0] : 'Bé Minh';
+        renderNames([childName]);
+      } else {
+        const cur = Array.from(document.querySelectorAll('.nm')).map(x => x.value.trim()).filter(x => x && x !== ROBOT_NAME);
+        if (cur.length < 2) cur.push('Bé An');
+        renderNames(cur);
+      }
+    }
 
     function lookupLocalVi(phrase) {
       const p = cleanPhrase(phrase);
@@ -201,15 +268,30 @@
       } catch (_) {}
     }
 
-    function speakEnglish(text) {
+    function speakEnglish(text, onDone) {
       const phrase = cleanPhrase(text);
-      if (!phrase) return;
+      if (!phrase) {
+        if (onDone) onDone();
+        return;
+      }
       lastPracticeText = phrase;
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) {
+        if (onDone) setTimeout(onDone, 650);
+        return;
+      }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(phrase);
       utter.lang = 'en-US';
       utter.rate = 0.85;
+      let finished = false;
+      const doneOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
+      utter.onend = doneOnce;
+      utter.onerror = doneOnce;
+      setTimeout(doneOnce, 2200);
       window.speechSynthesis.speak(utter);
     }
 
@@ -226,7 +308,7 @@
       say('warn', `🔊 Đang phát âm chuẩn: <strong>${target}</strong>`);
     }
 
-    function renderNames(arr = ['Bé Minh', 'Bé An']) {
+    function renderNames(arr = ['Bé Minh']) {
       document.getElementById('nameList').innerHTML = arr.map((v,i) =>
         `<div class="row"><div class="badge">${i+1}</div><input type="text" class="nm" value="${v.replace(/"/g,'&quot;')}" /></div>`
       ).join('');
@@ -246,33 +328,56 @@
       if (name === 'hist') drawHist();
     }
 
-    function drawStarter() {
+    function buildRoster() {
       const names = getNames();
-      if (!names.length) return alert('Nhập ít nhất 1 tên!');
-      starter = Math.floor(Math.random() * names.length);
+      if (!names.length) return [];
+      if (playMode === 'bot') {
+        const child = names[0] === ROBOT_NAME ? 'Bé Minh' : names[0];
+        return [child, ROBOT_NAME];
+      }
+      return names;
+    }
+
+    function drawStarter() {
+      const roster = buildRoster();
+      if (!roster.length) return alert('Nhập ít nhất 1 tên!');
+      starter = Math.floor(Math.random() * roster.length);
       const box = document.getElementById('drawBox');
       box.className = 'msg msg-ok';
-      box.innerHTML = `🎲 Người được nói trước: <strong>${names[starter]}</strong>`;
+      box.innerHTML = `🎲 Người được nói trước: <strong>${roster[starter]}</strong>`;
       box.classList.remove('hidden');
     }
 
     function startMatch() {
-      const names = getNames();
-      if (!names.length) return alert('Nhập ít nhất 1 tên!');
+      const roster = buildRoster();
+      if (!roster.length) return alert('Nhập ít nhất 1 tên!');
       clearInterval(timer);
+      clearTimeout(robotTimer);
       lastPracticeText = '';
-      st = { round: hist.length+1, players: names.map(name=>({name,score:0,strikes:0,out:false})), turn: starter % names.length, need: null, last: '', used: [], logs: [], sec: 180, run: true };
+      st = {
+        round: hist.length+1,
+        players: roster.map(name=>({name,score:0,strikes:0,out:false})),
+        turn: starter % roster.length,
+        need: null,
+        last: '',
+        used: [],
+        logs: [],
+        sec: 180,
+        run: true
+      };
       document.getElementById('spellBox').classList.add('hidden');
       document.getElementById('playMsg').classList.add('hidden');
       startClock();
       paint();
       paintLogs();
       tab('play');
+      scheduleRobotIfNeeded();
     }
 
     function newRoundSetup() {
-      const names = st.players.length ? st.players.map(p=>p.name) : getNames();
-      if (names.length) renderNames(names);
+      clearTimeout(robotTimer);
+      const rawNames = st.players.map(p=>p.name).filter(n=>n!==ROBOT_NAME);
+      if (rawNames.length) renderNames(playMode === 'bot' ? [rawNames[0]] : rawNames);
       tab('setup');
     }
 
@@ -288,7 +393,7 @@
           const p = st.players[st.turn];
           if (p && !p.out) {
             p.out = true;
-            addLog(p.name, 'HẾT 3 PHÚT', '', false);
+            addLog(p.name, 'HẾT 3 PHÚT', '', false, '');
             say('err', `⏰ Hết 3 phút! <strong>${p.name}</strong> bị thua.`);
             nextP(true);
           }
@@ -302,6 +407,7 @@
     }
 
     function giveHint() {
+      if (isRobotTurn()) return;
       const pool = st.need ? (SAMPLES[st.need] || ['goat','girl','apple']) : ['long','goat','sun'];
       const pick = pool.find(w => !st.used.includes(w)) || pool[0];
       const vi = lookupLocalVi(pick);
@@ -310,8 +416,58 @@
       say('warn', `💡 Gợi ý từ mẫu: <strong>${pick}</strong>${vi ? ` (<em>${vi}</em>)` : ''} — bắt đầu bằng <strong>${startCh(pick).toUpperCase()}</strong>, kết thúc bằng <strong>${labelCh(endCh(pick))}</strong>.`);
     }
 
+    function pickRobotWord() {
+      const need = st.need;
+      if (!need) {
+        const starters = ['but', 'sun', 'cat', 'dog', 'apple', 'tiger'];
+        const free = starters.find(w => !st.used.includes(w));
+        return free || 'robot';
+      }
+      const pool = SAMPLES[need] || [];
+      const unused = pool.filter(w => !st.used.includes(w) && startCh(w) === need);
+      if (unused.length) {
+        return unused[Math.floor(Math.random() * unused.length)];
+      }
+      const dictMatches = Object.keys(VI_DICT).filter(w => !st.used.includes(w) && startCh(w) === need);
+      if (dictMatches.length) {
+        return dictMatches[Math.floor(Math.random() * dictMatches.length)];
+      }
+      return '';
+    }
+
+    function scheduleRobotIfNeeded() {
+      clearTimeout(robotTimer);
+      if (!st.run || !isRobotTurn()) return;
+      say('bot', `🤖 Đến lượt <strong>${ROBOT_NAME}</strong>... đang suy nghĩ từ nối âm <b>${labelCh(st.need)}</b>.`);
+      robotTimer = setTimeout(() => {
+        if (!st.run || !isRobotTurn()) return;
+        const bot = st.players[st.turn];
+        const word = pickRobotWord();
+        if (!word) {
+          bot.out = true;
+          addLog(ROBOT_NAME, 'Hết từ nối âm', '', false, '');
+          say('ok', `🎉 <strong>${ROBOT_NAME}</strong> hết từ để nối âm! Bé thắng lượt này!`);
+          return nextP(true);
+        }
+        const nx = endCh(word);
+        const vi = lookupLocalVi(word);
+        bot.score++;
+        bot.strikes = 0;
+        st.used.push(word);
+        st.last = word;
+        st.need = nx;
+        lastPracticeText = word;
+        addLog(ROBOT_NAME, `${word} (Robot nói)`, word, true, vi);
+        say('bot', `🤖 <strong>${ROBOT_NAME}</strong> nói: "<b>${word}</b>"${vi ? ` (<em>${vi}</em>)` : ''} → đến lượt bé nối âm <b>${labelCh(nx)}</b>!`);
+        paint();
+        speakEnglish(word, () => {
+          if (st.run) nextP(true);
+        });
+      }, 900);
+    }
+
     function checkWord(raw, src) {
-      if (!st.run || !raw.trim()) return;
+      if (!st.run || !raw.trim() || isRobotTurn()) return;
       const fullPhrase = cleanPhrase(raw);
       document.getElementById('ansInput').value = '';
       const p = st.players[st.turn];
@@ -344,7 +500,7 @@
       const target = clean(raw) || 'goat';
       const sp = document.getElementById('spellBox');
       sp.className = 'msg msg-warn';
-      sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>"${vi ? ` (<em>${vi}</em>)` : ''}: ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ') + ` <button class="btn btn-b btn-sm" style="margin-left:6px;" onclick="speakEnglish('${speakTarget.replace(/'/g,"\\'")}')">🔊 Nghe lại</button>`;
+      sp.innerHTML = `🔤 Đánh vần "<b>${target}</b>"${vi ? ` (<em>${vi}</em>)` : ''}: ` + target.split('').map((ch,i)=>`<b>${i+1}.${ch.toUpperCase()}</b> (${IPA[ch]||ch})`).join(' - ') + ` <button type="button" class="btn btn-b btn-sm" style="margin-left:6px;" onclick="speakEnglish('${speakTarget.replace(/'/g,"\\'")}')">🔊 Nghe lại</button>`;
       sp.classList.remove('hidden');
 
       if (p.strikes >= 3) {
@@ -358,6 +514,7 @@
     }
 
     function nextP(reset) {
+      clearTimeout(robotTimer);
       const alive = st.players.filter(x=>!x.out);
       if (st.players.length > 1 && alive.length <= 1) return finishMatch(alive[0] ? `Thắng: ${alive[0].name}` : 'Kết thúc');
       if (st.players.length === 1 && alive.length === 0) return finishMatch('Kết thúc');
@@ -367,6 +524,7 @@
           st.turn = idx;
           if (reset) startClock();
           paint();
+          scheduleRobotIfNeeded();
           return;
         }
       }
@@ -374,13 +532,14 @@
     }
 
     function skipP() {
-      if (!st.run) return;
+      if (!st.run || isRobotTurn()) return;
       addLog(st.players[st.turn].name, '(Bỏ lượt)', '', false, '');
       nextP(true);
     }
 
     function finishMatch(note) {
       clearInterval(timer);
+      clearTimeout(robotTimer);
       st.run = false;
       hist.unshift({ round: st.round, time: new Date().toLocaleString('vi-VN'), words: st.used.length, note, players: [...st.players].sort((a,b)=>b.score-a.score) });
       localStorage.setItem(KEY, JSON.stringify(hist));
@@ -402,7 +561,7 @@
       }
       document.getElementById('logBox').innerHTML = st.logs.map(x => {
         const meaningHtml = x.vi ? ` — <span class="vi-mean">${x.vi}</span>` : '';
-        return `<div class="log-row"><span><strong>${x.who}</strong>: ${x.txt}${meaningHtml}</span><span style="display:flex;align-items:center;gap:6px;">${x.speakWord ? `<button class="btn btn-g btn-sm" onclick="speakEnglish('${x.speakWord.replace(/'/g,"\\'")}')">🔊</button>` : ''}<span>${x.ok?'✅':'❌'}</span></span></div>`;
+        return `<div class="log-row"><span><strong>${x.who}</strong>: ${x.txt}${meaningHtml}</span><span style="display:flex;align-items:center;gap:6px;">${x.speakWord ? `<button type="button" class="btn btn-g btn-sm" onclick="speakEnglish('${x.speakWord.replace(/'/g,"\\'")}')">🔊</button>` : ''}<span>${x.ok?'✅':'❌'}</span></span></div>`;
       }).join('');
     }
 
@@ -415,16 +574,23 @@
     function paint() {
       document.getElementById('sRound').textContent = `#${st.round}`;
       const cur = st.players[st.turn] || { name: '—', strikes: 0 };
+      const botTurn = isRobotTurn();
       document.getElementById('curName').textContent = cur.name;
       document.getElementById('sStrike').textContent = `${cur.strikes}/3`;
       document.getElementById('needSound').textContent = labelCh(st.need);
       document.getElementById('lastW').textContent = st.last ? st.last.toUpperCase() : '—';
+      document.getElementById('ansInput').disabled = !st.run || botTurn;
+      document.getElementById('checkBtn').disabled = !st.run || botTurn;
+      document.getElementById('micBtn').disabled = !st.run || botTurn;
+      document.getElementById('hintBtn').disabled = !st.run || botTurn;
+      document.getElementById('skipBtn').disabled = !st.run || botTurn;
       document.getElementById('pGrid').innerHTML = st.players.map((p,i)=>
-        `<div class="p-box ${i===st.turn&&!p.out?'cur':''} ${p.out?'out':''}"><strong>${p.name}</strong><div class="note">Điểm: <b>${p.score}</b> • Sai: ${p.strikes}/3</div></div>`
+        `<div class="p-box ${i===st.turn&&!p.out?'cur':''} ${p.out?'out':''}"><strong>${p.name === ROBOT_NAME ? '🤖 ' + p.name : p.name}</strong><div class="note">Điểm: <b>${p.score}</b> • Sai: ${p.strikes}/3</div></div>`
       ).join('');
     }
 
     function tryMic() {
+      if (isRobotTurn()) return;
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const okHost = window.isSecureContext || ['localhost','127.0.0.1'].includes(location.hostname);
       if (!okHost || !SR) {
@@ -454,7 +620,7 @@
       if (e.key === 'Enter') checkWord(e.target.value, 'Gõ từ');
     });
 
-    renderNames();
+    setPlayMode('bot');
     drawHist();
   </script>
 </body>
