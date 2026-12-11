@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nối Âm Tiếng Anh — Bản Gọn Cho Bé</title>
+  <style>
+    :root {
+      --bg: #fff9f0; --card: #ffffff; --primary: #ff7b29; --primary-dark: #d95a0c;
+      --secondary: #2ec4b6; --accent: #ffd166; --danger: #ef476f; --text: #1f2937;
+      --muted: #6b7280; --border: #f1e5d6; --radius: 18px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); padding: 12px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, #ff7b29, #ff9f1c); color: #fff; border-radius: 20px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    header h1 { margin: 0; font-size: 1.18rem; }
+    header p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.95; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tab { border: 2px solid var(--border); background: #fff; padding: 10px 6px; border-radius: 14px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .badge { width: 30px; height: 30px; border-radius: 50%; background: #fff0e2; color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+    input[type="text"] { width: 100%; padding: 11px 13px; border-radius: 13px; border: 2px solid #e5e7eb; font-size: 1rem; }
+    .btn { border: none; border-radius: 13px; padding: 11px 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-p { background: var(--primary); color: #fff; }
+    .btn-s { background: var(--secondary); color: #fff; }
+    .btn-a { background: var(--accent); color: #3b2600; }
+    .btn-d { background: var(--danger); color: #fff; }
+    .btn-g { background: #f3f4f6; color: var(--text); }
+    .btn-sm { padding: 8px 11px; font-size: 0.84rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .stat { background: #fffaf2; border: 1.5px solid var(--border); border-radius: 13px; padding: 8px; text-align: center; }
+    .stat-l { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .stat-v { font-size: 1.05rem; font-weight: 900; }
+    .banner { background: #eefaf8; border: 2px solid #90e0ef; border-radius: 15px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pill { background: var(--primary); color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 800; }
+    .msg { padding: 10px 12px; border-radius: 12px; margin-top: 8px; font-size: 0.9rem; line-height: 1.4; }
+    .msg-ok { background: #d8f8ee; color: #064e3b; }
+    .msg-err { background: #ffe3e8; color: #7a0c24; }
+    .msg-warn { background: #fff3cd; color: #5c4400; }
+    .p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .p-box { border: 2px solid #e5e7eb; border-radius: 12px; padding: 8px; font-size: 0.86rem; }
+    .p-box.cur { border-color: var(--primary); background: #fff5eb; }
+    .p-box.out { opacity: 0.5; text-decoration: line-through; }
+    .log { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .log-row { padding: 8px 10px; border-radius: 11px; border: 1px solid #e5e7eb; display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .hidden { display: none !important; }
+    .note { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #fff5e6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎤 Nối Âm Tiếng Anh</h1>
+        <p>Âm cuối → Âm đầu (vd: but → teen)</p>
+      </div>
+      <button class="btn btn-a btn-sm" onclick="newRoundSetup()">➕ Lượt mới</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" id="t-setup" onclick="tab('setup')">1. Người chơi</button>
+      <button class="tab" id="t-play" onclick="tab('play')">2. Chơi ngay</button>
+      <button class="tab" id="t-hist" onclick="tab('hist')">3. Kết quả</button>
+    </div>
+
+    <section id="v-setup" class="card">
+      <h3 style="margin:0 0 8px;">Nhập tên người chơi &amp; bốc thăm</h3>
+      <div id="nameList"></div>
+      <div class="actions">
+        <button class="btn btn-g btn-sm" onclick="addName()">+ Thêm người</button>
+        <button class="btn btn-p" onclick="drawStarter()">🎲 Bốc thăm người nói trước</button>
+        <button class="btn btn-s" onclick="startMatch()">🚀 Vào chơi</button>
+      </div>
+      <div id="drawBox" class="msg msg-warn hidden"></div>
+    </section>
+
+    <section id="v-play" class="hidden">
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><div class="stat-l">LƯỢT</div><div class="stat-v" id="sRound">#1</div></div>
+          <div class="stat"><div class="stat-l">ĐỒNG HỒ (3P)</div><div class="stat-v" id="sClock">03:00</div></div>
+          <div class="stat"><div class="stat-l">SAI TRONG LƯỢT</div><div class="stat-v" id="sStrike">0/3</div></div>
+        </div>
+
+        <div class="p-grid" id="pGrid"></div>
+
+        <div class="banner">
+          <div>
+            <div class="note">Đang đến lượt: <strong id="curName">—</strong></div>
+            <div style="margin-top:4px;">Cần âm đầu: <span class="pill" id="needSound">Tự do</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="note">Từ trước</div>
+            <strong id="lastW">—</strong>
+          </div>
+        </div>
+
+        <div class="row">
+          <input type="text" id="ansInput" placeholder="Gõ từ tiếng Anh (vd: but, teen, tiger)..." />
+          <button class="btn btn-s" onclick="checkWord(document.getElementById('ansInput').value, 'Gõ từ')">Kiểm tra</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-p btn-sm" id="micBtn" onclick="tryMic()">🎙️ Thử Micro (cần link https://)</button>
+          <button class="btn btn-a btn-sm" onclick="giveHint()">💡 Gợi ý từ</button>
+          <button class="btn btn-g btn-sm" onclick="skipP()">⏭️ Bỏ lượt</button>
+          <button class="btn btn-d btn-sm" onclick="finishMatch('Kết thúc lượt')">🏁 Kết thúc</button>
+        </div>
+
+        <div id="playMsg" class="msg hidden"></div>
+        <div id="spellBox" class="msg msg-warn hidden"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;">Nhật ký từ đã nói</h3>
+        <div class="log" id="logBox"><div class="note">Chưa có từ nào.</div></div>
+      </div>
+    </section>
+
+    <section id="v-hist" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Tổng hợp theo từng lần chơi</h3>
+        <button class="btn btn-g btn-sm" onclick="clearHist()">Xóa lịch sử</button>
+      </div>
+      <div id="histBox" style="margin-top:10px;overflow-x:auto;"></div>
+    </section>
+  </div>
+
+  <script>
+    const IPA = { a:'/æ/',b:'/b/',c:'/k/',d:'/d/',e:'/e/',f:'/f/',g:'/ɡ/',h:'/h/',i:'/ɪ/',j:'/dʒ/',k:'/k/',l:'/l/',m:'/m/',n:'/n/',o:'/ɒ/',p:'/p/',q:'/kw/',r:'/r/',s:'/s/',t:'/t/',u:'/ʌ/',v:'/v/',w:'/w/',x:'/ks/',y:'/j/',z:'/z/' };
+    const SAMPLES = { a:['apple','ant','arm'], b:['but','ball','bat'], c:['cat','cup','car'], d:['dog','desk','day'], e:['egg','ear','eye'], f:['fish','fox','fan'], g:['goat','girl','game'], h:['hat','hand','hen'], i:['ink','ice','igloo'], j:['jam','jet','jump'], k:['kite','king','key'], l:['lion','leaf','lamp'], m:['moon','map','milk'], n:['nest','nose','net'], o:['owl','orange','ox'], p:['pen','pig','pan'], q:['queen','quick'], r:['rose','run','red'], s:['sun','star','sea'], t:['teen','tiger','tree'], u:['umbrella','up','use'], v:['van','vase'], w:['wolf','water','wind'], x:['xylophone','box'], y:['yak','yellow'], z:['zebra','zoo'] };
+    const clean = s => { const m = (s||'').toLowerCase().trim().match(/[a-z]+/); return m ? m[0] : ''; };
+    const endCh = w => !w ? null : (w.endsWith('ck')?'k':w.endsWith('sh')?'s':(w.endsWith('ch')||w.endsWith('th'))?'t':w.endsWith('ng')?'n':w[w.length-1]);
+    const startCh = w => !w ? null : ((w.startsWith('kn')||w.startsWith('wr'))?w[1]:w.startsWith('ph')?'f':w[0]);
+    const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c]||'/'+c+'/'})` : 'Tự do';
+
+    const KEY = 'noi_am_gon_v3';
+    let hist = JSON.parse(localStorage.getItem(KEY) || '[]');
+    let starter = 0, timer = null;
+    let st = { round: hist.length+1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
+
+    function renderNames(arr = ['Bé Minh', 'Bé An']) {
+      document.getElementById('nameList').innerHTML = arr.map((v,i) =>
+        `<div class="row"><div class="badge">${i+1}</div><input type="text" class="nm" value="${v.replace(/"/g,'&quot;')}" /></div>`
+      ).join('');
+    }
+    const getNames = () => Array.from(document.querySelectorAll('.nm')).map(x=>x.value.trim()).filter(Boolean);
+    function addName() {
+      const cur = Array.from(document.querySelectorAll('.nm')).map(x=>x.value);
+      cur.push(`Bé ${cur.length+1}`);
+      renderNames(cur);
+    }
+
+    function tab(name) {
+      ['setup','play','hist'].forEach(k => {
+        document.getElementById('v-'+k).classList.toggle('hidden', k!==name);
+        document.getElementById('t-'+k).classList.toggle('active', k===name);
+      });
+      if (name === 'hist') drawHist();
+    }
+
+    function drawStarter() {
+      const names = getNames();
+      if (!names.length) return alert('Nhập ít nhất 1 tên!');
+      starter = Math.floor(Math.random() * names.length);
+      const box = document.getElementById('drawBox');
+      box.className = 'msg msg-ok';
+      box.innerHTML = `🎲 Người được nói trước: <strong>${names[starter]}</strong>`;
+      box.classList.remove('hidden');
+    }
+
+    function startMatch() {
+      const names = getNames();
+      if (!names.length) return alert('Nhập ít nhất 1 tên!');
+      clearInterval(timer);
+      st = { round: hist.length+1, players: names.map(name=>({name,score:0,strikes:0,out:false})), turn: starter % names.length, need: null, last: '', used: [], logs: [], sec: 180, run: true };
+      document.getElementById('spellBox').classList.add('hidden');
+      document.getElementById('playMsg').classList.add('hidden');
+      startClock();
+      paint();
+      tab('play');
+    }
+
+    function newRoundSetup() {
+      const names = st.players.length ? st.players.map(p=>p.name) : getNames();
+      if (names.length) renderNames(names);
+      tab('setup');
+    }
+
+    function startClock() {
+      clearInterval(timer);
+      st.sec = 180;
+      paintClock();
+      timer = setInterval(() => {
+        if (!st.run) return;
+        st.sec--;
+        paintClock();
+        if (st.sec <= 0) {
+          box.innerHTML = `<table><thead><tr><th>Lượt</th><th>Thời gian</th><th>Từ đúng</th><th>Điểm</th><th>Kết quả</th></tr></thead><tbody>${
+        hist.map(r=>`<tr><td>#${r.round}</td><td>${r.time}</td><td>${r.words}</td><td>${r.players.map(p=>`${p.name}: <b>${p.score}</b>`).join(', ')}</td><td>${r.note}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+    function clearHist() { hist = []; localStorage.removeItem(KEY); drawHist(); }
+
+    document.getElementById('ansInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') checkWord(e.target.value, 'Gõ từ');
+    });
+
+    renderNames();
+    drawHist();
+  </script>
+</body>
+</html>
