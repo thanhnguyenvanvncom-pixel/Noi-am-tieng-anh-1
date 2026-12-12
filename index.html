@@ -13,7 +13,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0.08); }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
     body { padding: 12px; }
-    .wrap { max-width: 760px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
     header { background: linear-gradient(135deg, #ff7b29, #ff9f1c); color: #fff; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     header h1 { margin: 0; font-size: 1.18rem; }
     header p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.96; }
@@ -46,11 +46,19 @@
     .ex-line { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 10px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
 
     .q-item { border: 1.5px solid #e5e7eb; background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .q-visual { margin: 8px 0; border: 1.5px solid #e5e7eb; border-radius: 12px; background: #f8fafc; padding: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .q-visual svg { width: 92px; height: 64px; flex-shrink: 0; border-radius: 8px; background: #fff; border: 1px solid #e2e8f0; }
     .opt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     @media (max-width: 520px) { .opt-list { grid-template-columns: 1fr; } }
     .opt-btn { border: 2px solid #e5e7eb; background: #f9fafb; padding: 9px 11px; border-radius: 11px; font-weight: 700; font-size: 0.88rem; text-align: left; cursor: pointer; }
     .opt-btn.right { background: #d1fae5; border-color: #10b981; color: #065f46; }
     .opt-btn.wrong { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+
+    .dial-box { border: 2px solid #dbeafe; background: #f8fbff; border-radius: 15px; padding: 12px; margin-top: 12px; }
+    .dial-stage { background: #1e293b; color: #fff; border-radius: 13px; padding: 12px; margin: 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dial-line { border: 1.5px solid #e5e7eb; background: #fff; border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dial-line.active-line { border-color: var(--blue); background: #eff6ff; }
 
     .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
     .badge { width: 30px; height: 30px; border-radius: 50%; background: #fff0e2; color: var(--primary-dark); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
@@ -114,7 +122,7 @@
         <div class="sub-tabs">
           <button type="button" class="sub-btn active" id="l-tab-phonics">🔤 Bảng chữ cái, Phiên âm &amp; Phụ âm</button>
           <button type="button" class="sub-btn" id="l-tab-tenses">🕒 Các thì &amp; Ví dụ</button>
-          <button type="button" class="sub-btn" id="l-tab-quiz">✍️ Bài tập theo dạng</button>
+          <button type="button" class="sub-btn" id="l-tab-quiz">✍️ Bài tập, Hình ảnh &amp; Hội thoại</button>
         </div>
 
         <!-- Mục 1A: Bảng chữ cái, Phiên âm & Phụ âm -->
@@ -135,14 +143,14 @@
           <div id="tensesList"></div>
         </div>
 
-        <!-- Mục 1C: Bài tập theo các dạng -->
+        <!-- Mục 1C: Bài tập theo các dạng + Hình ảnh + Video hội thoại -->
         <div id="l-view-quiz" class="hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <h3 style="margin:0;">Bài tập luyện tập theo từng dạng</h3>
-            <span class="pill" style="background:var(--blue);" id="quizScoreBox">Điểm: 0</span>
+            <h3 style="margin:0;">Bài tập luyện tập theo từng dạng (16 câu)</h3>
+            <span class="pill" style="background:var(--blue);" id="quizScoreBox">Đúng: 0/16</span>
           </div>
           <div class="sub-tabs" id="quizFilterBar">
-            <button type="button" class="sub-btn active" data-qcat="all">Tất cả dạng</button>
+            <button type="button" class="sub-btn active" data-qcat="all">Tất cả (16 câu)</button>
             <button type="button" class="sub-btn" data-qcat="phonics">Chữ cái &amp; Phiên âm</button>
             <button type="button" class="sub-btn" data-qcat="present">Hiện tại đơn</button>
             <button type="button" class="sub-btn" data-qcat="continuous">Hiện tại tiếp diễn</button>
@@ -151,7 +159,38 @@
           </div>
           <div id="quizContainer"></div>
           <div class="actions">
-            <button type="button" class="btn btn-b btn-sm" id="btnResetQuiz">🔄 Làm lại bài tập</button>
+            <button type="button" class="btn btn-b btn-sm" id="btnResetQuiz">🔄 Làm lại toàn bộ bài tập</button>
+          </div>
+
+          <!-- Khu vực Video hội thoại tương tác -->
+          <div class="dial-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h3 style="margin:0;">🎬 Video Hội Thoại Tương Tác</h3>
+                <div class="note">Chọn đoạn hội thoại, bấm <strong>▶️ Phát hội thoại</strong> để nghe từng nhân vật nói có phụ đề và làm câu hỏi hiểu hội thoại.</div>
+              </div>
+              <div class="sub-tabs" id="dialPicker" style="margin:0;">
+                <button type="button" class="sub-btn active" data-dial="0">Hội thoại 1: Ở trường</button>
+                <button type="button" class="sub-btn" data-dial="1">Hội thoại 2: Hôm qua &amp; Ngày mai</button>
+              </div>
+            </div>
+
+            <div class="dial-stage">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div id="dialSceneArt"></div>
+                <div>
+                  <div style="font-weight:900;font-size:0.98rem;" id="dialTitle">—</div>
+                  <div style="font-size:0.82rem;opacity:0.9;" id="dialStatus">Sẵn sàng phát hội thoại</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-s btn-sm" id="btnPlayDial">▶️ Phát hội thoại</button>
+                <button type="button" class="btn btn-g btn-sm" id="btnStopDial">⏹️ Dừng</button>
+              </div>
+            </div>
+
+            <div id="dialLinesBox"></div>
+            <div id="dialQuizBox" style="margin-top:10px;"></div>
           </div>
         </div>
       </div>
@@ -239,21 +278,33 @@
   <script>
     (function () {
       const $ = id => document.getElementById(id);
+      let dialStopFlag = false;
+      let dialTimeout = null;
 
-      function speakEnglish(text, onDone) {
+      function stopSpeechAndDial() {
+        dialStopFlag = true;
+        clearTimeout(dialTimeout);
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        if ($('dialStatus')) $('dialStatus').textContent = 'Đã dừng phát hội thoại';
+      }
+
+      function speakEnglish(text, onDone, rate = 0.85, pitch = 1.0) {
         const phrase = String(text || '').trim();
         if (!phrase) {
           if (onDone) onDone();
           return;
         }
         if (!('speechSynthesis' in window)) {
-          if (onDone) setTimeout(onDone, 400);
+          if (onDone) setTimeout(onDone, 450);
           return;
         }
         try { window.speechSynthesis.cancel(); } catch (_) {}
         const utter = new SpeechSynthesisUtterance(phrase);
         utter.lang = 'en-US';
-        utter.rate = 0.85;
+        utter.rate = rate;
+        utter.pitch = pitch;
         let done = false;
         const finish = () => {
           if (done) return;
@@ -262,7 +313,7 @@
         };
         utter.onend = finish;
         utter.onerror = finish;
-        setTimeout(finish, 1600);
+        setTimeout(finish, 2400);
         try { window.speechSynthesis.speak(utter); } catch (_) { finish(); }
       }
 
@@ -352,21 +403,77 @@
         }
       ];
 
+      function artSvg(type) {
+        if (type === 'ship') {
+          return `<svg viewBox="0 0 92 64"><rect width="92" height="64" fill="#e0f2fe"/><path d="M12 42 L80 42 L68 54 L24 54 Z" fill="#0284c7"/><rect x="43" y="14" width="4" height="28" fill="#475569"/><polygon points="47,16 70,34 47,34" fill="#f97316"/><path d="M4 58 Q23 53 46 58 T92 58" stroke="#0369a1" stroke-width="2.5" fill="none"/></svg>`;
+        }
+        if (type === 'cat') {
+          return `<svg viewBox="0 0 92 64"><rect width="92" height="64" fill="#fef3c7"/><circle cx="46" cy="36" r="16" fill="#fb923c"/><polygon points="33,24 38,11 45,22" fill="#fb923c"/><polygon points="59,24 54,11 47,22" fill="#fb923c"/><circle cx="41" cy="34" r="2.2" fill="#111827"/><circle cx="51" cy="34" r="2.2" fill="#111827"/><path d="M43 40 Q46 43 49 40" stroke="#7c2d12" stroke-width="2" fill="none"/></svg>`;
+        }
+        if (type === 'school') {
+          return `<svg viewBox="0 0 92 64"><rect width="92" height="64" fill="#dcfce7"/><rect x="20" y="26" width="52" height="28" fill="#ffffff" stroke="#16a34a" stroke-width="2"/><polygon points="16,26 46,10 76,26" fill="#ef4444"/><rect x="41" y="38" width="10" height="16" fill="#92400e"/><circle cx="29" cy="35" r="4" fill="#38bdf8"/><circle cx="63" cy="35" r="4" fill="#38bdf8"/></svg>`;
+        }
+        if (type === 'zoo') {
+          return `<svg viewBox="0 0 92 64"><rect width="92" height="64" fill="#fef9c3"/><circle cx="72" cy="15" r="8" fill="#facc15"/><rect x="0" y="46" width="92" height="18" fill="#86efac"/><circle cx="34" cy="36" r="11" fill="#d97706"/><circle cx="30" cy="34" r="1.8" fill="#111"/><circle cx="38" cy="34" r="1.8" fill="#111"/><path d="M31 40 Q34 43 37 40" stroke="#111" stroke-width="2" fill="none"/></svg>`;
+        }
+        return `<svg viewBox="0 0 92 64"><rect width="92" height="64" fill="#e0e7ff"/><circle cx="22" cy="16" r="8" fill="#fbbf24"/><polygon points="62,14 54,32 62,29 60,46 72,26 64,28" fill="#2563eb"/><path d="M12 52 Q46 38 80 50" stroke="#16a34a" stroke-width="3" fill="none"/></svg>`;
+      }
+
       const QUIZ_ITEMS = [
-        { id: 'q1', cat: 'phonics', q: 'Chữ cái "C" trong bảng chữ cái tiếng Anh đọc gần giống gì?', opts: ['xi', 'bi', 'đi', 'ê'], ans: 0, speak: 'C, cat', explain: 'Chữ C đọc là /siː/ (gần giống "xi").' },
-        { id: 'q2', cat: 'phonics', q: 'Từ nào bắt đầu bằng phụ âm /ʃ/ ("sh")?', opts: ['ship', 'sun', 'cat', 'dog'], ans: 0, speak: 'ship', explain: '"ship" bắt đầu bằng sh -> âm /ʃ/.' },
-        { id: 'q3', cat: 'present', q: 'She ___ to school every morning.', opts: ['go', 'goes', 'went', 'going'], ans: 1, speak: 'She goes to school every morning.', explain: 'Hiện tại đơn với chủ ngữ số ít "She" -> thêm "es" (goes).' },
-        { id: 'q4', cat: 'present', q: 'They ___ milk every day.', opts: ['drink', 'drinks', 'drank', 'drinking'], ans: 0, speak: 'They drink milk every day.', explain: 'Hiện tại đơn với "They" -> giữ nguyên động từ "drink".' },
-        { id: 'q5', cat: 'continuous', q: 'Look! The dog ___ in the yard.', opts: ['run', 'runs', 'is running', 'ran'], ans: 2, speak: 'Look! The dog is running in the yard.', explain: 'Có "Look!" -> Hiện tại tiếp diễn: is running.' },
-        { id: 'q6', cat: 'continuous', q: 'I ___ my homework right now.', opts: ['am doing', 'do', 'did', 'will do'], ans: 0, speak: 'I am doing my homework right now.', explain: 'Có "right now" -> Hiện tại tiếp diễn: am doing.' },
-        { id: 'q7', cat: 'past', q: 'We ___ a big cake yesterday.', opts: ['eat', 'eats', 'ate', 'eating'], ans: 2, speak: 'We ate a big cake yesterday.', explain: 'Có "yesterday" -> Quá khứ đơn của "eat" là "ate".' },
-        { id: 'q8', cat: 'past', q: 'Did you ___ your grandma last Sunday?', opts: ['visit', 'visited', 'visiting', 'visits'], ans: 0, speak: 'Did you visit your grandma last Sunday?', explain: 'Sau trợ động từ "Did" -> động từ nguyên mẫu "visit".' },
-        { id: 'q9', cat: 'future', q: 'I ___ a kite tomorrow.', opts: ['fly', 'flew', 'will fly', 'am flying'], ans: 2, speak: 'I will fly a kite tomorrow.', explain: 'Có "tomorrow" -> Tương lai đơn: will fly.' },
-        { id: 'q10', cat: 'future', q: 'They ___ to the park next week.', opts: ['go', 'went', 'will go', 'goes'], ans: 2, speak: 'They will go to the park next week.', explain: 'Có "next week" -> Tương lai đơn: will go.' }
+        { id: 'q1', cat: 'phonics', art: 'ship', visualNote: 'Hình ảnh: Con tàu (ship) — âm đầu /ʃ/', q: 'Chữ cái "C" trong bảng chữ cái tiếng Anh đọc gần giống gì?', opts: ['xi', 'bi', 'đi', 'ê'], ans: 0, speak: 'C, cat', explain: 'Chữ C đọc là /siː/ (gần giống "xi").' },
+        { id: 'q2', cat: 'phonics', art: 'ship', visualNote: 'Hình ảnh: Con tàu (ship) — âm đầu /ʃ/', q: 'Từ nào trong hình bắt đầu bằng phụ âm /ʃ/ ("sh")?', opts: ['ship', 'sun', 'cat', 'dog'], ans: 0, speak: 'ship', explain: '"ship" bắt đầu bằng sh -> âm /ʃ/.' },
+        { id: 'q3', cat: 'phonics', art: 'cat', visualNote: 'Hình ảnh: Con mèo (cat) — nguyên âm /æ/', q: 'Từ nào có nguyên âm ngắn /æ/ như trong từ "cat"?', opts: ['tree', 'apple', 'moon', 'book'], ans: 1, speak: 'apple', explain: '"apple" có nguyên âm ngắn /æ/.' },
+        { id: 'q4', cat: 'present', art: 'school', visualNote: 'Hình ảnh: Ngôi trường — thói quen hằng ngày', q: 'She ___ to school every morning.', opts: ['go', 'goes', 'went', 'going'], ans: 1, speak: 'She goes to school every morning.', explain: 'Hiện tại đơn với "She" -> thêm "es" (goes).' },
+        { id: 'q5', cat: 'present', art: 'cat', visualNote: 'Hình ảnh: Thói quen ăn uống hằng ngày', q: 'They ___ milk every day.', opts: ['drink', 'drinks', 'drank', 'drinking'], ans: 0, speak: 'They drink milk every day.', explain: 'Hiện tại đơn với "They" -> giữ nguyên "drink".' },
+        { id: 'q6', cat: 'present', art: 'school', visualNote: 'Hình ảnh: Câu hỏi hiện tại đơn', q: '___ your brother play football on Sundays?', opts: ['Do', 'Does', 'Did', 'Is'], ans: 1, speak: 'Does your brother play football on Sundays?', explain: 'Chủ ngữ số ít "your brother" -> dùng trợ động từ "Does".' },
+        { id: 'q7', cat: 'continuous', art: 'cat', visualNote: 'Hình ảnh: Hành động đang diễn ra lúc này', q: 'Look! The cat ___ on the mat now.', opts: ['sleep', 'sleeps', 'is sleeping', 'slept'], ans: 2, speak: 'Look! The cat is sleeping on the mat now.', explain: 'Có "Look!" và "now" -> Hiện tại tiếp diễn: is sleeping.' },
+        { id: 'q8', cat: 'continuous', art: 'school', visualNote: 'Hình ảnh: Các bạn đang học bài ngay lúc này', q: 'We ___ an English lesson right now.', opts: ['have', 'are having', 'had', 'will have'], ans: 1, speak: 'We are having an English lesson right now.', explain: 'Có "right now" -> Hiện tại tiếp diễn: are having.' },
+        { id: 'q9', cat: 'continuous', art: 'cat', visualNote: 'Hình ảnh: Con vật đang chạy', q: 'Listen! The bird ___ in the tree.', opts: ['sing', 'is singing', 'sang', 'will sing'], ans: 1, speak: 'Listen! The bird is singing in the tree.', explain: 'Có "Listen!" -> Hiện tại tiếp diễn: is singing.' },
+        { id: 'q10', cat: 'past', art: 'zoo', visualNote: 'Hình ảnh: Chuyến đi sở thú hôm qua', q: 'We ___ the zoo yesterday.', opts: ['visit', 'visits', 'visited', 'visiting'], ans: 2, speak: 'We visited the zoo yesterday.', explain: 'Có "yesterday" -> Quá khứ đơn: visited.' },
+        { id: 'q11', cat: 'past', art: 'cat', visualNote: 'Hình ảnh: Bữa ăn tối qua', q: 'She ___ a big cake last night.', opts: ['eat', 'eats', 'ate', 'eating'], ans: 2, speak: 'She ate a big cake last night.', explain: 'Có "last night" -> Quá khứ đơn của "eat" là "ate".' },
+        { id: 'q12', cat: 'past', art: 'school', visualNote: 'Hình ảnh: Câu hỏi quá khứ đơn', q: 'Did you ___ your homework yesterday?', opts: ['do', 'did', 'does', 'doing'], ans: 0, speak: 'Did you do your homework yesterday?', explain: 'Sau "Did" -> động từ nguyên mẫu "do".' },
+        { id: 'q13', cat: 'future', art: 'kite', visualNote: 'Hình ảnh: Thả diều vào ngày mai', q: 'I ___ a kite in the park tomorrow.', opts: ['fly', 'flew', 'will fly', 'am flying'], ans: 2, speak: 'I will fly a kite in the park tomorrow.', explain: 'Có "tomorrow" -> Tương lai đơn: will fly.' },
+        { id: 'q14', cat: 'future', art: 'school', visualNote: 'Hình ảnh: Kế hoạch tuần tới', q: 'They ___ a new English book next week.', opts: ['buy', 'bought', 'will buy', 'buys'], ans: 2, speak: 'They will buy a new English book next week.', explain: 'Có "next week" -> Tương lai đơn: will buy.' },
+        { id: 'q15', cat: 'future', art: 'kite', visualNote: 'Hình ảnh: Dự đoán thời tiết ngày mai', q: 'It ___ sunny tomorrow morning.', opts: ['is', 'was', 'will be', 'be'], ans: 2, speak: 'It will be sunny tomorrow morning.', explain: 'Dự đoán ngày mai ("tomorrow morning") -> will be.' },
+        { id: 'q16', cat: 'phonics', art: 'kite', visualNote: 'Hình ảnh: Con diều (kite) — âm đầu /k/', q: 'Từ "kite" bắt đầu bằng âm nào?', opts: ['/k/', '/s/', '/t/', '/m/'], ans: 0, speak: 'kite', explain: '"kite" bắt đầu bằng chữ K -> âm /k/.' }
+      ];
+
+      const DIALOGUES = [
+        {
+          title: 'Hội thoại 1: Ở trường & Hoạt động hằng ngày',
+          art: 'school',
+          lines: [
+            { speaker: 'Nam', pitch: 1.08, en: 'Hi Linh! What are you doing now?', vi: 'Chào Linh! Bạn đang làm gì bây giờ vậy?' },
+            { speaker: 'Linh', pitch: 1.18, en: 'Hi Nam! I am reading a book.', vi: 'Chào Nam! Mình đang đọc sách.' },
+            { speaker: 'Nam', pitch: 1.08, en: 'Do you read English books every day?', vi: 'Bạn có đọc sách tiếng Anh mỗi ngày không?' },
+            { speaker: 'Linh', pitch: 1.18, en: 'Yes, I read for twenty minutes every evening.', vi: 'Có, mình đọc 20 phút mỗi buổi tối.' }
+          ],
+          questions: [
+            { id: 'd1_q1', q: 'Linh đang làm gì ở thời điểm hiện tại ("now")?', opts: ['Đang đọc sách', 'Đang vẽ tranh', 'Đang chạy bộ'], ans: 0, explain: 'Linh nói: "I am reading a book" (Mình đang đọc sách).' },
+            { id: 'd1_q2', q: 'Linh đọc sách tiếng Anh vào lúc nào mỗi ngày?', opts: ['Buổi sáng', 'Buổi trưa', 'Buổi tối'], ans: 2, explain: 'Linh nói: "every evening" (mỗi buổi tối).' }
+          ]
+        },
+        {
+          title: 'Hội thoại 2: Chuyện hôm qua & Dự định ngày mai',
+          art: 'zoo',
+          lines: [
+            { speaker: 'Minh', pitch: 1.05, en: 'We visited the zoo yesterday.', vi: 'Hôm qua chúng mình đã đi thăm sở thú.' },
+            { speaker: 'Lan', pitch: 1.18, en: 'Did you see many animals?', vi: 'Bạn có thấy nhiều con vật không?' },
+            { speaker: 'Minh', pitch: 1.05, en: 'Yes, we saw lions, tigers, and goats.', vi: 'Có, tụi mình thấy sư tử, hổ và dê.' },
+            { speaker: 'Lan', pitch: 1.18, en: 'We will go to the park tomorrow!', vi: 'Ngày mai chúng mình sẽ đi công viên nhé!' }
+          ],
+          questions: [
+            { id: 'd2_q1', q: 'Minh và các bạn đã đi đâu vào hôm qua ("yesterday")?', opts: ['Đi sở thú', 'Đi siêu thị', 'Đi biển'], ans: 0, explain: 'Minh nói: "We visited the zoo yesterday."' },
+            { id: 'd2_q2', q: 'Lan rủ đi đâu vào ngày mai ("tomorrow")?', opts: ['Đi sở thú', 'Đi công viên', 'Ở nhà ngủ'], ans: 1, explain: 'Lan nói: "We will go to the park tomorrow!"' }
+          ]
+        }
       ];
 
       let activeQuizCat = 'all';
       let quizAnswers = {};
+      let activeDialIdx = 0;
+      let activeDialLine = -1;
+      let dialAnswers = {};
 
       function renderAlphabet() {
         $('alphabetGrid').innerHTML = ALPHABET_ITEMS.map((item, idx) => `
@@ -428,9 +535,13 @@
           const answered = chosen !== undefined;
           return `
             <div class="q-item">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div class="q-head">
                 <strong>${q.q}</strong>
                 <button type="button" class="btn btn-g btn-sm" data-qspeak="${q.id}">🔊</button>
+              </div>
+              <div class="q-visual">
+                ${artSvg(q.art)}
+                <div class="note">${q.visualNote}</div>
               </div>
               <div class="opt-list">
                 ${q.opts.map((opt, idx) => {
@@ -448,14 +559,83 @@
         }).join('');
       }
 
+      function renderDialogue() {
+        const d = DIALOGUES[activeDialIdx] || DIALOGUES[0];
+        $('dialTitle').textContent = d.title;
+        $('dialSceneArt').innerHTML = artSvg(d.art);
+        Array.from($('dialPicker').querySelectorAll('[data-dial]')).forEach(btn => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-dial')) === activeDialIdx);
+        });
+
+        $('dialLinesBox').innerHTML = d.lines.map((ln, idx) => `
+          <div class="dial-line ${idx === activeDialLine ? 'active-line' : ''}">
+            <div>
+              <strong>${ln.speaker}:</strong> <span>${ln.en}</span>
+              <div class="vi-mean" style="font-size:0.84rem;">${ln.vi}</div>
+            </div>
+            <button type="button" class="btn btn-g btn-sm" data-dline="${idx}">🔊 Nghe</button>
+          </div>
+        `).join('');
+
+        $('dialQuizBox').innerHTML = d.questions.map(q => {
+          const chosen = dialAnswers[q.id];
+          const answered = chosen !== undefined;
+          return `
+            <div class="q-item" style="margin-bottom:8px;">
+              <strong>${q.q}</strong>
+              <div class="opt-list">
+                ${q.opts.map((opt, idx) => {
+                  let cls = 'opt-btn';
+                  if (answered) {
+                    if (idx === q.ans) cls += ' right';
+                    else if (idx === chosen) cls += ' wrong';
+                  }
+                  return `<button type="button" class="${cls}" data-dqid="${q.id}" data-doidx="${idx}">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${answered ? `<div class="msg ${chosen === q.ans ? 'msg-ok' : 'msg-warn'}" style="margin-top:8px;">${chosen === q.ans ? '✅ Đúng rồi!' : '💡 Gợi ý:'} ${q.explain}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function playDialogueSequence() {
+        stopSpeechAndDial();
+        dialStopFlag = false;
+        const d = DIALOGUES[activeDialIdx] || DIALOGUES[0];
+        let i = 0;
+
+        function step() {
+          if (dialStopFlag || i >= d.lines.length) {
+            activeDialLine = -1;
+            renderDialogue();
+            if (!dialStopFlag) $('dialStatus').textContent = 'Đã phát xong hội thoại! Bé thử chọn đáp án bên dưới nhé.';
+            return;
+          }
+          activeDialLine = i;
+          const cur = d.lines[i];
+          $('dialStatus').textContent = `Đang phát: ${cur.speaker} (${i + 1}/${d.lines.length})`;
+          renderDialogue();
+          speakEnglish(cur.en, () => {
+            i++;
+            dialTimeout = setTimeout(step, 350);
+          }, 0.88, cur.pitch);
+        }
+        step();
+      }
+
       function switchLearnSub(sub) {
+        stopSpeechAndDial();
         $('l-view-phonics').classList.toggle('hidden', sub !== 'phonics');
         $('l-view-tenses').classList.toggle('hidden', sub !== 'tenses');
         $('l-view-quiz').classList.toggle('hidden', sub !== 'quiz');
         $('l-tab-phonics').classList.toggle('active', sub === 'phonics');
         $('l-tab-tenses').classList.toggle('active', sub === 'tenses');
         $('l-tab-quiz').classList.toggle('active', sub === 'quiz');
-        if (sub === 'quiz') renderQuiz();
+        if (sub === 'quiz') {
+          renderQuiz();
+          renderDialogue();
+        }
       }
 
       /* ---------------- CHƯƠNG TRÌNH 2: TRÒ CHƠI ---------------- */
@@ -502,7 +682,7 @@
       const startCh = w => !w ? null : w[0];
       const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c] || '/' + c + '/'})` : 'Tự do';
 
-      const KEY = 'noi_am_2prog_alpha_v1';
+      const KEY = 'noi_am_2prog_rich_v1';
       let hist = [];
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -513,6 +693,7 @@
       let st = { round: hist.length + 1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
 
       function switchProgram(prog) {
+        stopSpeechAndDial();
         const isLearn = prog === 'learn';
         $('prog-learn').classList.toggle('hidden', !isLearn);
         $('prog-game').classList.toggle('hidden', isLearn);
@@ -885,7 +1066,40 @@
 
       $('btnResetQuiz').addEventListener('click', () => {
         quizAnswers = {};
+        dialAnswers = {};
         renderQuiz();
+        renderDialogue();
+      });
+
+      $('dialPicker').addEventListener('click', e => {
+        const btn = e.target.closest('[data-dial]');
+        if (!btn) return;
+        stopSpeechAndDial();
+        activeDialIdx = Number(btn.getAttribute('data-dial'));
+        activeDialLine = -1;
+        $('dialStatus').textContent = 'Sẵn sàng phát hội thoại';
+        renderDialogue();
+      });
+
+      $('btnPlayDial').addEventListener('click', playDialogueSequence);
+      $('btnStopDial').addEventListener('click', stopSpeechAndDial);
+
+      $('dialLinesBox').addEventListener('click', e => {
+        const btn = e.target.closest('[data-dline]');
+        if (!btn) return;
+        const d = DIALOGUES[activeDialIdx] || DIALOGUES[0];
+        const ln = d.lines[Number(btn.getAttribute('data-dline'))];
+        if (ln) {
+          stopSpeechAndDial();
+          speakEnglish(ln.en, null, 0.88, ln.pitch);
+        }
+      });
+
+      $('dialQuizBox').addEventListener('click', e => {
+        const optBtn = e.target.closest('[data-dqid]');
+        if (!optBtn) return;
+        dialAnswers[optBtn.getAttribute('data-dqid')] = Number(optBtn.getAttribute('data-doidx'));
+        renderDialogue();
       });
 
       $('btnNewRound').addEventListener('click', newRoundSetup);
@@ -964,6 +1178,7 @@
       renderPhonics();
       renderTenses();
       renderQuiz();
+      renderDialogue();
       setPlayMode('bot');
       drawHist();
       switchProgram('learn');
