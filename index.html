@@ -26,17 +26,12 @@
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .tab { border: 2px solid var(--border); background: #fff; padding: 10px 6px; border-radius: 13px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
     .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab.active-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
 
     .card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
     .sub-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
     .sub-btn { border: 2px solid #e5e7eb; background: #fff; padding: 8px 11px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
     .sub-btn.active { border-color: var(--blue); background: #eff6ff; color: #1d4ed8; }
-
-    .alpha-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .alpha-card { border: 1.5px solid #dbeafe; background: #f8fbff; border-radius: 13px; padding: 9px 8px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
-    .alpha-let { font-size: 1.25rem; font-weight: 900; color: #1d4ed8; }
-    .alpha-say { font-size: 0.78rem; font-weight: 800; color: #374151; }
-    .alpha-word { font-size: 0.84rem; font-weight: 700; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .sound-box { border: 1.5px solid var(--border); background: #fffdf9; border-radius: 14px; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
@@ -112,18 +107,14 @@
     <div id="prog-learn">
       <div class="card">
         <div class="sub-tabs">
-          <button type="button" class="sub-btn active" id="l-tab-phonics">🔤 Bảng chữ cái, Phiên âm &amp; Phụ âm</button>
+          <button type="button" class="sub-btn active" id="l-tab-phonics">🔤 Phiên âm &amp; Phụ âm</button>
           <button type="button" class="sub-btn" id="l-tab-tenses">🕒 Các thì &amp; Ví dụ</button>
           <button type="button" class="sub-btn" id="l-tab-quiz">✍️ Bài tập theo dạng</button>
         </div>
 
-        <!-- Mục 1A: Bảng chữ cái, Phiên âm & Phụ âm -->
+        <!-- Mục 1A: Phiên âm & Phụ âm -->
         <div id="l-view-phonics">
-          <h3 style="margin:0 0 6px;">Bảng chữ cái tiếng Anh (A – Z)</h3>
-          <p class="note" style="margin:0 0 8px;">Bấm <strong>🔊 Chữ</strong> để nghe tên chữ cái hoặc <strong>🔊 Từ</strong> để nghe từ ví dụ.</p>
-          <div class="alpha-grid" id="alphabetGrid"></div>
-
-          <h3 style="margin:12px 0 6px;">Cách đọc phiên âm &amp; phụ âm tiếng Anh</h3>
+          <h3 style="margin:0 0 6px;">Cách đọc phiên âm &amp; phụ âm tiếng Anh</h3>
           <p class="note" style="margin:0 0 10px;">Bấm <strong>🔊 Nghe đọc</strong> ở từng thẻ để bé nghe phát âm chuẩn và đọc theo.</p>
           <div class="grid-2" id="phonicsGrid"></div>
         </div>
@@ -143,7 +134,7 @@
           </div>
           <div class="sub-tabs" id="quizFilterBar">
             <button type="button" class="sub-btn active" data-qcat="all">Tất cả dạng</button>
-            <button type="button" class="sub-btn" data-qcat="phonics">Chữ cái &amp; Phiên âm</button>
+            <button type="button" class="sub-btn" data-qcat="phonics">Phiên âm &amp; Phụ âm</button>
             <button type="button" class="sub-btn" data-qcat="present">Hiện tại đơn</button>
             <button type="button" class="sub-btn" data-qcat="continuous">Hiện tại tiếp diễn</button>
             <button type="button" class="sub-btn" data-qcat="past">Quá khứ đơn</button>
@@ -267,35 +258,6 @@
       }
 
       /* ---------------- CHƯƠNG TRÌNH 1: HỌC ---------------- */
-      const ALPHABET_ITEMS = [
-        { ch: 'A', say: 'ây', word: 'apple', vi: 'quả táo' },
-        { ch: 'B', say: 'bi', word: 'ball', vi: 'quả bóng' },
-        { ch: 'C', say: 'xi', word: 'cat', vi: 'con mèo' },
-        { ch: 'D', say: 'đi', word: 'dog', vi: 'con chó' },
-        { ch: 'E', say: 'i', word: 'egg', vi: 'quả trứng' },
-        { ch: 'F', say: 'ép', word: 'fish', vi: 'con cá' },
-        { ch: 'G', say: 'gi', word: 'goat', vi: 'con dê' },
-        { ch: 'H', say: 'ây-ch', word: 'hat', vi: 'cái mũ' },
-        { ch: 'I', say: 'ai', word: 'ice', vi: 'nước đá' },
-        { ch: 'J', say: 'giây', word: 'jam', vi: 'mứt' },
-        { ch: 'K', say: 'khây', word: 'kite', vi: 'con diều' },
-        { ch: 'L', say: 'eo', word: 'lion', vi: 'sư tử' },
-        { ch: 'M', say: 'em', word: 'moon', vi: 'mặt trăng' },
-        { ch: 'N', say: 'en', word: 'nest', vi: 'cái tổ' },
-        { ch: 'O', say: 'âu', word: 'owl', vi: 'con cú' },
-        { ch: 'P', say: 'phi', word: 'pen', vi: 'cây bút' },
-        { ch: 'Q', say: 'khiu', word: 'queen', vi: 'nữ hoàng' },
-        { ch: 'R', say: 'a-r', word: 'rose', vi: 'hoa hồng' },
-        { ch: 'S', say: 'ét', word: 'sun', vi: 'mặt trời' },
-        { ch: 'T', say: 'thi', word: 'tiger', vi: 'con hổ' },
-        { ch: 'U', say: 'iu', word: 'umbrella', vi: 'cái ô' },
-        { ch: 'V', say: 'vi', word: 'van', vi: 'xe tải nhỏ' },
-        { ch: 'W', say: 'đáp-bồ-iu', word: 'wolf', vi: 'con sói' },
-        { ch: 'X', say: 'ích', word: 'box', vi: 'cái hộp' },
-        { ch: 'Y', say: 'oai', word: 'yellow', vi: 'màu vàng' },
-        { ch: 'Z', say: 'dét', word: 'zebra', vi: 'ngựa vằn' }
-      ];
-
       const PHONICS_ITEMS = [
         { group: 'Nguyên âm ngắn', sym: '/æ/', sample: 'cat', vi: 'con mèo', tip: 'Mở miệng rộng như cười nhẹ, đọc ngắn gọn.' },
         { group: 'Nguyên âm ngắn', sym: '/ɪ/', sample: 'fish', vi: 'con cá', tip: 'Miệng thả lỏng, đọc nhanh và ngắn.' },
@@ -353,8 +315,8 @@
       ];
 
       const QUIZ_ITEMS = [
-        { id: 'q1', cat: 'phonics', q: 'Chữ cái "C" trong bảng chữ cái tiếng Anh đọc gần giống gì?', opts: ['xi', 'bi', 'đi', 'ê'], ans: 0, speak: 'C, cat', explain: 'Chữ C đọc là /siː/ (gần giống "xi").' },
-        { id: 'q2', cat: 'phonics', q: 'Từ nào bắt đầu bằng phụ âm /ʃ/ ("sh")?', opts: ['ship', 'sun', 'cat', 'dog'], ans: 0, speak: 'ship', explain: '"ship" bắt đầu bằng sh -> âm /ʃ/.' },
+        { id: 'q1', cat: 'phonics', q: 'Từ nào bắt đầu bằng phụ âm /ʃ/ ("sh")?', opts: ['ship', 'sun', 'cat', 'dog'], ans: 0, speak: 'ship', explain: '"ship" bắt đầu bằng sh -> âm /ʃ/.' },
+        { id: 'q2', cat: 'phonics', q: 'Từ nào có nguyên âm ngắn /æ/?', opts: ['tree', 'cat', 'moon', 'book'], ans: 1, speak: 'cat', explain: '"cat" có nguyên âm /æ/.' },
         { id: 'q3', cat: 'present', q: 'She ___ to school every morning.', opts: ['go', 'goes', 'went', 'going'], ans: 1, speak: 'She goes to school every morning.', explain: 'Hiện tại đơn với chủ ngữ số ít "She" -> thêm "es" (goes).' },
         { id: 'q4', cat: 'present', q: 'They ___ milk every day.', opts: ['drink', 'drinks', 'drank', 'drinking'], ans: 0, speak: 'They drink milk every day.', explain: 'Hiện tại đơn với "They" -> giữ nguyên động từ "drink".' },
         { id: 'q5', cat: 'continuous', q: 'Look! The dog ___ in the yard.', opts: ['run', 'runs', 'is running', 'ran'], ans: 2, speak: 'Look! The dog is running in the yard.', explain: 'Có "Look!" -> Hiện tại tiếp diễn: is running.' },
@@ -365,24 +327,9 @@
         { id: 'q10', cat: 'future', q: 'They ___ to the park next week.', opts: ['go', 'went', 'will go', 'goes'], ans: 2, speak: 'They will go to the park next week.', explain: 'Có "next week" -> Tương lai đơn: will go.' }
       ];
 
+      let activeLearnSub = 'phonics';
       let activeQuizCat = 'all';
       let quizAnswers = {};
-
-      function renderAlphabet() {
-        $('alphabetGrid').innerHTML = ALPHABET_ITEMS.map((item, idx) => `
-          <div class="alpha-card">
-            <div>
-              <div class="alpha-let">${item.ch} ${item.ch.toLowerCase()}</div>
-              <div class="alpha-say">Đọc: "${item.say}"</div>
-              <div class="alpha-word">${item.word} <span class="note">(${item.vi})</span></div>
-            </div>
-            <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;">
-              <button type="button" class="btn btn-b btn-sm" data-alpha-let="${idx}">🔊 ${item.ch}</button>
-              <button type="button" class="btn btn-g btn-sm" data-alpha-word="${idx}">🔊 Từ</button>
-            </div>
-          </div>
-        `).join('');
-      }
 
       function renderPhonics() {
         $('phonicsGrid').innerHTML = PHONICS_ITEMS.map((item, idx) => `
@@ -449,6 +396,7 @@
       }
 
       function switchLearnSub(sub) {
+        activeLearnSub = sub;
         $('l-view-phonics').classList.toggle('hidden', sub !== 'phonics');
         $('l-view-tenses').classList.toggle('hidden', sub !== 'tenses');
         $('l-view-quiz').classList.toggle('hidden', sub !== 'quiz');
@@ -502,17 +450,19 @@
       const startCh = w => !w ? null : w[0];
       const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c] || '/' + c + '/'})` : 'Tự do';
 
-      const KEY = 'noi_am_2prog_alpha_v1';
+      const KEY = 'noi_am_2prog_v1';
       let hist = [];
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
         if (Array.isArray(raw)) hist = raw;
       } catch (_) {}
 
+      let activeProgram = 'learn';
       let playMode = 'bot', starter = 0, timer = null, robotTimer = null, lastPracticeText = '';
       let st = { round: hist.length + 1, players: [], turn: 0, need: null, last: '', used: [], logs: [], sec: 180, run: false };
 
       function switchProgram(prog) {
+        activeProgram = prog;
         const isLearn = prog === 'learn';
         $('prog-learn').classList.toggle('hidden', !isLearn);
         $('prog-game').classList.toggle('hidden', isLearn);
@@ -829,20 +779,6 @@
       $('l-tab-tenses').addEventListener('click', () => switchLearnSub('tenses'));
       $('l-tab-quiz').addEventListener('click', () => switchLearnSub('quiz'));
 
-      $('alphabetGrid').addEventListener('click', e => {
-        const letBtn = e.target.closest('[data-alpha-let]');
-        if (letBtn) {
-          const item = ALPHABET_ITEMS[Number(letBtn.getAttribute('data-alpha-let'))];
-          if (item) speakEnglish(item.ch);
-          return;
-        }
-        const wordBtn = e.target.closest('[data-alpha-word]');
-        if (wordBtn) {
-          const item = ALPHABET_ITEMS[Number(wordBtn.getAttribute('data-alpha-word'))];
-          if (item) speakEnglish(item.word);
-        }
-      });
-
       $('phonicsGrid').addEventListener('click', e => {
         const btn = e.target.closest('[data-phonics-idx]');
         if (!btn) return;
@@ -960,7 +896,6 @@
         if (e.key === 'Enter') checkWord(e.target.value, 'Gõ từ');
       });
 
-      renderAlphabet();
       renderPhonics();
       renderTenses();
       renderQuiz();
