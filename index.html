@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Học &amp; Chơi Tiếng Anh — 2 Chương Trình</title>
+  <title>Học &amp; Chơi Tiếng Anh — Đề Thi Lớp 1–12 &amp; IELTS</title>
   <style>
     :root {
       --bg: #fff9f0; --card: #ffffff; --primary: #ff7b29; --primary-dark: #d95a0c;
@@ -44,6 +44,13 @@
     .tense-box { border: 1.5px solid var(--border); background: #fffaf2; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .formula { background: #eef6ff; border-left: 4px solid var(--blue); padding: 7px 10px; border-radius: 8px; font-weight: 800; font-size: 0.88rem; margin: 6px 0; }
     .ex-line { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 10px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
+
+    .filter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    select { width: 100%; padding: 10px 11px; border-radius: 12px; border: 2px solid #d1d5db; font-size: 0.9rem; font-weight: 700; background: #fff; color: #111827; }
+    .exam-card { border: 1.5px solid #e5e7eb; background: #fffaf5; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .exam-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tag-blue { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .tag-purple { background: #ede9fe; color: #5b21b6; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
 
     .q-item { border: 1.5px solid #e5e7eb; background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -105,8 +112,8 @@
   <div class="wrap">
     <header>
       <div>
-        <h1 id="mainTitle">📚 Tiếng Anh Cho Bé — Học &amp; Trò Chơi</h1>
-        <p id="mainSub">Chọn 1. Chương trình Học hoặc 2. Trò chơi nối âm</p>
+        <h1 id="mainTitle">📚 Tiếng Anh Cho Bé — Học, Đề Thi &amp; Trò Chơi</h1>
+        <p id="mainSub">Chọn 1. Chương trình Học (gồm Đề thi Lớp 1–12 &amp; IELTS) hoặc 2. Trò chơi nối âm</p>
       </div>
       <span class="pill" id="progBadge">CHƯƠNG TRÌNH 1: HỌC</span>
     </header>
@@ -120,9 +127,10 @@
     <div id="prog-learn">
       <div class="card">
         <div class="sub-tabs">
-          <button type="button" class="sub-btn active" id="l-tab-phonics">🔤 Bảng chữ cái, Phiên âm &amp; Phụ âm</button>
+          <button type="button" class="sub-btn active" id="l-tab-phonics">🔤 Chữ cái, Phiên âm &amp; Phụ âm</button>
           <button type="button" class="sub-btn" id="l-tab-tenses">🕒 Các thì &amp; Ví dụ</button>
-          <button type="button" class="sub-btn" id="l-tab-quiz">✍️ Bài tập, Hình ảnh &amp; Hội thoại</button>
+          <button type="button" class="sub-btn" id="l-tab-quiz">✍️ Bài tập &amp; Hội thoại</button>
+          <button type="button" class="sub-btn" id="l-tab-exams">📝 Đề Thi (Lớp 1–12 &amp; IELTS)</button>
         </div>
 
         <!-- Mục 1A: Bảng chữ cái, Phiên âm & Phụ âm -->
@@ -192,6 +200,36 @@
             <div id="dialLinesBox"></div>
             <div id="dialQuizBox" style="margin-top:10px;"></div>
           </div>
+        </div>
+
+        <!-- Mục 1D: Đề thi Lớp 1–12 (2020–2026) & Đề thi IELTS theo đợt -->
+        <div id="l-view-exams" class="hidden">
+          <h3 style="margin:0 0 6px;">Kho Đề Kiểm Tra Năng Lực (Lớp 1–12 &amp; IELTS)</h3>
+          <p class="note" style="margin:0 0 10px;">Lọc theo khối lớp (Lớp 1 đến Lớp 12 hoặc IELTS), chọn mốc năm (2020–2026) hoặc đợt thi IELTS và làm bài đánh giá năng lực trực tiếp.</p>
+
+          <div class="filter-row">
+            <div>
+              <label class="note" style="display:block;font-weight:800;margin-bottom:4px;">1. Chọn khối lớp / IELTS</label>
+              <select id="examLevelSelect"></select>
+            </div>
+            <div>
+              <label class="note" style="display:block;font-weight:800;margin-bottom:4px;">2. Chọn năm (2020–2026) / Đợt</label>
+              <select id="examYearSelect">
+                <option value="all">Tất cả các năm (2020–2026)</option>
+                <option value="2020">Năm 2020</option>
+                <option value="2021">Năm 2021</option>
+                <option value="2022">Năm 2022</option>
+                <option value="2023">Năm 2023</option>
+                <option value="2024">Năm 2024</option>
+                <option value="2025">Năm 2025</option>
+                <option value="2026">Năm 2026</option>
+                <option value="ielts-batch">Các đợt thi IELTS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="exam-card" id="examSummaryBox"></div>
+          <div id="examQuestionsBox"></div>
         </div>
       </div>
     </div>
@@ -428,7 +466,7 @@
         { id: 'q6', cat: 'present', art: 'school', visualNote: 'Hình ảnh: Câu hỏi hiện tại đơn', q: '___ your brother play football on Sundays?', opts: ['Do', 'Does', 'Did', 'Is'], ans: 1, speak: 'Does your brother play football on Sundays?', explain: 'Chủ ngữ số ít "your brother" -> dùng trợ động từ "Does".' },
         { id: 'q7', cat: 'continuous', art: 'cat', visualNote: 'Hình ảnh: Hành động đang diễn ra lúc này', q: 'Look! The cat ___ on the mat now.', opts: ['sleep', 'sleeps', 'is sleeping', 'slept'], ans: 2, speak: 'Look! The cat is sleeping on the mat now.', explain: 'Có "Look!" và "now" -> Hiện tại tiếp diễn: is sleeping.' },
         { id: 'q8', cat: 'continuous', art: 'school', visualNote: 'Hình ảnh: Các bạn đang học bài ngay lúc này', q: 'We ___ an English lesson right now.', opts: ['have', 'are having', 'had', 'will have'], ans: 1, speak: 'We are having an English lesson right now.', explain: 'Có "right now" -> Hiện tại tiếp diễn: are having.' },
-        { id: 'q9', cat: 'continuous', art: 'cat', visualNote: 'Hình ảnh: Con vật đang chạy', q: 'Listen! The bird ___ in the tree.', opts: ['sing', 'is singing', 'sang', 'will sing'], ans: 1, speak: 'Listen! The bird is singing in the tree.', explain: 'Có "Listen!" -> Hiện tại tiếp diễn: is singing.' },
+        { id: 'q9', cat: 'continuous', art: 'cat', visualNote: 'Hình ảnh: Con vật đang hót', q: 'Listen! The bird ___ in the tree.', opts: ['sing', 'is singing', 'sang', 'will sing'], ans: 1, speak: 'Listen! The bird is singing in the tree.', explain: 'Có "Listen!" -> Hiện tại tiếp diễn: is singing.' },
         { id: 'q10', cat: 'past', art: 'zoo', visualNote: 'Hình ảnh: Chuyến đi sở thú hôm qua', q: 'We ___ the zoo yesterday.', opts: ['visit', 'visits', 'visited', 'visiting'], ans: 2, speak: 'We visited the zoo yesterday.', explain: 'Có "yesterday" -> Quá khứ đơn: visited.' },
         { id: 'q11', cat: 'past', art: 'cat', visualNote: 'Hình ảnh: Bữa ăn tối qua', q: 'She ___ a big cake last night.', opts: ['eat', 'eats', 'ate', 'eating'], ans: 2, speak: 'She ate a big cake last night.', explain: 'Có "last night" -> Quá khứ đơn của "eat" là "ate".' },
         { id: 'q12', cat: 'past', art: 'school', visualNote: 'Hình ảnh: Câu hỏi quá khứ đơn', q: 'Did you ___ your homework yesterday?', opts: ['do', 'did', 'does', 'doing'], ans: 0, speak: 'Did you do your homework yesterday?', explain: 'Sau "Did" -> động từ nguyên mẫu "do".' },
@@ -469,11 +507,162 @@
         }
       ];
 
+      /* ---------------- KHO ĐỀ THI LỚP 1–12 (2020–2026) & IELTS ---------------- */
+      const EXAM_SETS = [
+        {
+          id: 'g1_2022', level: 'Lớp 1', year: '2022',
+          source: 'Đề luyện tập theo chuẩn Tiểu học (THCS/TH Chuyên mẫu)',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 1 — Năm 2022 (Nhận diện chữ & từ vựng cơ bản)',
+          items: [
+            { id: 'e1_1', q: 'Look at the picture: A red ___.', art: 'cat', speak: 'A red apple.', opts: ['apple', 'book', 'car', 'fish'], ans: 0, explain: 'Đáp án: apple (quả táo).' },
+            { id: 'e1_2', q: 'Hello! ___ name is Nam.', speak: 'Hello! My name is Nam.', opts: ['My', 'She', 'It', 'They'], ans: 0, explain: 'Giới thiệu tên mình dùng "My name is...".' }
+          ]
+        },
+        {
+          id: 'g1_2026', level: 'Lớp 1', year: '2026',
+          source: 'Đề đánh giá năng lực đầu cấp & giữa kỳ (cập nhật 2026)',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 1 — Năm 2026 (Nghe & nhận diện âm đầu)',
+          items: [
+            { id: 'e1_3', q: 'Which word starts with the letter "S"?', art: 'ship', speak: 'Sun and ship start with S.', opts: ['Sun', 'Cat', 'Dog', 'Bed'], ans: 0, explain: '"Sun" bắt đầu bằng chữ S.' },
+            { id: 'e1_4', q: 'Point to the ___. (Con mèo)', art: 'cat', speak: 'cat', opts: ['cat', 'dog', 'hat', 'cup'], ans: 0, explain: '"cat" nghĩa là con mèo.' }
+          ]
+        },
+        {
+          id: 'g2_2021', level: 'Lớp 2', year: '2021',
+          source: 'Bộ đề mẫu các trường Tiểu học chất lượng cao (2020–2026)',
+          title: 'Đề thi Tiếng Anh Lớp 2 — Năm 2021 (Màu sắc & số đếm)',
+          items: [
+            { id: 'e2_1', q: 'There ___ two birds in the tree.', speak: 'There are two birds in the tree.', opts: ['is', 'are', 'am', 'be'], ans: 1, explain: 'Số nhiều "two birds" dùng "are".' },
+            { id: 'e2_2', q: 'What color is the sky? — It is ___.', speak: 'It is blue.', opts: ['blue', 'red', 'black', 'brown'], ans: 0, explain: 'Bầu trời thường có màu xanh dương (blue).' }
+          ]
+        },
+        {
+          id: 'g3_2023', level: 'Lớp 3', year: '2023',
+          source: 'Đề luyện tập theo CT GDPT 2018 — Khối 3',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 3 — Năm 2023 (Hoạt động hằng ngày)',
+          items: [
+            { id: 'e3_1', q: 'Can you ___ a bike? — Yes, I can.', speak: 'Can you ride a bike?', opts: ['ride', 'eat', 'sleep', 'drink'], ans: 0, explain: 'Cụm từ cố định: "ride a bike" (đi xe đạp).' },
+            { id: 'e3_2', q: 'I ___ to school at seven o\'clock.', speak: 'I go to school at seven o\'clock.', opts: ['go', 'goes', 'going', 'went'], ans: 0, explain: 'Chủ ngữ "I" dùng động từ nguyên mẫu "go".' }
+          ]
+        },
+        {
+          id: 'g4_2024', level: 'Lớp 4', year: '2024',
+          source: 'Đề luyện tập năng lực ngoại ngữ — Khối 4',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 4 — Năm 2024 (Thì hiện tại đơn & tiếp diễn)',
+          items: [
+            { id: 'e4_1', q: 'Listen! The baby ___.', art: 'cat', speak: 'Listen! The baby is crying.', opts: ['cry', 'cries', 'is crying', 'cried'], ans: 2, explain: 'Có "Listen!" -> dùng hiện tại tiếp diễn "is crying".' },
+            { id: 'e4_2', q: 'Where is the post office? — It\'s ___ the bookstore.', speak: 'It is next to the bookstore.', opts: ['next to', 'yesterday', 'tomorrow', 'fast'], ans: 0, explain: 'Giới từ chỉ vị trí: "next to" (bên cạnh).' }
+          ]
+        },
+        {
+          id: 'g5_2025', level: 'Lớp 5', year: '2025',
+          source: 'Đề khảo sát chất lượng đầu vào THCS top (tham khảo 2020–2026)',
+          title: 'Đề khảo sát Tiếng Anh Lớp 5 — Năm 2025 (Quá khứ đơn & đọc hiểu ngắn)',
+          items: [
+            { id: 'e5_1', q: 'We ___ Ha Long Bay last summer.', speak: 'We visited Ha Long Bay last summer.', opts: ['visit', 'visited', 'visiting', 'will visit'], ans: 1, explain: '"last summer" là dấu hiệu thì quá khứ đơn -> visited.' },
+            { id: 'e5_2', q: 'What is the weather like today? — It\'s ___.', speak: 'It is sunny and windy.', opts: ['sunny', 'tall', 'happy', 'hungry'], ans: 0, explain: 'Hỏi thời tiết ("weather") -> chọn tính từ thời tiết "sunny".' }
+          ]
+        },
+        {
+          id: 'g6_2024', level: 'Lớp 6', year: '2024',
+          source: 'Đề kiểm tra đánh giá năng lực THCS trọng điểm (2020–2026)',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 6 — Năm 2024 (Từ vựng, giới từ & thì)',
+          items: [
+            { id: 'e6_1', q: 'There isn\'t ___ milk left in the fridge.', speak: 'There is not any milk left in the fridge.', opts: ['any', 'some', 'many', 'few'], ans: 0, explain: 'Câu phủ định ("isn\'t") với danh từ không đếm được dùng "any".' },
+            { id: 'e6_2', q: 'My school is ___ than hers.', speak: 'My school is bigger than hers.', opts: ['big', 'bigger', 'biggest', 'more big'], ans: 1, explain: 'So sánh hơn với tính từ ngắn "big" -> bigger.' }
+          ]
+        },
+        {
+          id: 'g7_2025', level: 'Lớp 7', year: '2025',
+          source: 'Đề luyện thi HSG & kiểm tra học kỳ THCS top',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 7 — Năm 2025 (So sánh, lời khuyên & quá khứ)',
+          items: [
+            { id: 'e7_1', q: 'You ___ eat too much fast food. It\'s bad for your health.', speak: 'You should not eat too much fast food.', opts: ['should', 'shouldn\'t', 'must to', 'are'], ans: 1, explain: 'Lời khuyên không nên làm gì -> shouldn\'t.' },
+            { id: 'e7_2', q: 'How ___ water do you drink a day?', speak: 'How much water do you drink a day?', opts: ['much', 'many', 'often', 'long'], ans: 0, explain: '"water" không đếm được -> dùng "How much".' }
+          ]
+        },
+        {
+          id: 'g8_2026', level: 'Lớp 8', year: '2026',
+          source: 'Đề luyện tập nâng cao THCS (cập nhật 2026)',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 8 — Năm 2026 (Mệnh đề trạng ngữ, thì & từ loại)',
+          items: [
+            { id: 'e8_1', q: 'While I ___ dinner, the phone rang.', speak: 'While I was having dinner, the phone rang.', opts: ['have', 'had', 'was having', 'am having'], ans: 2, explain: 'Hành động đang diễn ra ("was having") bị hành động khác ("rang") xen vào.' },
+            { id: 'e8_2', q: 'Air pollution is becoming ___ in big cities.', speak: 'Air pollution is becoming more serious.', opts: ['more serious', 'serious', 'most serious', 'seriously'], ans: 0, explain: 'Sau "becoming" là tính từ, tính từ dài dùng so sánh hơn "more serious".' }
+          ]
+        },
+        {
+          id: 'g9_2026', level: 'Lớp 9', year: '2026',
+          source: 'Đề ôn thi vào lớp 10 các trường chuyên & top (2020–2026)',
+          title: 'Đề ôn thi vào 10 Tiếng Anh Lớp 9 — Năm 2026 (Câu điều kiện, câu bị động & từ vựng)',
+          items: [
+            { id: 'e9_1', q: 'If it ___ tomorrow, we will stay at home.', speak: 'If it rains tomorrow, we will stay at home.', opts: ['rains', 'rained', 'will rain', 'raining'], ans: 0, explain: 'Câu điều kiện loại 1: If + hiện tại đơn (rains), mệnh đề chính dùng will + V.' },
+            { id: 'e9_2', q: 'This bridge ___ in 2020.', speak: 'This bridge was built in 2020.', opts: ['builds', 'built', 'was built', 'is built'], ans: 2, explain: 'Cầu được xây dựng ("was built") vào năm 2020 (quá khứ đơn bị động).' }
+          ]
+        },
+        {
+          id: 'g10_2024', level: 'Lớp 10', year: '2024',
+          source: 'Đề kiểm tra định kỳ THPT chuyên & top (2020–2026)',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 10 — Năm 2024 (Hiện tại hoàn thành, danh động từ)',
+          items: [
+            { id: 'e10_1', q: 'She has ___ English for five years.', speak: 'She has learned English for five years.', opts: ['learn', 'learned', 'learning', 'learns'], ans: 1, explain: 'Hiện tại hoàn thành: has + V3/ed (learned).' },
+            { id: 'e10_2', q: 'He enjoys ___ books in his free time.', speak: 'He enjoys reading books in his free time.', opts: ['read', 'reading', 'to read', 'reads'], ans: 1, explain: 'Sau "enjoy" là V-ing (reading).' }
+          ]
+        },
+        {
+          id: 'g11_2025', level: 'Lớp 11', year: '2025',
+          source: 'Đề kiểm tra học kỳ & luyện thi THPT top',
+          title: 'Đề kiểm tra Tiếng Anh Lớp 11 — Năm 2025 (Phân từ, mệnh đề quan hệ & từ vựng học thuật)',
+          items: [
+            { id: 'e11_1', q: 'The book ___ on the table belongs to Minh.', speak: 'The book lying on the table belongs to Minh.', opts: ['lying', 'lies', 'lay', 'lain'], ans: 0, explain: 'Rút gọn mệnh đề quan hệ chủ động dùng hiện tại phân từ "lying".' },
+            { id: 'e11_2', q: 'Global warming has a serious ___ on ecosystems.', speak: 'Global warming has a serious impact on ecosystems.', opts: ['impact', 'invent', 'solve', 'travel'], ans: 0, explain: 'Cụm từ: "have a serious impact on" (có tác động nghiêm trọng tới).' }
+          ]
+        },
+        {
+          id: 'g12_2026', level: 'Lớp 12', year: '2026',
+          source: 'Đề luyện thi Tốt nghiệp THPT & ĐGNL (cấu trúc mới 2025–2026)',
+          title: 'Đề luyện thi Tiếng Anh Lớp 12 — Năm 2026 (Đọc hiểu, đảo ngữ & collocations)',
+          items: [
+            { id: 'e12_1', q: 'Not only ___ the exam, she also won a scholarship.', speak: 'Not only did she pass the exam, she also won a scholarship.', opts: ['she passed', 'did she pass', 'she passes', 'does she pass'], ans: 1, explain: 'Đảo ngữ với "Not only" ở thì quá khứ -> did + S + V.' },
+            { id: 'e12_2', q: 'Renewable energy helps ___ carbon emissions.', speak: 'Renewable energy helps reduce carbon emissions.', opts: ['reduce', 'increase', 'waste', 'ignore'], ans: 0, explain: 'Giảm phát thải carbon -> "reduce carbon emissions".' }
+          ]
+        },
+        {
+          id: 'ielts_2024_q1', level: 'IELTS', year: 'ielts-batch',
+          source: 'Đợt thi IELTS 2024 (Q1–Q2 — Academic / General Training)',
+          title: 'Đề luyện IELTS Đợt 2024 (Q1–Q2) — Paraphrase & Academic Collocations',
+          items: [
+            { id: 'i24_1', q: 'Which phrase is closest in meaning to "mitigate the adverse effects"?', speak: 'mitigate the adverse effects', opts: ['reduce the negative impacts', 'increase the good results', 'ignore the main causes', 'delay the final plan'], ans: 0, explain: '"mitigate" ≈ reduce; "adverse effects" ≈ negative impacts.' },
+            { id: 'i24_2', q: 'In IELTS Task 2, to express concession, we can start a sentence with:', speak: 'Although public transport is affordable, many people still drive.', opts: ['Although', 'Because', 'Therefore', 'Meanwhile'], ans: 0, explain: '"Although" dùng để nêu ý nhượng bộ/tương phản.' }
+          ]
+        },
+        {
+          id: 'ielts_2025_q3', level: 'IELTS', year: 'ielts-batch',
+          source: 'Đợt thi IELTS 2025 (Q3 — Reading & Vocabulary)',
+          title: 'Đề luyện IELTS Đợt 2025 (Q3) — Reading Inference & Cohesion',
+          items: [
+            { id: 'i25_1', q: 'A "substantial surge" in demand means demand has:', speak: 'a substantial surge in demand', opts: ['risen by a large amount', 'remained unchanged', 'fallen slightly', 'disappeared completely'], ans: 0, explain: '"substantial surge" nghĩa là tăng vọt đáng kể.' },
+            { id: 'i25_2', q: '___ urbanization brings job opportunities, it can strain city infrastructure.', speak: 'While urbanization brings job opportunities, it can strain city infrastructure.', opts: ['While', 'Unless', 'Since', 'Whereas'], ans: 0, explain: '"While" đứng đầu mệnh đề chỉ sự tương phản.' }
+          ]
+        },
+        {
+          id: 'ielts_2026_q4', level: 'IELTS', year: 'ielts-batch',
+          source: 'Đợt thi IELTS 2026 (Q4 — Band 7.0+ Practice)',
+          title: 'Đề luyện IELTS Đợt 2026 (Q4) — Band 7.0+ Lexical Resource & Accuracy',
+          items: [
+            { id: 'i26_1', q: 'Governments should allocate more funding ___ early childhood education.', speak: 'allocate more funding to early childhood education', opts: ['to', 'on', 'at', 'with'], ans: 0, explain: 'Cấu trúc chuẩn: "allocate funding to something".' },
+            { id: 'i26_2', q: 'The chart illustrates a marked ___ in smartphone usage between 2020 and 2026.', speak: 'a marked upward trend in smartphone usage', opts: ['upward trend', 'trend upward', 'trending up', 'upwardly trend'], ans: 0, explain: 'Cụm danh từ chuẩn Task 1: "a marked upward trend".' }
+          ]
+        }
+      ];
+
       let activeQuizCat = 'all';
       let quizAnswers = {};
       let activeDialIdx = 0;
       let activeDialLine = -1;
       let dialAnswers = {};
+      let selectedExamLevel = 'Lớp 1';
+      let selectedExamYear = 'all';
+      let examAnswers = {};
 
       function renderAlphabet() {
         $('alphabetGrid').innerHTML = ALPHABET_ITEMS.map((item, idx) => `
@@ -624,17 +813,99 @@
         step();
       }
 
+      function initExamFilters() {
+        const levels = ['Lớp 1','Lớp 2','Lớp 3','Lớp 4','Lớp 5','Lớp 6','Lớp 7','Lớp 8','Lớp 9','Lớp 10','Lớp 11','Lớp 12','IELTS'];
+        $('examLevelSelect').innerHTML = levels.map(lv =>
+          `<option value="${lv}">${lv === 'IELTS' ? '🎯 Đề thi IELTS (Các đợt)' : '📘 ' + lv}</option>`
+        ).join('');
+        $('examLevelSelect').value = selectedExamLevel;
+        $('examYearSelect').value = selectedExamYear;
+      }
+
+      function renderExams() {
+        const filtered = EXAM_SETS.filter(ex => {
+          const okLv = ex.level === selectedExamLevel;
+          if (!okLv) return false;
+          if (selectedExamYear === 'all') return true;
+          return ex.year === selectedExamYear;
+        });
+
+        const allQuestions = filtered.flatMap(ex => ex.items);
+        let rightCnt = 0;
+        allQuestions.forEach(q => {
+          if (examAnswers[q.id] === q.ans) rightCnt++;
+        });
+
+        const pct = allQuestions.length ? Math.round((rightCnt / allQuestions.length) * 100) : 0;
+        let levelEval = 'Cần luyện thêm nền tảng';
+        if (allQuestions.length > 0 && rightCnt === allQuestions.length) levelEval = 'Xuất sắc — Nắm vững toàn bộ câu hỏi trong bộ lọc';
+        else if (pct >= 50) levelEval = 'Khá — Tiếp tục luyện thêm để đạt điểm tối đa';
+
+        $('examSummaryBox').innerHTML = `
+          <div class="exam-meta">
+            <div>
+              <span class="tag-blue">${selectedExamLevel}</span>
+              <span class="tag-purple">${selectedExamYear === 'all' ? '2020–2026' : (selectedExamYear === 'ielts-batch' ? 'Các đợt IELTS' : 'Năm ' + selectedExamYear)}</span>
+            </div>
+            <strong>Kết quả lọc hiện tại: ${rightCnt}/${allQuestions.length} câu (${pct}%)</strong>
+          </div>
+          <div class="note">Đánh giá năng lực: <strong>${levelEval}</strong>. Chọn một khối lớp/IELTS hoặc năm khác ở trên để đổi đề.</div>
+        `;
+
+        if (!filtered.length) {
+          $('examQuestionsBox').innerHTML = `<div class="msg msg-warn">Chưa có đề khớp chính xác với bộ lọc <strong>${selectedExamLevel}</strong> — <strong>${selectedExamYear}</strong>. Hãy chọn <em>"Tất cả các năm (2020–2026)"</em> hoặc <em>"Các đợt thi IELTS"</em> để xem đầy đủ đề của cấp này.</div>`;
+          return;
+        }
+
+        $('examQuestionsBox').innerHTML = filtered.map(ex => `
+          <div class="exam-card">
+            <div style="font-weight:900;font-size:0.98rem;margin-bottom:3px;">${ex.title}</div>
+            <div class="note" style="margin-bottom:8px;">${ex.source}</div>
+            ${ex.items.map(q => {
+              const chosen = examAnswers[q.id];
+              const answered = chosen !== undefined;
+              return `
+                <div class="q-item" style="margin-bottom:8px;">
+                  <div class="q-head">
+                    <strong>${q.q}</strong>
+                    <button type="button" class="btn btn-g btn-sm" data-espeak="${q.id}">🔊</button>
+                  </div>
+                  ${q.art ? `<div class="q-visual">${artSvg(q.art)}<div class="note">Gợi ý hình ảnh minh họa</div></div>` : ''}
+                  <div class="opt-list">
+                    ${q.opts.map((opt, idx) => {
+                      let cls = 'opt-btn';
+                      if (answered) {
+                        if (idx === q.ans) cls += ' right';
+                        else if (idx === chosen) cls += ' wrong';
+                      }
+                      return `<button type="button" class="${cls}" data-eqid="${q.id}" data-eoidx="${idx}">${opt}</button>`;
+                    }).join('')}
+                  </div>
+                  ${answered ? `<div class="msg ${chosen === q.ans ? 'msg-ok' : 'msg-warn'}" style="margin-top:8px;">${chosen === q.ans ? '✅ Đúng!' : '💡 Giải thích:'} ${q.explain}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+      }
+
       function switchLearnSub(sub) {
         stopSpeechAndDial();
         $('l-view-phonics').classList.toggle('hidden', sub !== 'phonics');
         $('l-view-tenses').classList.toggle('hidden', sub !== 'tenses');
         $('l-view-quiz').classList.toggle('hidden', sub !== 'quiz');
+        $('l-view-exams').classList.toggle('hidden', sub !== 'exams');
+
         $('l-tab-phonics').classList.toggle('active', sub === 'phonics');
         $('l-tab-tenses').classList.toggle('active', sub === 'tenses');
         $('l-tab-quiz').classList.toggle('active', sub === 'quiz');
+        $('l-tab-exams').classList.toggle('active', sub === 'exams');
+
         if (sub === 'quiz') {
           renderQuiz();
           renderDialogue();
+        } else if (sub === 'exams') {
+          renderExams();
         }
       }
 
@@ -682,7 +953,7 @@
       const startCh = w => !w ? null : w[0];
       const labelCh = c => c ? `Âm [${c.toUpperCase()}] (${IPA[c] || '/' + c + '/'})` : 'Tự do';
 
-      const KEY = 'noi_am_2prog_rich_v1';
+      const KEY = 'noi_am_2prog_exams_v1';
       let hist = [];
       try {
         const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -1009,6 +1280,7 @@
       $('l-tab-phonics').addEventListener('click', () => switchLearnSub('phonics'));
       $('l-tab-tenses').addEventListener('click', () => switchLearnSub('tenses'));
       $('l-tab-quiz').addEventListener('click', () => switchLearnSub('quiz'));
+      $('l-tab-exams').addEventListener('click', () => switchLearnSub('exams'));
 
       $('alphabetGrid').addEventListener('click', e => {
         const letBtn = e.target.closest('[data-alpha-let]');
@@ -1102,6 +1374,46 @@
         renderDialogue();
       });
 
+      $('examLevelSelect').addEventListener('change', e => {
+        selectedExamLevel = e.target.value;
+        if (selectedExamLevel === 'IELTS') {
+          selectedExamYear = 'ielts-batch';
+          $('examYearSelect').value = 'ielts-batch';
+        } else if (selectedExamYear === 'ielts-batch') {
+          selectedExamYear = 'all';
+          $('examYearSelect').value = 'all';
+        }
+        renderExams();
+      });
+
+      $('examYearSelect').addEventListener('change', e => {
+        selectedExamYear = e.target.value;
+        if (selectedExamYear === 'ielts-batch') {
+          selectedExamLevel = 'IELTS';
+          $('examLevelSelect').value = 'IELTS';
+        }
+        renderExams();
+      });
+
+      $('examQuestionsBox').addEventListener('click', e => {
+        const spBtn = e.target.closest('[data-espeak]');
+        if (spBtn) {
+          const qid = spBtn.getAttribute('data-espeak');
+          for (const ex of EXAM_SETS) {
+            const found = ex.items.find(x => x.id === qid);
+            if (found) {
+              speakEnglish(found.speak || found.q);
+              break;
+            }
+          }
+          return;
+        }
+        const optBtn = e.target.closest('[data-eqid]');
+        if (!optBtn) return;
+        examAnswers[optBtn.getAttribute('data-eqid')] = Number(optBtn.getAttribute('data-eoidx'));
+        renderExams();
+      });
+
       $('btnNewRound').addEventListener('click', newRoundSetup);
       $('t-setup').addEventListener('click', () => tab('setup'));
       $('t-play').addEventListener('click', () => tab('play'));
@@ -1179,6 +1491,8 @@
       renderTenses();
       renderQuiz();
       renderDialogue();
+      initExamFilters();
+      renderExams();
       setPlayMode('bot');
       drawHist();
       switchProgram('learn');
