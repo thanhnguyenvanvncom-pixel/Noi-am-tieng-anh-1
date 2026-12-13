@@ -3,23 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WordChain Kids & TV — Nối Từ, Học Tiếng Anh & 100 Truyện Hình</title>
+  <title>WordChain Kids &amp; TV — Nối Từ, Học Tiếng Anh, 100 Truyện Cổ Tích &amp; 100 Bài Hát</title>
 
-  <!-- Google Fonts: Fredoka (playful cartoon display), Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-
-  <!-- Font Awesome Icons -->
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,10 +28,6 @@
             popIn: {
               '0%': { opacity: '0', transform: 'scale(0.92) translateY(8px)' },
               '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
-            },
-            wiggle: {
-              '0%, 100%': { transform: 'rotate(-2deg)' },
-              '50%': { transform: 'rotate(2deg)' },
             },
             shakeX: {
               '0%, 100%': { transform: 'translateX(0)' },
@@ -52,7 +43,6 @@
           },
           animation: {
             'pop-in': 'popIn 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.28)',
-            'wiggle': 'wiggle 2.4s ease-in-out infinite',
             'shake-x': 'shakeX 0.4s ease-in-out',
             'bob': 'bob 3s ease-in-out infinite',
           },
@@ -66,18 +56,17 @@
       --bg-top: #e0f7ff;
       --bg-mid: #f6fbff;
       --bg-bot: #fff6e5;
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.95);
       --card-border: #bae6fd;
       --text-main: #0f172a;
       --text-muted: #475569;
     }
 
-    /* Warm Eye-Care Mode ("Ánh sáng dịu mắt") for kids & TV viewing */
     body.eye-care {
       --bg-top: #f5ebd6;
       --bg-mid: #faf2e2;
       --bg-bot: #efe2c6;
-      --card-bg: rgba(253, 248, 236, 0.96);
+      --card-bg: rgba(253, 248, 236, 0.97);
       --card-border: #dec99f;
       --text-main: #292218;
       --text-muted: #665842;
@@ -102,9 +91,9 @@
     }
 
     .toon-hover:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: #38bdf8;
-      box-shadow: 0 14px 0 rgba(2, 132, 199, 0.14), 0 18px 32px rgba(14, 116, 144, 0.12);
+      box-shadow: 0 13px 0 rgba(2, 132, 199, 0.13), 0 16px 28px rgba(14, 116, 144, 0.11);
     }
 
     .toon-btn {
@@ -120,8 +109,11 @@
       transform: translateY(3px);
       box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
     }
+    .toon-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
-    /* TV Mode ("Chế độ Tivi") enlarges text & touch/remote targets for living room TVs */
     body.tv-mode .tv-container {
       max-width: 1520px;
     }
@@ -146,28 +138,45 @@
       font-size: 1.1rem !important;
     }
 
-    /* Spin Wheel Pointer & Smooth CSS Rotation */
     #wheel-disc {
       transition: transform 4.2s cubic-bezier(0.14, 0.86, 0.22, 1);
     }
 
     .story-word {
       display: inline-block;
-      padding: 0.1rem 0.28rem;
-      margin: 0.05rem 0.04rem;
+      padding: 0.08rem 0.26rem;
+      margin: 0.04rem;
       border-radius: 0.45rem;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .story-word:hover {
       background-color: #fef08a;
       color: #0f172a;
-      transform: translateY(-1px);
     }
     .story-word.active-word {
-      background-color: #38bdf8;
+      background-color: #0ea5e9;
       color: #ffffff;
       font-weight: 700;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 0.72s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .is-playing .eq-bar {
+      animation-play-state: running;
+    }
+
+    .lyric-line-card.is-active-lyric {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      box-shadow: 0 6px 0 rgba(2, 132, 199, 0.16);
     }
 
     #confetti-canvas {
@@ -180,18 +189,14 @@
     }
   </style>
 </head>
-<body class="font-sans antialiased overflow-x-hidden">
-  <!-- Celebration Confetti Canvas -->
+<body class="font-sans antialiased overflow-x-hidden flex flex-col">
   <canvas id="confetti-canvas"></canvas>
-
-  <!-- Toast Notifications -->
   <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
 
-  <!-- Top Navigation & TV / Eye-Care Bar -->
+  <!-- Header & Navigation -->
   <header class="sticky top-0 z-40 toon-card border-x-0 border-t-0 rounded-none">
     <div class="tv-container max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <!-- Brand Logo -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-amber-400 text-white flex items-center justify-center text-xl shadow-md animate-bob shrink-0">
@@ -203,16 +208,15 @@
                   WordChain Kids &amp; TV
                 </span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950">
-                  100 TRUYỆN + NỐI TỪ
+                  NỐI TỪ • 100 TRUYỆN • 100 BÀI HÁT
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-slate-600 font-medium">
-                Nối từ tiếng Anh • Vòng quay chọn lượt • Học IPA &amp; 12 Thì • Kể chuyện hình ảnh
+                Nối từ tiếng Anh • Vòng quay chọn lượt • Học IPA &amp; 12 Thì • 100 Truyện cổ tích • 100 Bài hát
               </p>
             </div>
           </div>
 
-          <!-- Quick Toggles on Small Screens -->
           <div class="flex xl:hidden items-center gap-2">
             <button
               type="button"
@@ -231,7 +235,6 @@
           </div>
         </div>
 
-        <!-- Primary Navigation Tabs -->
         <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 xl:pb-0" aria-label="Danh mục chính">
           <button
             type="button"
@@ -248,9 +251,19 @@
             onclick="switchTab('stories')"
             class="nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-white text-slate-700 border-2 border-sky-200"
           >
-            <i class="fa-solid fa-book-open-reader text-rose-500"></i>
-            <span>100 Truyện Hình</span>
+            <i class="fa-solid fa-wand-magic-sparkles text-rose-500"></i>
+            <span>100 Truyện Cổ Tích</span>
             <span id="nav-stories-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-700">0/100</span>
+          </button>
+          <button
+            type="button"
+            id="nav-music"
+            onclick="switchTab('music')"
+            class="nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-white text-slate-700 border-2 border-sky-200"
+          >
+            <i class="fa-solid fa-music text-amber-500"></i>
+            <span>100 Bài Hát</span>
+            <span id="nav-music-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800">0/100</span>
           </button>
           <button
             type="button"
@@ -269,7 +282,7 @@
             class="nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-white text-slate-700 border-2 border-sky-200"
           >
             <i class="fa-solid fa-spell-check text-emerald-600"></i>
-            <span>Chữ Cái &amp; IPA</span>
+            <span>Bảng Chữ Cái &amp; IPA</span>
           </button>
           <button
             type="button"
@@ -278,7 +291,7 @@
             class="nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-white text-slate-700 border-2 border-sky-200"
           >
             <i class="fa-solid fa-layer-group text-purple-600"></i>
-            <span>12 Thì &amp; Câu</span>
+            <span>12 Thì &amp; Cấu Trúc</span>
           </button>
           <button
             type="button"
@@ -291,14 +304,12 @@
           </button>
         </nav>
 
-        <!-- Desktop Comfort & Sound Controls -->
         <div class="hidden xl:flex items-center gap-2 shrink-0">
           <button
             type="button"
             id="btn-eye-care"
             onclick="toggleEyeCare()"
             class="toon-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100 text-amber-950 border-2 border-amber-300 flex items-center gap-1.5"
-            title="Chế độ ánh sáng dịu mắt cho trẻ & màn hình TV"
           >
             <i class="fa-solid fa-eye"></i>
             <span id="eye-care-label">Dịu mắt: Tắt</span>
@@ -308,7 +319,6 @@
             id="btn-tv-mode"
             onclick="toggleTvMode()"
             class="toon-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-950 border-2 border-sky-300 flex items-center gap-1.5"
-            title="Phóng to chữ & nút bấm để xem trên Tivi"
           >
             <i class="fa-solid fa-tv"></i>
             <span id="tv-mode-label">Chế độ Tivi: Tắt</span>
@@ -318,10 +328,9 @@
             id="btn-sfx"
             onclick="toggleSfx()"
             class="toon-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-950 border-2 border-emerald-300 flex items-center gap-1.5"
-            title="Bật/Tắt hiệu ứng âm thanh trò chơi"
           >
             <i id="sfx-icon" class="fa-solid fa-music"></i>
-            <span id="sfx-label">Nhạc nền/SFX: Bật</span>
+            <span id="sfx-label">Âm thanh: Bật</span>
           </button>
           <select
             id="accent-select"
@@ -337,297 +346,242 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="tv-container flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: WORD CHAIN GAME + SPIN WHEEL                                 -->
+    <!-- TAB 1: WORD CHAIN GAME & SPIN WHEEL                                 -->
     <!-- =================================================================== -->
     <section id="tab-game" class="tab-panel space-y-6">
-
-      <!-- Lobby: Mode Setup + Spin Wheel -->
-      <div id="game-lobby" class="toon-card rounded-3xl p-6 sm:p-8 space-y-7">
-        <div class="text-center max-w-3xl mx-auto space-y-2">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-800 border-2 border-sky-300">
-            <i class="fa-solid fa-sparkles text-amber-500"></i> NỐI CHỮ CÁI CUỐI • 3 PHÚT / LƯỢT • TỐI ĐA 3 LẦN SAI
-          </span>
-          <h1 class="tv-h1 font-display font-bold text-3xl sm:text-4xl text-slate-900">
-            Trò Chơi Nối Từ Tiếng Anh Cho Bé &amp; Gia Đình
-          </h1>
-          <p class="tv-body text-slate-600 text-sm sm:text-base">
-            Từ sau bắt đầu bằng chữ cái cuối của từ trước — ví dụ:
-            <strong class="text-indigo-700">Toda<span class="px-1 rounded bg-amber-200 text-amber-950">y</span></strong>
-            <i class="fa-solid fa-arrow-right mx-1 text-slate-400"></i>
-            <strong class="text-emerald-700"><span class="px-1 rounded bg-amber-200 text-amber-950">Y</span>ellow</strong>.
-            Có thể <strong>gõ chữ</strong> hoặc <strong>nói qua Micro</strong>!
-          </p>
+      <div id="game-lobby" class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              <i class="fa-solid fa-gamepad mr-1"></i> LUẬT CHƠI NỐI TỪ TIẾNG ANH
+            </span>
+            <h1 class="tv-h1 font-display font-bold text-2xl sm:text-4xl text-slate-900 mt-2">
+              Nối Từ Tiếng Anh Cùng Bé &amp; Tivi
+            </h1>
+            <p class="tv-body text-sm sm:text-base text-slate-600 mt-1">
+              Chữ cái cuối của từ trước nối thành chữ cái đầu của từ sau (VD: <strong>Toda<u>y</u> → <u>Y</u>ellow</strong>). Mỗi lượt <strong>3 phút</strong>, sai hoặc hết giờ mất <strong>1 mạng</strong> (hết <strong>3 mạng</strong> thua).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="startWordChainMatch()"
+            class="tv-btn toon-btn px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 text-white font-display font-bold text-lg flex items-center justify-center gap-2.5 shrink-0"
+          >
+            <i class="fa-solid fa-play"></i>
+            <span>Bắt Đầu Chơi Ngay</span>
+          </button>
         </div>
 
-        <!-- Spin Wheel + Mode Selection -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <!-- Left: Spin Wheel to Choose Who Speaks First -->
-          <div class="lg:col-span-5 rounded-3xl p-5 bg-gradient-to-b from-amber-50 to-sky-50 border-2 border-amber-200 flex flex-col items-center text-center space-y-3">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950">
-              <i class="fa-solid fa-dharmachakra mr-1"></i> VÒNG QUAY CHỌN NGƯỜI NÓI TRƯỚC
-            </span>
-
-            <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center my-1">
-              <!-- Top Pointer Arrow -->
-              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-rose-600 text-3xl drop-shadow">
-                <i class="fa-solid fa-caret-down"></i>
-              </div>
-
-              <!-- Rotating Wheel SVG -->
-              <svg id="wheel-disc" viewBox="0 0 200 200" class="w-full h-full rounded-full shadow-lg border-4 border-white">
-                <!-- Slice 1 (0 - 180 deg): Player 1 -->
-                <path d="M100,100 L100,0 A100,100 0 0,1 100,200 Z" fill="#38bdf8" />
-                <!-- Slice 2 (180 - 360 deg): Player 2 / Robot -->
-                <path d="M100,100 L100,200 A100,100 0 0,1 100,0 Z" fill="#fbbf24" />
-                <circle cx="100" cy="100" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
-                <text x="144" y="96" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" transform="rotate(90 144 96)">NGƯỜI 1</text>
-                <text x="56" y="96" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" transform="rotate(-90 56 96)">NGƯỜI 2 / AI</text>
-              </svg>
-
-              <div class="w-11 h-11 rounded-full bg-rose-500 text-white flex items-center justify-center font-display font-bold text-xs shadow z-10 pointer-events-none">
-                GO!
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Spin Wheel First Player Selector -->
+          <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-amber-50 to-sky-50 border-2 border-amber-300 p-5 flex flex-col items-center text-center space-y-4">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-300 text-amber-950">
+                VÒNG QUAY MAY MẮN
+              </span>
+              <h2 class="font-display font-bold text-xl text-slate-900 mt-1.5">
+                Quay Chọn Người Nói Trước
+              </h2>
             </div>
 
-            <div id="wheel-result-text" class="text-sm font-extrabold text-sky-900 bg-white px-4 py-2 rounded-2xl border border-sky-200 w-full">
+            <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+              <div class="w-0 h-0 border-l-[13px] border-l-transparent border-r-[13px] border-r-transparent border-t-[24px] border-t-rose-600 z-20 -mt-56 drop-shadow"></div>
+              <svg id="wheel-disc" viewBox="0 0 200 200" class="w-full h-full rounded-full shadow-lg border-4 border-white">
+                <path d="M100,100 L100,0 A100,100 0 0,1 100,200 Z" fill="#38bdf8" />
+                <path d="M100,100 L100,200 A100,100 0 0,1 100,0 Z" fill="#fbbf24" />
+                <circle cx="100" cy="100" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+                <text x="145" y="104" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">NGƯỜI 1</text>
+                <text x="55" y="104" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">NGƯỜI 2/AI</text>
+              </svg>
+            </div>
+
+            <div id="wheel-result-text" class="px-4 py-2 rounded-2xl bg-white border-2 border-sky-200 text-xs sm:text-sm font-extrabold text-slate-900">
               Người đi trước hiện tại: Người chơi 1
             </div>
 
             <button
               type="button"
-              id="btn-spin-wheel"
               onclick="spinFirstPlayerWheel()"
-              class="tv-btn toon-btn w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2"
+              class="toon-btn px-5 py-2.5 rounded-2xl bg-amber-400 text-amber-950 font-display font-bold text-sm flex items-center gap-2"
             >
-              <i class="fa-solid fa-rotate"></i>
-              <span>Quay chọn người nói trước</span>
+              <i class="fa-solid fa-dharmachakra"></i>
+              <span>Quay Chọn Người Đi Trước</span>
             </button>
           </div>
 
-          <!-- Right: Game Mode & Player Names -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Mode: Vs Robot AI -->
+          <!-- Game Mode & Player Names -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div
                 id="card-mode-ai"
                 onclick="selectGameMode('ai')"
                 class="toon-hover cursor-pointer rounded-3xl p-5 bg-sky-50 border-3 border-sky-500 space-y-3"
               >
                 <div class="flex items-center justify-between">
-                  <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl shadow">
+                  <span class="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl">
                     <i class="fa-solid fa-robot"></i>
-                  </div>
-                  <span id="badge-ai" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500 text-white">Đang chọn</span>
+                  </span>
+                  <span id="badge-ai" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-sky-500 text-white">
+                    Đang chọn
+                  </span>
                 </div>
-                <h2 class="font-display font-bold text-lg text-slate-900">Đấu Với Robot AI</h2>
-                <p class="text-xs sm:text-sm text-slate-600">
-                  Robot tự động nối từ, đọc phát âm chuẩn và dịch nghĩa tiếng Việt.
-                </p>
-                <div onclick="event.stopPropagation()">
-                  <div class="text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">Cấp độ Robot:</div>
-                  <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" id="diff-easy" onclick="setAiDifficulty('easy')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border-2 border-slate-200">
-                      🌱 Dễ
-                    </button>
-                    <button type="button" id="diff-medium" onclick="setAiDifficulty('medium')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white border-2 border-sky-600">
-                      ⚡ Vừa
-                    </button>
-                    <button type="button" id="diff-hard" onclick="setAiDifficulty('hard')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border-2 border-slate-200">
-                      🔥 Khó
-                    </button>
-                  </div>
+                <h3 class="font-display font-bold text-lg text-slate-900">Chơi Với Robot AI</h3>
+                <p class="text-xs text-slate-600">Luyện phản xạ nối từ tiếng Anh cùng Robot có 3 mức độ.</p>
+                <div class="grid grid-cols-3 gap-1.5 pt-1" onclick="event.stopPropagation()">
+                  <button type="button" id="diff-easy" onclick="setAiDifficulty('easy')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border-2 border-slate-200">
+                    Dễ
+                  </button>
+                  <button type="button" id="diff-medium" onclick="setAiDifficulty('medium')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white border-2 border-sky-600">
+                    Vừa
+                  </button>
+                  <button type="button" id="diff-hard" onclick="setAiDifficulty('hard')" class="py-2 px-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border-2 border-slate-200">
+                    Khó
+                  </button>
                 </div>
               </div>
 
-              <!-- Mode: 2 Players -->
               <div
                 id="card-mode-pvp"
                 onclick="selectGameMode('pvp')"
                 class="toon-hover cursor-pointer rounded-3xl p-5 bg-white border-2 border-slate-200 space-y-3"
               >
                 <div class="flex items-center justify-between">
-                  <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shadow">
+                  <span class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl">
                     <i class="fa-solid fa-users"></i>
-                  </div>
-                  <span id="badge-pvp" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white">Đang chọn</span>
+                  </span>
+                  <span id="badge-pvp" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500 text-white">
+                    Đang chọn
+                  </span>
                 </div>
-                <h2 class="font-display font-bold text-lg text-slate-900">Chơi 2 Người</h2>
-                <p class="text-xs sm:text-sm text-slate-600">
-                  Hai bé hoặc thành viên gia đình thay phiên nối từ, mỗi lượt 3 phút, sai 3 lần thua.
-                </p>
-                <div class="space-y-2 pt-1" onclick="event.stopPropagation()">
-                  <input
-                    type="text"
-                    id="p1-name-input"
-                    value="Người chơi 1"
-                    maxlength="24"
-                    oninput="syncWheelLabels()"
-                    placeholder="Tên người chơi 1"
-                    class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 border-2 border-slate-200 focus:border-sky-400 focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    id="p2-name-input"
-                    value="Người chơi 2"
-                    maxlength="24"
-                    oninput="syncWheelLabels()"
-                    placeholder="Tên người chơi 2"
-                    class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 border-2 border-slate-200 focus:border-emerald-400 focus:outline-none"
-                  />
+                <h3 class="font-display font-bold text-lg text-slate-900">Chơi 2 Người</h3>
+                <p class="text-xs text-slate-600">Thi đấu luân phiên trên cùng màn hình hoặc TV phòng khách.</p>
+                <div class="text-xs font-bold text-emerald-700 pt-1">
+                  <i class="fa-solid fa-check-circle mr-1"></i>3 phút/lượt • 3 mạng mỗi người
                 </div>
               </div>
             </div>
 
-            <!-- Start Match CTA -->
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-4">
-              <div class="text-xs sm:text-sm font-semibold text-emerald-950">
-                <i class="fa-solid fa-circle-info text-emerald-600 mr-1.5"></i>
-                Mỗi người có <strong>3 mạng</strong> và <strong>3 phút (180s)</strong> cho mỗi lượt nối từ.
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="p1-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">Tên Người chơi 1</label>
+                <input
+                  type="text"
+                  id="p1-name-input"
+                  value="Bé Minh"
+                  oninput="syncWheelLabels()"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-bold text-slate-900"
+                />
               </div>
-              <button
-                type="button"
-                id="btn-start-match"
-                onclick="startWordChainMatch()"
-                class="tv-btn toon-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold text-base flex items-center justify-center gap-2 shrink-0"
-              >
-                <i class="fa-solid fa-play"></i>
-                <span>Bắt đầu chơi ngay</span>
-              </button>
+              <div>
+                <label for="p2-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">Tên Người chơi 2 (khi chơi 2 người)</label>
+                <input
+                  type="text"
+                  id="p2-name-input"
+                  value="Bé An"
+                  oninput="syncWheelLabels()"
+                  class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-bold text-slate-900"
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Active Game Arena -->
-      <div id="game-arena" class="hidden space-y-5">
-        <!-- Top Players + 3-Minute Countdown + Lives -->
+      <div id="game-arena" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <!-- Player 1 Card -->
           <div id="arena-p1-card" class="lg:col-span-4 toon-card rounded-3xl p-4 border-3 border-sky-500 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-xl shrink-0">
-                <i class="fa-solid fa-child-reaching"></i>
+              <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-child"></i>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h3 id="arena-p1-name" class="font-display font-bold text-lg text-slate-900 truncate">Người chơi 1</h3>
-                  <span id="arena-p1-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500 text-white">
-                    Lượt đi
-                  </span>
+                <div class="flex items-center gap-2">
+                  <span id="arena-p1-name" class="font-display font-bold text-lg text-slate-900 truncate">Người chơi 1</span>
+                  <span id="arena-p1-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500 text-white">Lượt đi</span>
                 </div>
-                <div class="flex items-center gap-3 mt-1">
-                  <span class="text-xs sm:text-sm font-extrabold text-sky-700">Điểm: <span id="arena-p1-score">0</span></span>
-                  <div id="arena-p1-hearts" class="flex items-center gap-1 text-base"></div>
-                </div>
+                <div id="arena-p1-hearts" class="flex items-center gap-1 mt-1 text-sm"></div>
               </div>
             </div>
-          </div>
-
-          <!-- Center 3-Minute Timer -->
-          <div class="lg:col-span-4 toon-card rounded-3xl p-4 bg-amber-50/90 border-amber-300 flex flex-col items-center justify-center text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
-              <i class="fa-solid fa-stopwatch mr-1"></i> Đếm ngược lượt (3:00)
-            </div>
-            <div id="turn-timer-display" class="font-display font-bold text-3xl sm:text-4xl text-emerald-600 tabular-nums my-0.5">
-              03:00
-            </div>
-            <div class="w-full max-w-xs h-2.5 bg-amber-200/80 rounded-full overflow-hidden">
-              <div id="turn-timer-bar" class="h-full bg-emerald-500 transition-all duration-1000" style="width: 100%"></div>
+            <div class="text-right shrink-0 ml-2">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Điểm</div>
+              <div id="arena-p1-score" class="font-display font-bold text-2xl text-sky-700">0</div>
             </div>
           </div>
 
-          <!-- Player 2 / Robot Card -->
-          <div id="arena-p2-card" class="lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-85 flex items-center justify-between">
+          <div class="lg:col-span-4 toon-card rounded-3xl p-4 flex flex-col items-center justify-center text-center">
+            <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Đồng hồ lượt (3:00)</div>
+            <div id="turn-timer-display" class="font-display font-bold text-3xl sm:text-4xl text-emerald-700 mt-0.5">03:00</div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden mt-2">
+              <div id="turn-timer-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div id="arena-p2-card" class="lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-80 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
-              <div id="arena-p2-icon" class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shrink-0">
+              <div id="arena-p2-icon" class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
                 <i class="fa-solid fa-robot"></i>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h3 id="arena-p2-name" class="font-display font-bold text-lg text-slate-900 truncate">Robot AI</h3>
-                  <span id="arena-p2-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white">
-                    Lượt đi
-                  </span>
+                <div class="flex items-center gap-2">
+                  <span id="arena-p2-name" class="font-display font-bold text-lg text-slate-900 truncate">Robot AI</span>
+                  <span id="arena-p2-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white">Lượt đi</span>
                 </div>
-                <div class="flex items-center gap-3 mt-1">
-                  <span class="text-xs sm:text-sm font-extrabold text-emerald-700">Điểm: <span id="arena-p2-score">0</span></span>
-                  <div id="arena-p2-hearts" class="flex items-center gap-1 text-base"></div>
-                </div>
+                <div id="arena-p2-hearts" class="flex items-center gap-1 mt-1 text-sm"></div>
               </div>
+            </div>
+            <div class="text-right shrink-0 ml-2">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Điểm</div>
+              <div id="arena-p2-score" class="font-display font-bold text-2xl text-emerald-700">0</div>
             </div>
           </div>
         </div>
 
-        <!-- Word Board & Input Controls -->
-        <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
-          <!-- Status & Action Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-slate-100">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3.5 py-1.5 rounded-2xl bg-sky-100 text-sky-900 text-xs sm:text-sm font-extrabold">
-                Đã nối: <span id="chain-count-label">0</span> từ
+        <div class="toon-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+                Chữ cái bắt đầu cần nối: <strong id="required-letter-pill" class="text-base ml-1">BẤT KỲ</strong>
               </span>
-              <span class="px-3.5 py-1.5 rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-300 text-xs sm:text-sm font-extrabold">
-                Chữ cái bắt đầu:
-                <span id="required-letter-pill" class="ml-1 px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-display text-base">BẤT KỲ</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-950 border border-sky-300">
+                Đã nối: <strong id="chain-count-label" class="ml-1">0</strong> từ
               </span>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onclick="spinFirstPlayerWheel()"
-                class="toon-btn px-3.5 py-2 rounded-xl bg-amber-100 text-amber-950 border-2 border-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
-              >
-                <i class="fa-solid fa-rotate"></i>
-                <span>Quay lượt</span>
-              </button>
+            <div class="flex items-center gap-2">
               <button
                 type="button"
                 onclick="giveWordHint()"
-                class="toon-btn px-3.5 py-2 rounded-xl bg-purple-100 text-purple-900 border-2 border-purple-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-amber-100 text-amber-950 border-2 border-amber-300 text-xs sm:text-sm font-extrabold"
               >
-                <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                <span>Gợi ý</span>
-              </button>
-              <button
-                type="button"
-                onclick="startWordChainMatch()"
-                class="toon-btn px-3.5 py-2 rounded-xl bg-sky-100 text-sky-900 border-2 border-sky-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
-              >
-                <i class="fa-solid fa-rotate-right"></i>
-                <span>Ván mới</span>
+                <i class="fa-solid fa-lightbulb mr-1 text-amber-600"></i>Gợi ý từ
               </button>
               <button
                 type="button"
                 onclick="returnToGameLobby()"
-                class="toon-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 border-2 border-slate-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 border-2 border-slate-300 text-xs sm:text-sm font-extrabold"
               >
-                <i class="fa-solid fa-sliders"></i>
-                <span>Đổi chế độ</span>
+                <i class="fa-solid fa-arrow-left mr-1"></i>Đổi chế độ
               </button>
             </div>
           </div>
 
-          <!-- Current Word Showcase -->
-          <div class="text-center py-2">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Từ hiện tại trên bảng</div>
-            <div class="inline-flex flex-col items-center bg-gradient-to-b from-sky-50 to-white border-3 border-sky-200 rounded-3xl px-7 sm:px-12 py-5 min-w-[280px] sm:min-w-[420px] max-w-full">
-              <div id="current-word-display" class="tv-word font-display font-bold text-4xl sm:text-5xl text-slate-900 break-all">
-                Sẵn sàng!
-              </div>
-              <div id="current-word-ipa" class="text-xs sm:text-sm font-mono font-bold text-indigo-600 mt-1">
-                Hãy nhập hoặc nói 1 từ tiếng Anh
-              </div>
-              <div id="current-word-vi" class="hidden mt-2.5 px-4 py-1.5 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-sm sm:text-base font-extrabold"></div>
+          <div class="text-center py-4 space-y-2">
+            <div id="current-word-display" class="tv-word font-display font-bold text-4xl sm:text-6xl text-slate-900">
+              Sẵn sàng!
+            </div>
+            <div id="current-word-ipa" class="text-sm font-mono font-bold text-indigo-700">
+              Gõ hoặc bấm Nói (Micro) để bắt đầu nối từ
+            </div>
+            <div id="current-word-vi" class="hidden inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-sm sm:text-base font-extrabold"></div>
+            <div>
               <button
                 type="button"
                 id="btn-speak-current"
                 onclick="speakCurrentChainWord()"
-                class="hidden mt-3 toon-btn px-4 py-1.5 rounded-full bg-sky-500 text-white text-xs sm:text-sm font-extrabold items-center gap-1.5"
+                class="hidden toon-btn mt-2 px-4 py-1.5 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 text-xs font-extrabold items-center gap-1.5"
               >
                 <i class="fa-solid fa-volume-high"></i>
                 <span>Nghe phát âm</span>
@@ -635,119 +589,110 @@
             </div>
           </div>
 
-          <!-- Input Form: Text Box + Voice Mic + Submit -->
-          <form id="chain-word-form" onsubmit="handleWordChainSubmit(event)" class="max-w-2xl mx-auto space-y-3">
-            <div class="flex flex-col sm:flex-row items-stretch gap-3">
-              <input
-                type="text"
-                id="chain-word-input"
-                autocomplete="off"
-                autocapitalize="none"
-                spellcheck="false"
-                placeholder="Gõ từ tiếng Anh (VD: today, yellow)..."
-                class="tv-body flex-1 px-4 py-3.5 rounded-2xl bg-white border-3 border-sky-300 focus:border-sky-500 focus:outline-none text-base sm:text-lg font-extrabold text-slate-900 placeholder:font-semibold placeholder:text-slate-400"
-              />
-              <button
-                type="button"
-                id="btn-chain-mic"
-                onclick="toggleChainSpeechInput()"
-                class="tv-btn toon-btn px-5 py-3.5 rounded-2xl bg-rose-100 text-rose-800 border-2 border-rose-300 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shrink-0"
-              >
-                <i id="chain-mic-icon" class="fa-solid fa-microphone"></i>
-                <span id="chain-mic-label">Nói (Micro)</span>
-              </button>
-              <button
-                type="submit"
-                id="btn-chain-submit"
-                class="tv-btn toon-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-display font-bold text-base flex items-center justify-center gap-2 shrink-0"
-              >
-                <span id="chain-submit-label">Gửi từ</span>
-                <i class="fa-solid fa-paper-plane"></i>
-              </button>
-            </div>
+          <div id="chain-feedback-banner" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5"></div>
 
-            <div id="chain-mic-status" class="hidden text-center text-xs sm:text-sm font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl py-2 px-3">
-              <i class="fa-solid fa-microphone-lines mr-1.5 animate-pulse"></i>
-              Đang lắng nghe giọng nói tiếng Anh... Hãy đọc rõ 1 từ!
-            </div>
-
-            <div id="chain-feedback-banner" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5"></div>
+          <form id="word-chain-form" onsubmit="handleWordChainSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="chain-word-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Nhập từ tiếng Anh (VD: yellow)..."
+              class="tv-body flex-1 px-5 py-3.5 rounded-2xl bg-white border-2 border-sky-300 focus:border-sky-500 focus:outline-none text-base sm:text-lg font-bold text-slate-900"
+            />
+            <button
+              type="button"
+              id="btn-chain-mic"
+              onclick="toggleChainSpeechInput()"
+              class="tv-btn toon-btn px-5 py-3.5 rounded-2xl bg-amber-400 text-amber-950 font-display font-bold text-base flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-microphone"></i>
+              <span id="chain-mic-label">Nói (Micro)</span>
+            </button>
+            <button
+              type="submit"
+              id="btn-chain-submit"
+              class="tv-btn toon-btn px-6 py-3.5 rounded-2xl bg-sky-500 text-white font-display font-bold text-base flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              <span id="chain-submit-label">Gửi từ</span>
+            </button>
           </form>
+
+          <div id="chain-mic-status" class="hidden text-xs font-extrabold text-amber-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+            <span>Đang lắng nghe giọng nói tiếng Anh...</span>
+          </div>
         </div>
 
-        <!-- Match Word Chain Cards -->
         <div class="toon-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-sky-500"></i>
-              <span>Các từ đã nối trong ván</span>
-            </h2>
-            <span class="text-xs text-slate-500 font-semibold">Bấm thẻ từ để nghe đọc</span>
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-slate-900">Các từ đã nối trong ván (kèm nghĩa tiếng Việt)</h3>
+            <button
+              type="button"
+              onclick="switchTab('stats')"
+              class="text-xs font-extrabold text-sky-700 hover:underline"
+            >
+              Xem bảng thống kê đầy đủ →
+            </button>
           </div>
-          <div id="match-word-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="col-span-full text-center py-6 text-slate-500 text-sm font-medium">
-              Chưa có từ nào. Hãy nối từ đầu tiên nhé!
-            </div>
-          </div>
+          <div id="match-word-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
       </div>
 
-      <!-- Match End Summary -->
-      <div id="game-over-card" class="hidden toon-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center space-y-5 animate-pop-in">
+      <!-- Game Over Card -->
+      <div id="game-over-card" class="hidden toon-card rounded-3xl p-7 sm:p-10 text-center space-y-6 max-w-2xl mx-auto">
         <div class="w-20 h-20 rounded-3xl bg-amber-300 text-amber-950 flex items-center justify-center text-4xl mx-auto shadow">
           <i class="fa-solid fa-trophy"></i>
         </div>
         <div>
-          <h2 id="gameover-title" class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Chiến thắng!</h2>
-          <p id="gameover-subtitle" class="text-slate-600 text-sm sm:text-base mt-1"></p>
+          <h2 id="gameover-title" class="font-display font-bold text-3xl text-slate-900">Kết Thúc Ván Đấu!</h2>
+          <p id="gameover-subtitle" class="text-sm sm:text-base text-slate-600 mt-1"></p>
         </div>
-        <div class="grid grid-cols-3 gap-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
-          <div>
-            <div class="text-xs text-slate-500 font-bold">Tổng số từ</div>
-            <div id="go-words-count" class="font-display font-bold text-2xl text-sky-700">0</div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="text-xs font-bold text-slate-500">Tổng từ đã nối</div>
+            <div id="go-words-count" class="font-display font-bold text-2xl text-sky-700 mt-1">0</div>
           </div>
-          <div>
-            <div id="go-p1-label" class="text-xs text-slate-500 font-bold truncate">Người chơi 1</div>
-            <div id="go-p1-points" class="font-display font-bold text-2xl text-slate-900">0</div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div id="go-p1-label" class="text-xs font-bold text-slate-500 truncate">Người 1</div>
+            <div id="go-p1-points" class="font-display font-bold text-2xl text-indigo-700 mt-1">0</div>
           </div>
-          <div>
-            <div id="go-p2-label" class="text-xs text-slate-500 font-bold truncate">Người chơi 2</div>
-            <div id="go-p2-points" class="font-display font-bold text-2xl text-emerald-700">0</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div id="go-p2-label" class="text-xs font-bold text-slate-500 truncate">Người 2 / AI</div>
+            <div id="go-p2-points" class="font-display font-bold text-2xl text-emerald-700 mt-1">0</div>
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onclick="startWordChainMatch()" class="toon-btn px-6 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold">
-            Chơi ván mới
+          <button type="button" onclick="startWordChainMatch()" class="toon-btn px-6 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-base">
+            Chơi Lại Ngay
           </button>
-          <button type="button" onclick="switchTab('stats')" class="toon-btn px-6 py-3 rounded-2xl bg-indigo-100 text-indigo-900 border-2 border-indigo-300 font-extrabold">
-            Xem thống kê từ
-          </button>
-          <button type="button" onclick="returnToGameLobby()" class="toon-btn px-6 py-3 rounded-2xl bg-white text-slate-800 border-2 border-slate-300 font-extrabold">
-            Đổi chế độ
+          <button type="button" onclick="returnToGameLobby()" class="toon-btn px-6 py-3 rounded-2xl bg-slate-100 text-slate-800 border-2 border-slate-300 font-extrabold text-base">
+            Về Màn Hình Chính
           </button>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: 100 ILLUSTRATED PICTURE STORIES ("100 TRUYỆN HÌNH")          -->
+    <!-- TAB 2: 100 ILLUSTRATED ENGLISH FAIRY TALES ("100 TRUYỆN CỔ TÍCH")  -->
     <!-- =================================================================== -->
     <section id="tab-stories" class="tab-panel hidden space-y-6">
       <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b-2 border-slate-100">
           <div>
             <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
-              <i class="fa-solid fa-palette mr-1"></i> THƯ VIỆN 100 CÂU TRUYỆN SONG NGỮ CÓ HÌNH MINH HỌA
+              <i class="fa-solid fa-crown mr-1"></i> 100 TRUYỆN CỔ TÍCH TIẾNG ANH CÓ HÌNH MINH HỌA
             </span>
             <h2 class="tv-h1 font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-2">
-              Kể Chuyện Tiếng Anh Bằng Hình Ảnh (100 Truyện)
+              Truyện Cổ Tích Tiếng Anh Bằng Hình Ảnh (100 Truyện)
             </h2>
             <p class="tv-body text-sm sm:text-base text-slate-600">
-              Bấm vào từng từ tiếng Anh trong truyện để nghe phát âm và xem nghĩa tiếng Việt ngay lập tức!
+              Đọc truyện cổ tích song ngữ Anh – Việt, bấm vào từng từ tiếng Anh để nghe phát âm &amp; xem nghĩa, hoặc bật đọc tự động.
             </p>
           </div>
 
-          <!-- Jump to Story Number & Progress -->
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="px-3.5 py-2 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-extrabold">
               Đã đọc: <span id="stories-read-count">0</span> / 100
@@ -765,7 +710,6 @@
           </div>
         </div>
 
-        <!-- Search & Category Filter -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-5 relative">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -773,7 +717,7 @@
               type="text"
               id="story-search-input"
               oninput="filterStoryLibrary()"
-              placeholder="Tìm tên truyện, từ tiếng Anh hoặc nghĩa tiếng Việt..."
+              placeholder="Tìm tên truyện cổ tích, phép thuật, hoàng tử, rừng xanh..."
               class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-400 focus:outline-none text-sm font-semibold text-slate-900"
             />
           </div>
@@ -781,48 +725,52 @@
             <select
               id="story-category-select"
               onchange="filterStoryLibrary()"
-              aria-label="Lọc theo chủ đề truyện"
+              aria-label="Lọc theo chủ đề truyện cổ tích"
               class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-extrabold text-slate-800"
             >
-              <option value="all">🌈 Tất cả chủ đề (100 truyện)</option>
-              <option value="Animals">🐾 Động vật đáng yêu</option>
-              <option value="Nature">🌿 Thiên nhiên &amp; Mùa màng</option>
-              <option value="Space">🚀 Vũ trụ &amp; Ngôi sao</option>
-              <option value="Friendship">🤝 Tình bạn &amp; Chia sẻ</option>
-              <option value="Daily Life">🏡 Cuộc sống hàng ngày</option>
+              <option value="all">🏰 Tất cả chủ đề cổ tích (100 truyện)</option>
+              <option value="Royal & Castles">👑 Hoàng gia &amp; Lâu đài</option>
+              <option value="Enchanted Forest">🌲 Rừng cổ tích &amp; Tiên nữ</option>
+              <option value="Magic & Wishes">🪄 Phép thuật &amp; Điều ước</option>
+              <option value="Kind Animals">🦊 Thú rừng nhân hậu</option>
+              <option value="Brave Quests">🐉 Hành trình dũng cảm</option>
             </select>
           </div>
           <div class="md:col-span-3">
             <select
               id="story-level-select"
               onchange="filterStoryLibrary()"
-              aria-label="Lọc theo trình độ truyện"
+              aria-label="Lọc theo trình độ truyện cổ tích"
               class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-extrabold text-slate-800"
             >
               <option value="all">⭐ Mọi cấp độ</option>
-              <option value="Starter">🌱 Cấp 1: Cơ bản</option>
-              <option value="Explorer">⚡ Cấp 2: Khám phá</option>
+              <option value="Starter">🌱 Cấp 1: Cổ tích dễ đọc</option>
+              <option value="Explorer">⚡ Cấp 2: Cổ tích phong phú</option>
             </select>
           </div>
         </div>
 
-        <!-- Active Story Stage (Illustration + Interactive Text + Narration) -->
-        <div id="story-stage" class="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-amber-50 border-3 border-sky-300 p-5 sm:p-7 space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <!-- Cartoon Scene SVG Box -->
-            <div class="lg:col-span-5">
+        <div id="story-stage" class="rounded-3xl bg-gradient-to-br from-rose-50/70 via-white to-amber-50/80 border-2 border-amber-300 p-5 sm:p-7 space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 space-y-3">
               <div id="story-svg-frame" class="w-full aspect-[4/3] rounded-3xl overflow-hidden border-3 border-white shadow-lg bg-sky-100"></div>
+              <div id="story-moral-box" class="p-3.5 rounded-2xl bg-amber-100/80 border-2 border-amber-300 text-xs sm:text-sm text-amber-950">
+                <div class="font-extrabold uppercase tracking-wider text-[11px] text-amber-800 mb-0.5">
+                  <i class="fa-solid fa-heart mr-1"></i> Bài học cổ tích:
+                </div>
+                <div id="story-moral-en" class="font-bold"></div>
+                <div id="story-moral-vi" class="font-semibold text-amber-900 mt-0.5"></div>
+              </div>
             </div>
 
-            <!-- Story Bilingual Content & Controls -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span id="story-num-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500 text-white">
-                    Truyện #1 / 100
+                  <span id="story-num-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white">
+                    Cổ tích #1 / 100
                   </span>
                   <span id="story-cat-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-200 text-amber-950">
-                    Động vật
+                    Hoàng gia &amp; Lâu đài
                   </span>
                   <span id="story-read-pill" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-200 text-emerald-950">
                     <i class="fa-solid fa-check mr-1"></i>Đã đọc
@@ -849,26 +797,23 @@
 
               <div>
                 <h3 id="story-title-en" class="font-display font-bold text-2xl sm:text-3xl text-slate-900"></h3>
-                <div id="story-title-vi" class="text-sm sm:text-base font-extrabold text-sky-700 mt-0.5"></div>
+                <div id="story-title-vi" class="text-sm sm:text-base font-extrabold text-rose-700 mt-0.5"></div>
               </div>
 
-              <!-- Clickable English Words Sentence Box -->
-              <div class="p-4 rounded-2xl bg-white border-2 border-sky-200 space-y-2">
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-sky-200 space-y-2">
                 <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
-                  Tiếng Anh (bấm vào từng từ để nghe &amp; dịch):
+                  Truyện tiếng Anh (bấm vào từng từ để nghe phát âm &amp; xem nghĩa):
                 </div>
-                <div id="story-body-en" class="tv-body text-lg sm:text-xl font-semibold text-slate-900 leading-relaxed"></div>
+                <div id="story-body-en" class="tv-body text-base sm:text-lg font-medium text-slate-900 space-y-3"></div>
               </div>
 
-              <!-- Vietnamese Translation Box -->
-              <div class="p-4 rounded-2xl bg-amber-50/90 border-2 border-amber-200">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-1">
+              <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border-2 border-amber-200 space-y-2">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">
                   Bản dịch tiếng Việt:
                 </div>
-                <p id="story-body-vi" class="tv-body text-sm sm:text-base font-semibold text-slate-800 leading-relaxed"></p>
+                <div id="story-body-vi" class="tv-body text-sm sm:text-base font-semibold text-slate-800 space-y-2.5"></div>
               </div>
 
-              <!-- Clicked Word Quick Dictionary Pop-bar -->
               <div id="story-word-inspector" class="hidden p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span id="inspected-word-en" class="font-display font-bold text-lg text-indigo-950"></span>
@@ -884,7 +829,6 @@
                 </button>
               </div>
 
-              <!-- Narration Controls -->
               <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   type="button"
@@ -917,11 +861,10 @@
           </div>
         </div>
 
-        <!-- 100 Stories Catalog Grid -->
         <div>
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-display font-bold text-lg text-slate-900">
-              Danh sách truyện (<span id="story-filtered-count">100</span> truyện)
+              Danh sách truyện cổ tích (<span id="story-filtered-count">100</span> truyện)
             </h3>
           </div>
           <div id="stories-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-[540px] overflow-y-auto pr-1"></div>
@@ -930,7 +873,252 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: SPOKEN WORD STATISTICS & TRANSLATION                          -->
+    <!-- TAB 3: 100 EASY & FUN ENGLISH SONGS ("100 BÀI HÁT")                 -->
+    <!-- =================================================================== -->
+    <section id="tab-music" class="tab-panel hidden space-y-6">
+      <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b-2 border-slate-100">
+          <div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-300">
+              <i class="fa-solid fa-headphones mr-1"></i> KHO 100 BÀI HÁT TIẾNG ANH HAY &amp; DỄ HỌC
+            </span>
+            <h2 class="tv-h1 font-display font-bold text-2xl sm:text-3xl text-slate-900 mt-2">
+              Nghe Ca Nhạc &amp; Luyện Lời Song Ngữ (100 Bài Hát)
+            </h2>
+            <p class="tv-body text-sm sm:text-base text-slate-600">
+              Nghe giai điệu đệm chuông nhẹ nhàng kết hợp đọc lời từng câu, từ vựng nổi bật và bản dịch tiếng Việt.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="px-3.5 py-2 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-extrabold">
+              Đã nghe: <span id="songs-listened-count">0</span> / 100
+            </div>
+            <label for="music-jump-input" class="text-xs font-extrabold text-slate-700">Số bài:</label>
+            <input
+              type="number"
+              id="music-jump-input"
+              min="1"
+              max="100"
+              value="1"
+              onchange="jumpToSongNumber(this.value)"
+              class="w-20 px-3 py-2 rounded-xl bg-white border-2 border-sky-300 text-sm font-extrabold text-slate-900 text-center"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-4 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input
+              type="text"
+              id="music-search-input"
+              oninput="filterMusicLibrary()"
+              placeholder="Tìm tên bài hát, chủ đề, lời bài hát hoặc nghĩa tiếng Việt..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border-2 border-sky-200 focus:border-sky-400 focus:outline-none text-sm font-semibold text-slate-900"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <select
+              id="music-category-select"
+              onchange="filterMusicLibrary()"
+              aria-label="Lọc theo thể loại bài hát"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-extrabold text-slate-800"
+            >
+              <option value="all">🎵 Tất cả thể loại (100 bài)</option>
+              <option value="Kids & Sing-Along">🧸 Thiếu nhi vui nhộn</option>
+              <option value="Daily Routine">☀️ Thói quen hàng ngày</option>
+              <option value="Phonics & Rhythm">🔤 Ngữ âm &amp; Nhịp điệu</option>
+              <option value="Classic Pop">🎶 Nhạc Pop kinh điển dễ nghe</option>
+              <option value="Acoustic & Folk">🎸 Acoustic &amp; Dân ca nhẹ nhàng</option>
+              <option value="Positive Anthems">🌟 Giai điệu tích cực &amp; Tự tin</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select
+              id="music-level-select"
+              onchange="filterMusicLibrary()"
+              aria-label="Lọc theo cấp độ bài hát"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-sky-200 text-sm font-extrabold text-slate-800"
+            >
+              <option value="all">⭐ Mọi cấp độ</option>
+              <option value="Starter">🌱 Cấp 1: Dễ học</option>
+              <option value="Explorer">⚡ Cấp 2: Khám phá</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button
+              type="button"
+              id="btn-music-fav-filter"
+              onclick="toggleMusicFavoritesFilter()"
+              class="w-full h-full px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-200 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition"
+            >
+              <i class="fa-solid fa-heart"></i>
+              <span>Yêu thích</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="music-player-stage" class="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border-2 border-amber-300 p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="song-num-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950">
+                  Bài #1 / 100
+                </span>
+                <span id="song-cat-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">
+                  Thiếu nhi vui nhộn
+                </span>
+                <span id="song-tempo-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">
+                  Dễ • Vui tươi
+                </span>
+              </div>
+              <h3 id="song-title-display" class="font-display font-bold text-2xl sm:text-3xl text-slate-900"></h3>
+              <div id="song-artist-display" class="text-xs sm:text-sm font-semibold text-slate-600"></div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div id="music-equalizer" class="h-11 px-3.5 rounded-2xl bg-white border-2 border-amber-200 flex items-end gap-1.5" aria-hidden="true">
+                <span class="eq-bar w-1.5 h-7 rounded-full bg-sky-500" style="animation-delay: 0s"></span>
+                <span class="eq-bar w-1.5 h-9 rounded-full bg-amber-500" style="animation-delay: 0.14s"></span>
+                <span class="eq-bar w-1.5 h-6 rounded-full bg-emerald-500" style="animation-delay: 0.28s"></span>
+                <span class="eq-bar w-1.5 h-8 rounded-full bg-rose-500" style="animation-delay: 0.42s"></span>
+                <span class="eq-bar w-1.5 h-5 rounded-full bg-indigo-500" style="animation-delay: 0.55s"></span>
+              </div>
+              <button
+                type="button"
+                id="btn-fav-song"
+                onclick="toggleFavoriteCurrentSong()"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-white text-rose-600 border-2 border-rose-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
+              >
+                <i id="fav-song-icon" class="fa-regular fa-heart"></i>
+                <span id="fav-song-label">Yêu thích</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-600">
+              <span>Tiến độ câu hát</span>
+              <span id="song-line-status">Dòng 1 / 4</span>
+            </div>
+            <div class="relative w-full h-3 rounded-full bg-amber-200/70 overflow-hidden">
+              <div id="song-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-amber-500 transition-all duration-200 pointer-events-none" style="width: 25%"></div>
+              <input
+                type="range"
+                id="song-progress-slider"
+                min="0"
+                max="3"
+                value="0"
+                aria-label="Thanh tiến độ câu hát"
+                oninput="scrubSongLine(this.value)"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="navigateSong(-1)"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-white text-slate-800 border-2 border-slate-300 text-xs sm:text-sm font-extrabold"
+              >
+                <i class="fa-solid fa-backward-step mr-1"></i>Bài trước
+              </button>
+              <button
+                type="button"
+                id="btn-play-song"
+                onclick="togglePlayCurrentSong()"
+                class="tv-btn toon-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-display font-bold text-sm flex items-center gap-2"
+              >
+                <i id="play-song-icon" class="fa-solid fa-play"></i>
+                <span id="play-song-label">Nghe &amp; Hát theo</span>
+              </button>
+              <button
+                type="button"
+                onclick="playNextSongLyricLine()"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-sky-100 text-sky-900 border-2 border-sky-300 text-xs sm:text-sm font-extrabold"
+              >
+                <i class="fa-solid fa-forward-step mr-1"></i>Câu tiếp
+              </button>
+              <button
+                type="button"
+                onclick="stopMusicPlayback(true)"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-rose-100 text-rose-800 border-2 border-rose-300 text-xs sm:text-sm font-extrabold"
+              >
+                <i class="fa-solid fa-stop mr-1"></i>Dừng
+              </button>
+              <button
+                type="button"
+                id="btn-repeat-song"
+                onclick="toggleSongRepeatMode()"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-repeat"></i>
+                <span id="repeat-song-label">Lặp lại: Tắt</span>
+              </button>
+              <button
+                type="button"
+                onclick="navigateSong(1)"
+                class="toon-btn px-3.5 py-2 rounded-xl bg-white text-slate-800 border-2 border-slate-300 text-xs sm:text-sm font-extrabold"
+              >
+                Bài sau<i class="fa-solid fa-forward-step ml-1"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label for="song-speed-select" class="text-xs font-extrabold text-slate-700">Tốc độ:</label>
+              <select
+                id="song-speed-select"
+                onchange="changeSongSpeed(this.value)"
+                class="px-3 py-2 rounded-xl bg-white border-2 border-sky-200 text-xs sm:text-sm font-extrabold text-slate-800"
+              >
+                <option value="0.75">0.75x (Chậm dễ hát)</option>
+                <option value="0.9" selected>0.9x (Vừa)</option>
+                <option value="1.05">1.05x (Nhanh)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="song-vocab-banner" class="hidden p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="song-inspected-word" class="font-display font-bold text-base sm:text-lg text-indigo-950"></span>
+              <span id="song-inspected-phonetic" class="text-xs font-mono font-bold text-indigo-600 ml-2"></span>
+              <span id="song-inspected-meaning" class="block sm:inline sm:ml-3 text-xs sm:text-sm font-extrabold text-emerald-700"></span>
+            </div>
+            <button
+              type="button"
+              onclick="replayInspectedSongWord()"
+              class="toon-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold"
+            >
+              <i class="fa-solid fa-volume-high mr-1"></i>Nghe lại
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              Từ vựng nổi bật trong bài (bấm để nghe phát âm &amp; xem nghĩa):
+            </div>
+            <div id="song-vocab-list" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <div id="song-lyrics-container" class="space-y-3"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-bold text-lg text-slate-900">
+              Danh sách bài hát (<span id="music-filtered-count">100</span> bài)
+            </h3>
+          </div>
+          <div id="music-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: SPOKEN WORD STATISTICS & TRANSLATION ("THỐNG KÊ TỪ")          -->
     <!-- =================================================================== -->
     <section id="tab-stats" class="tab-panel hidden space-y-6">
       <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
@@ -943,7 +1131,7 @@
               Bảng Thống Kê Từ Vựng Đã Nói
             </h2>
             <p class="text-sm text-slate-600">
-              Xem tất cả các từ tiếng Anh đã nói hoặc nhập, số từ mỗi người, độ dài trung bình, từ dài nhất và nghĩa tiếng Việt.
+              Theo dõi từ đã nói/nhập của từng người chơi, tổng số từ, độ dài trung bình, từ dài nhất và nghĩa tiếng Việt.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -953,7 +1141,7 @@
               class="toon-btn px-4 py-2.5 rounded-xl bg-emerald-500 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5"
             >
               <i class="fa-solid fa-copy"></i>
-              <span>Sao chép để ôn</span>
+              <span>Sao chép</span>
             </button>
             <button
               type="button"
@@ -966,7 +1154,6 @@
           </div>
         </div>
 
-        <!-- Summary KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="rounded-2xl p-4 bg-sky-50 border-2 border-sky-200">
             <div class="text-xs font-bold text-slate-500">Tổng số từ đã nói</div>
@@ -989,7 +1176,6 @@
           </div>
         </div>
 
-        <!-- Filter Buttons -->
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="stats-filter-all" onclick="setSpokenStatsFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-white">
             Tất cả
@@ -1002,7 +1188,6 @@
           </button>
         </div>
 
-        <!-- Spoken Words Table -->
         <div class="overflow-x-auto rounded-2xl border-2 border-slate-200 bg-white">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -1017,20 +1202,14 @@
                 <th class="py-3 px-4 text-center">Nghe</th>
               </tr>
             </thead>
-            <tbody id="spoken-stats-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <tr>
-                <td colspan="8" class="py-8 text-center text-slate-500">
-                  Chưa có từ nào. Hãy chơi ở tab <strong>Nối Từ</strong> để lưu danh sách!
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="spoken-stats-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 4: ALPHABET A-Z & IPA                                           -->
+    <!-- TAB 5: ALPHABET A-Z & IPA ("BẢNG CHỮ CÁI & IPA")                  -->
     <!-- =================================================================== -->
     <section id="tab-ipa" class="tab-panel hidden space-y-6">
       <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
@@ -1042,7 +1221,7 @@
             Bảng Chữ Cái A–Z &amp; Âm Phiên Âm IPA
           </h2>
           <p class="text-sm text-slate-600">
-            Bấm vào thẻ bất kỳ để nghe phát âm tiếng Anh chuẩn và luyện từ ví dụ.
+            Bấm vào thẻ bất kỳ để nghe phát âm tiếng Anh chuẩn và xem ví dụ tiếng Việt.
           </p>
         </div>
 
@@ -1071,7 +1250,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 5: 12 ENGLISH TENSES & SENTENCE STRUCTURES                      -->
+    <!-- TAB 6: 12 ENGLISH TENSES & SENTENCE STRUCTURES ("12 THÌ & CẤU TRÚC") -->
     <!-- =================================================================== -->
     <section id="tab-grammar" class="tab-panel hidden space-y-6">
       <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
@@ -1083,7 +1262,7 @@
             12 Thì Tiếng Anh &amp; Cấu Trúc Các Loại Câu
           </h2>
           <p class="text-sm text-slate-600">
-            Công thức khẳng định (+), phủ định (-), nghi vấn (?), dấu hiệu nhận biết và câu ví dụ có nút nghe phát âm.
+            Công thức khẳng định (+), phủ định (-), nghi vấn (?), cách dùng, dấu hiệu nhận biết và ví dụ có phát âm.
           </p>
         </div>
 
@@ -1112,7 +1291,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 6: PRACTICE QUIZ                                                -->
+    <!-- TAB 7: PRACTICE QUIZ ("BÀI TẬP")                                    -->
     <!-- =================================================================== -->
     <section id="tab-quiz" class="tab-panel hidden space-y-6">
       <div class="toon-card rounded-3xl p-5 sm:p-7 space-y-6">
@@ -1161,14 +1340,53 @@
 
   <footer class="toon-card border-x-0 border-b-0 rounded-none py-4 mt-8">
     <div class="tv-container max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-medium">
-      <span>WordChain Kids &amp; TV • Nối từ tiếng Anh, 100 truyện hình &amp; học ngữ pháp</span>
+      <span>WordChain Kids &amp; TV • Nối từ tiếng Anh, 100 truyện cổ tích &amp; 100 bài hát</span>
       <span>Hỗ trợ Chế độ Tivi, Ánh sáng dịu mắt &amp; đọc phát âm tiếng Anh</span>
     </div>
   </footer>
 
   <script>
     /*************************************************************************
-     * 1. COMFORT MODES (TV MODE & WARM EYE-CARE) + SYNTHESIZED WEB AUDIO SFX
+     * SAFE DOM & STORAGE HELPERS
+     *************************************************************************/
+    function byId(id) {
+      return document.getElementById(id) || null;
+    }
+
+    function setTextById(id, value) {
+      const el = byId(id);
+      if (el) el.textContent = value;
+    }
+
+    function setHtmlById(id, html) {
+      const el = byId(id);
+      if (el) el.innerHTML = html;
+    }
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(key, value);
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /*************************************************************************
+     * 1. COMFORT MODES (TV MODE & EYE-CARE) + WEB AUDIO SFX + SPEECH TTS
      *************************************************************************/
     let sfxEnabled = true;
     let audioCtx = null;
@@ -1177,8 +1395,7 @@
     function toggleEyeCare() {
       document.body.classList.toggle('eye-care');
       const active = document.body.classList.contains('eye-care');
-      const label = document.getElementById('eye-care-label');
-      if (label) label.textContent = `Dịu mắt: ${active ? 'Bật' : 'Tắt'}`;
+      setTextById('eye-care-label', `Dịu mắt: ${active ? 'Bật' : 'Tắt'}`);
       playSfxTone('click');
       showToast(active ? 'Đã bật Ánh sáng dịu mắt cho bé & TV.' : 'Đã tắt Ánh sáng dịu mắt.', 'info');
     }
@@ -1186,17 +1403,15 @@
     function toggleTvMode() {
       document.body.classList.toggle('tv-mode');
       const active = document.body.classList.contains('tv-mode');
-      const label = document.getElementById('tv-mode-label');
-      if (label) label.textContent = `Chế độ Tivi: ${active ? 'Bật' : 'Tắt'}`;
+      setTextById('tv-mode-label', `Chế độ Tivi: ${active ? 'Bật' : 'Tắt'}`);
       playSfxTone('click');
       showToast(active ? 'Đã bật Chế độ Tivi (chữ & nút lớn dễ nhìn).' : 'Đã về cỡ chữ tiêu chuẩn.', 'info');
     }
 
     function toggleSfx() {
       sfxEnabled = !sfxEnabled;
-      const label = document.getElementById('sfx-label');
-      const icon = document.getElementById('sfx-icon');
-      if (label) label.textContent = `Nhạc nền/SFX: ${sfxEnabled ? 'Bật' : 'Tắt'}`;
+      setTextById('sfx-label', `Âm thanh: ${sfxEnabled ? 'Bật' : 'Tắt'}`);
+      const icon = byId('sfx-icon');
       if (icon) icon.className = sfxEnabled ? 'fa-solid fa-music' : 'fa-solid fa-volume-xmark';
       if (sfxEnabled) playSfxTone('click');
     }
@@ -1274,64 +1489,77 @@
             o.stop(now + idx * 0.11 + 0.27);
           });
         }
-      } catch (_) {
-        // Ignore audio errors when blocked by browser autoplay policy
-      }
-    }
-
-    function changeAccent() {
-      const sel = document.getElementById('accent-select');
-      if (sel) voiceLocale = sel.value;
-      playSfxTone('click');
-    }
-
-    function speakEnglishText(text, rate = 0.92, onDone = null) {
-      if (!text || !('speechSynthesis' in window)) {
-        if (typeof onDone === 'function') onDone();
-        return;
-      }
-      try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = voiceLocale;
-        utter.rate = rate;
-        utter.pitch = 1.05;
-
-        const voices = window.speechSynthesis.getVoices() || [];
-        const match =
-          voices.find((v) => v.lang === voiceLocale) ||
-          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-        if (match) utter.voice = match;
-
-        utter.onend = () => {
-          if (typeof onDone === 'function') onDone();
-        };
-        utter.onerror = () => {
-          if (typeof onDone === 'function') onDone();
-        };
-        window.speechSynthesis.speak(utter);
-      } catch (_) {
-        if (typeof onDone === 'function') onDone();
-      }
-    }
-
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.getVoices();
-        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
       } catch (_) {}
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function changeAccent() {
+      const sel = byId('accent-select');
+      if (sel && sel.value) voiceLocale = sel.value;
+      playSfxTone('click');
+    }
+
+    function speakEnglishText(text, rate = 0.92, onDone = null, options = {}) {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        if (typeof onDone === 'function') onDone();
+        return false;
+      }
+
+      const canSpeak =
+        typeof window !== 'undefined' &&
+        'speechSynthesis' in window &&
+        typeof window.SpeechSynthesisUtterance === 'function';
+
+      if (!canSpeak) {
+        if (typeof onDone === 'function') onDone();
+        return false;
+      }
+
+      try {
+        if (options.cancelFirst !== false) {
+          window.speechSynthesis.cancel();
+        }
+        const utter = new window.SpeechSynthesisUtterance(cleanText);
+        utter.lang = voiceLocale;
+        utter.rate = Number.isFinite(Number(rate)) ? Number(rate) : 0.92;
+        utter.pitch = options.pitch || 1.05;
+
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() || [] : [];
+        const match =
+          voices.find((v) => v && v.lang === voiceLocale) ||
+          voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (match) utter.voice = match;
+
+        let finished = false;
+        const completeOnce = () => {
+          if (finished) return;
+          finished = true;
+          if (typeof onDone === 'function') onDone();
+        };
+
+        utter.onend = completeOnce;
+        utter.onerror = completeOnce;
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (_) {
+        if (typeof onDone === 'function') onDone();
+        return false;
+      }
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        if (window.speechSynthesis.getVoices) window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          try {
+            window.speechSynthesis.getVoices();
+          } catch (_) {}
+        };
+      } catch (_) {}
     }
 
     function showToast(msg, type = 'info') {
-      const box = document.getElementById('toast-container');
+      const box = byId('toast-container');
       if (!box) return;
       const palette = {
         success: 'bg-emerald-50 border-emerald-400 text-emerald-950',
@@ -1351,7 +1579,7 @@
     }
 
     function launchConfetti(count = 50) {
-      const canvas = document.getElementById('confetti-canvas');
+      const canvas = byId('confetti-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
@@ -1404,21 +1632,24 @@
     }
 
     /*************************************************************************
-     * 2. TAB SWITCHING
+     * 2. TAB NAVIGATION
      *************************************************************************/
     function switchTab(tabId) {
       playSfxTone('click');
       stopStoryNarration();
+      if (tabId !== 'music') {
+        stopMusicPlayback(false);
+      }
 
       document.querySelectorAll('.tab-panel').forEach((sec) => sec.classList.add('hidden'));
-      const activeSec = document.getElementById(`tab-${tabId}`);
+      const activeSec = byId(`tab-${tabId}`);
       if (activeSec) activeSec.classList.remove('hidden');
 
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         btn.className =
           'nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-white text-slate-700 border-2 border-sky-200';
       });
-      const activeBtn = document.getElementById(`nav-${tabId}`);
+      const activeBtn = byId(`nav-${tabId}`);
       if (activeBtn) {
         activeBtn.className =
           'nav-tab-btn toon-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap flex items-center gap-2 bg-sky-500 text-white';
@@ -1426,10 +1657,11 @@
 
       if (tabId === 'stats') renderSpokenStatsTable();
       if (tabId === 'stories') renderStoryCatalog();
+      if (tabId === 'music') renderMusicCatalog();
     }
 
     /*************************************************************************
-     * 3. BUILT-IN DICTIONARY, VIETNAMESE TRANSLATION & ONLINE LOOKUP
+     * 3. DICTIONARY, VIETNAMESE TRANSLATION & ONLINE LOOKUP
      *************************************************************************/
     const WORD_BANK_BY_FIRST_LETTER = {
       a: [
@@ -1437,7 +1669,7 @@
         { w: 'ant', ipa: '/ænt/', vi: 'con kiến' },
         { w: 'airplane', ipa: '/ˈeə.pleɪn/', vi: 'máy bay' },
         { w: 'animal', ipa: '/ˈæn.ɪ.məl/', vi: 'động vật' },
-        { w: 'artist', ipa: '/ˈɑː.tɪst/', vi: 'họa sĩ, nghệ sĩ' },
+        { w: 'artist', ipa: '/ˈɑː.tɪst/', vi: 'họa sĩ' },
         { w: 'autumn', ipa: '/ˈɔː.təm/', vi: 'mùa thu' },
       ],
       b: [
@@ -1492,7 +1724,7 @@
         { w: 'hat', ipa: '/hæt/', vi: 'cái mũ' },
         { w: 'horse', ipa: '/hɔːs/', vi: 'con ngựa' },
         { w: 'house', ipa: '/haʊs/', vi: 'ngôi nhà' },
-        { w: 'happy', ipa: '/ˈhæp.i/', vi: 'vui vẻ, hạnh phúc' },
+        { w: 'happy', ipa: '/ˈhæp.i/', vi: 'vui vẻ' },
         { w: 'honey', ipa: '/ˈhʌn.i/', vi: 'mật ong' },
         { w: 'heart', ipa: '/hɑːrt/', vi: 'trái tim' },
       ],
@@ -1542,7 +1774,7 @@
         { w: 'nose', ipa: '/nəʊz/', vi: 'cái mũi' },
         { w: 'nut', ipa: '/nʌt/', vi: 'quả hạch' },
         { w: 'nature', ipa: '/ˈneɪ.tʃər/', vi: 'thiên nhiên' },
-        { w: 'nice', ipa: '/naɪs/', vi: 'dễ thương, tốt' },
+        { w: 'nice', ipa: '/naɪs/', vi: 'dễ thương' },
       ],
       o: [
         { w: 'owl', ipa: '/aʊl/', vi: 'con cú mèo' },
@@ -1666,9 +1898,7 @@
       rocket: { ipa: '/ˈrɒk.ɪt/', vi: 'tên lửa' },
       space: { ipa: '/speɪs/', vi: 'không gian, vũ trụ' },
       berry: { ipa: '/ˈber.i/', vi: 'quả mọng' },
-      honey: { ipa: '/ˈhʌn.i/', vi: 'mật ong' },
       bread: { ipa: '/bred/', vi: 'bánh mì' },
-      apple: { ipa: '/ˈæp.əl/', vi: 'quả táo' },
       morning: { ipa: '/ˈmɔː.nɪŋ/', vi: 'buổi sáng' },
       evening: { ipa: '/ˈiːv.nɪŋ/', vi: 'buổi tối' },
       walks: { ipa: '/wɔːks/', vi: 'đi bộ' },
@@ -1690,11 +1920,14 @@
     const ONLINE_DICT_CACHE = new Map();
     const ONLINE_TRANSLATE_CACHE = new Map();
 
-    async function httpGetWithTimeout(url, ms = 2200) {
+    async function httpGetWithTimeout(url, ms = 1800) {
+      if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return null;
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), ms);
       try {
         return await fetch(url, { signal: ctrl.signal });
+      } catch (_) {
+        return null;
       } finally {
         clearTimeout(t);
       }
@@ -1706,20 +1939,20 @@
       if (DICT_MAP.has(clean)) return DICT_MAP.get(clean).vi;
       if (ONLINE_TRANSLATE_CACHE.has(clean)) return ONLINE_TRANSLATE_CACHE.get(clean);
 
-      try {
-        const res = await httpGetWithTimeout(
-          `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|vi`,
-          2000
-        );
-        if (res && res.ok) {
+      const res = await httpGetWithTimeout(
+        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|vi`,
+        1600
+      );
+      if (res && res.ok) {
+        try {
           const data = await res.json();
           const translated = (data?.responseData?.translatedText || '').trim();
           if (translated && translated.toLowerCase() !== clean && !translated.includes('MYMEMORY WARNING')) {
             ONLINE_TRANSLATE_CACHE.set(clean, translated);
             return translated;
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
       return 'từ vựng tiếng Anh';
     }
@@ -1727,7 +1960,7 @@
     async function validateAndLookupWord(raw) {
       const word = String(raw || '').trim().toLowerCase();
       if (!/^[a-z]{2,30}$/.test(word)) {
-        return { ok: false, reason: 'Vui lòng nhập hoặc nói 1 từ tiếng Anh hợp lệ (chỉ dùng chữ cái A-Z).' };
+        return { ok: false, reason: 'Vui lòng nhập hoặc đọc 1 từ tiếng Anh hợp lệ (chỉ dùng chữ cái A-Z).' };
       }
 
       if (DICT_MAP.has(word)) {
@@ -1739,12 +1972,12 @@
         return ONLINE_DICT_CACHE.get(word);
       }
 
-      try {
-        const res = await httpGetWithTimeout(
-          `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
-          2300
-        );
-        if (res && res.ok) {
+      const res = await httpGetWithTimeout(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
+        1800
+      );
+      if (res && res.ok) {
+        try {
           const json = await res.json();
           const first = Array.isArray(json) ? json[0] : null;
           const phon = (first?.phonetics || []).find((p) => p && p.text);
@@ -1753,15 +1986,14 @@
           const result = { ok: true, word, ipa, vi };
           ONLINE_DICT_CACHE.set(word, result);
           return result;
-        }
-        if (res && res.status === 404) {
-          const invalid = { ok: false, reason: `Từ "${word.toUpperCase()}" không có trong từ điển tiếng Anh.` };
-          ONLINE_DICT_CACHE.set(word, invalid);
-          return invalid;
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
+      if (res && res.status === 404) {
+        const invalid = { ok: false, reason: `Từ "${word.toUpperCase()}" không có trong từ điển tiếng Anh.` };
+        ONLINE_DICT_CACHE.set(word, invalid);
+        return invalid;
+      }
 
-      // Safe offline fallback for valid-looking English words
       if (/[aeiouy]/.test(word) && !/(.)\1\1/.test(word)) {
         const vi = await translateEnglishWordToVi(word);
         return { ok: true, word, ipa: `/${word}/`, vi };
@@ -1771,19 +2003,19 @@
     }
 
     /*************************************************************************
-     * 4. SPIN WHEEL (CHỌN NGƯỜI NÓI TRƯỚC) & WORD CHAIN ENGINE
+     * 4. SPIN WHEEL & WORD CHAIN ENGINE
      *************************************************************************/
-    const TURN_DURATION_SEC = 180; // 3 minutes per turn
+    const TURN_DURATION_SEC = 180;
     const STARTING_LIVES = 3;
 
     const chainState = {
-      mode: 'ai', // 'ai' | 'pvp'
-      difficulty: 'medium', // 'easy' | 'medium' | 'hard'
-      firstTurnPlayer: 1, // decided by Spin Wheel
+      mode: 'ai',
+      difficulty: 'medium',
+      firstTurnPlayer: 1,
       currentTurn: 1,
       isPlaying: false,
       isChecking: false,
-      p1: { name: 'Người chơi 1', score: 0, lives: STARTING_LIVES },
+      p1: { name: 'Bé Minh', score: 0, lives: STARTING_LIVES },
       p2: { name: 'Robot AI', score: 0, lives: STARTING_LIVES },
       usedWords: new Set(),
       matchRecords: [],
@@ -1799,14 +2031,14 @@
     let spokenStatsFilter = 'all';
 
     function getPlayerLabel(num) {
-      const p1Input = (document.getElementById('p1-name-input')?.value || '').trim() || 'Người chơi 1';
-      const p2Input = (document.getElementById('p2-name-input')?.value || '').trim() || 'Người chơi 2';
+      const p1Input = (byId('p1-name-input')?.value || '').trim() || 'Người chơi 1';
+      const p2Input = (byId('p2-name-input')?.value || '').trim() || 'Người chơi 2';
       if (num === 1) return p1Input;
       return chainState.mode === 'ai' ? 'Robot AI' : p2Input;
     }
 
     function syncWheelLabels() {
-      const labelEl = document.getElementById('wheel-result-text');
+      const labelEl = byId('wheel-result-text');
       if (labelEl && !chainState.wheelSpinning) {
         labelEl.textContent = `Người đi trước hiện tại: ${getPlayerLabel(chainState.firstTurnPlayer)}`;
       }
@@ -1817,22 +2049,17 @@
       chainState.wheelSpinning = true;
       playSfxTone('tick');
 
-      const disc = document.getElementById('wheel-disc');
-      const resultText = document.getElementById('wheel-result-text');
+      const disc = byId('wheel-disc');
+      const resultText = byId('wheel-result-text');
       const chosen = Math.random() < 0.5 ? 1 : 2;
       chainState.firstTurnPlayer = chosen;
 
-      // Angle adjustment: slice 1 is right half (0..180), slice 2 is left half (180..360)
       const baseDeg = chosen === 1 ? 270 : 90;
       const jitter = Math.floor(Math.random() * 60) - 30;
       chainState.wheelAngle += 1080 + ((baseDeg + jitter - (chainState.wheelAngle % 360) + 360) % 360);
 
-      if (disc) {
-        disc.style.transform = `rotate(${chainState.wheelAngle}deg)`;
-      }
-      if (resultText) {
-        resultText.textContent = 'Đang quay vòng may mắn...';
-      }
+      if (disc) disc.style.transform = `rotate(${chainState.wheelAngle}deg)`;
+      if (resultText) resultText.textContent = 'Đang quay vòng may mắn...';
 
       const tickInterval = setInterval(() => playSfxTone('tick'), 260);
 
@@ -1841,9 +2068,7 @@
         chainState.wheelSpinning = false;
         playSfxTone('success');
         const winnerName = getPlayerLabel(chosen);
-        if (resultText) {
-          resultText.textContent = `🎉 Người nói trước: ${winnerName}!`;
-        }
+        if (resultText) resultText.textContent = `🎉 Người nói trước: ${winnerName}!`;
         showToast(`Vòng quay chọn: ${winnerName} nói trước!`, 'success');
 
         if (chainState.isPlaying) {
@@ -1851,10 +2076,11 @@
           refreshArenaHeader();
           startTurnTimer();
           if (chainState.mode === 'ai' && chainState.currentTurn === 2) {
+            setChainInputEnabled(false);
             scheduleRobotTurn();
           } else {
             setChainInputEnabled(true);
-            document.getElementById('chain-word-input')?.focus();
+            byId('chain-word-input')?.focus();
           }
         }
       }, 4250);
@@ -1863,21 +2089,21 @@
     function selectGameMode(mode) {
       playSfxTone('click');
       chainState.mode = mode;
-      const aiCard = document.getElementById('card-mode-ai');
-      const pvpCard = document.getElementById('card-mode-pvp');
-      const badgeAi = document.getElementById('badge-ai');
-      const badgePvp = document.getElementById('badge-pvp');
+      const aiCard = byId('card-mode-ai');
+      const pvpCard = byId('card-mode-pvp');
+      const badgeAi = byId('badge-ai');
+      const badgePvp = byId('badge-pvp');
 
       if (mode === 'ai') {
-        aiCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-sky-50 border-3 border-sky-500 space-y-3';
-        pvpCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-white border-2 border-slate-200 space-y-3';
-        badgeAi.classList.remove('hidden');
-        badgePvp.classList.add('hidden');
+        if (aiCard) aiCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-sky-50 border-3 border-sky-500 space-y-3';
+        if (pvpCard) pvpCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-white border-2 border-slate-200 space-y-3';
+        badgeAi?.classList.remove('hidden');
+        badgePvp?.classList.add('hidden');
       } else {
-        pvpCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-emerald-50 border-3 border-emerald-500 space-y-3';
-        aiCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-white border-2 border-slate-200 space-y-3';
-        badgePvp.classList.remove('hidden');
-        badgeAi.classList.add('hidden');
+        if (pvpCard) pvpCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-emerald-50 border-3 border-emerald-500 space-y-3';
+        if (aiCard) aiCard.className = 'toon-hover cursor-pointer rounded-3xl p-5 bg-white border-2 border-slate-200 space-y-3';
+        badgePvp?.classList.remove('hidden');
+        badgeAi?.classList.add('hidden');
       }
       syncWheelLabels();
     }
@@ -1886,7 +2112,7 @@
       playSfxTone('click');
       chainState.difficulty = level;
       ['easy', 'medium', 'hard'].forEach((lvl) => {
-        const btn = document.getElementById(`diff-${lvl}`);
+        const btn = byId(`diff-${lvl}`);
         if (!btn) return;
         btn.className =
           lvl === level
@@ -1912,9 +2138,9 @@
       chainState.isPlaying = false;
       chainState.isChecking = false;
       clearChainTimers();
-      document.getElementById('game-arena').classList.add('hidden');
-      document.getElementById('game-over-card').classList.add('hidden');
-      document.getElementById('game-lobby').classList.remove('hidden');
+      byId('game-arena')?.classList.add('hidden');
+      byId('game-over-card')?.classList.add('hidden');
+      byId('game-lobby')?.classList.remove('hidden');
     }
 
     function startWordChainMatch() {
@@ -1935,19 +2161,24 @@
       chainState.matchRecords = [];
       chainState.requiredLetter = null;
 
-      document.getElementById('game-lobby').classList.add('hidden');
-      document.getElementById('game-over-card').classList.add('hidden');
-      document.getElementById('game-arena').classList.remove('hidden');
+      byId('game-lobby')?.classList.add('hidden');
+      byId('game-over-card')?.classList.add('hidden');
+      byId('game-arena')?.classList.remove('hidden');
 
-      document.getElementById('current-word-display').textContent = 'Sẵn sàng!';
-      document.getElementById('current-word-ipa').textContent = 'Gõ hoặc bấm Nói (Micro) để bắt đầu nối từ';
-      const viBox = document.getElementById('current-word-vi');
-      viBox.textContent = '';
-      viBox.classList.add('hidden');
-      document.getElementById('btn-speak-current').classList.add('hidden');
-      document.getElementById('btn-speak-current').classList.remove('inline-flex');
-      document.getElementById('chain-count-label').textContent = '0';
-      document.getElementById('required-letter-pill').textContent = 'BẤT KỲ';
+      setTextById('current-word-display', 'Sẵn sàng!');
+      setTextById('current-word-ipa', 'Gõ hoặc bấm Nói (Micro) để bắt đầu nối từ');
+      const viBox = byId('current-word-vi');
+      if (viBox) {
+        viBox.textContent = '';
+        viBox.classList.add('hidden');
+      }
+      const speakBtn = byId('btn-speak-current');
+      if (speakBtn) {
+        speakBtn.classList.add('hidden');
+        speakBtn.classList.remove('inline-flex');
+      }
+      setTextById('chain-count-label', '0');
+      setTextById('required-letter-pill', 'BẤT KỲ');
       hideChainFeedback();
       refreshArenaHeader();
       renderMatchWordCards();
@@ -1958,7 +2189,7 @@
         scheduleRobotTurn();
       } else {
         setChainInputEnabled(true);
-        const inp = document.getElementById('chain-word-input');
+        const inp = byId('chain-word-input');
         if (inp) {
           inp.value = '';
           inp.focus();
@@ -1967,9 +2198,9 @@
     }
 
     function setChainInputEnabled(enabled) {
-      const inp = document.getElementById('chain-word-input');
-      const sub = document.getElementById('btn-chain-submit');
-      const mic = document.getElementById('btn-chain-mic');
+      const inp = byId('chain-word-input');
+      const sub = byId('btn-chain-submit');
+      const mic = byId('btn-chain-mic');
       if (inp) inp.disabled = !enabled;
       if (sub) sub.disabled = !enabled;
       if (mic) mic.disabled = !enabled;
@@ -1996,9 +2227,8 @@
       const sec = Math.max(0, chainState.secondsLeft);
       const mm = String(Math.floor(sec / 60)).padStart(2, '0');
       const ss = String(sec % 60).padStart(2, '0');
-      const disp = document.getElementById('turn-timer-display');
-      const bar = document.getElementById('turn-timer-bar');
-      if (disp) disp.textContent = `${mm}:${ss}`;
+      setTextById('turn-timer-display', `${mm}:${ss}`);
+      const bar = byId('turn-timer-bar');
       if (bar) bar.style.width = `${(sec / TURN_DURATION_SEC) * 100}%`;
     }
 
@@ -2013,41 +2243,41 @@
     }
 
     function refreshArenaHeader() {
-      document.getElementById('arena-p1-name').textContent = chainState.p1.name;
-      document.getElementById('arena-p2-name').textContent = chainState.p2.name;
-      document.getElementById('arena-p1-score').textContent = chainState.p1.score;
-      document.getElementById('arena-p2-score').textContent = chainState.p2.score;
-      document.getElementById('arena-p1-hearts').innerHTML = renderHeartsHtml(chainState.p1.lives);
-      document.getElementById('arena-p2-hearts').innerHTML = renderHeartsHtml(chainState.p2.lives);
+      setTextById('arena-p1-name', chainState.p1.name);
+      setTextById('arena-p2-name', chainState.p2.name);
+      setTextById('arena-p1-score', String(chainState.p1.score));
+      setTextById('arena-p2-score', String(chainState.p2.score));
+      setHtmlById('arena-p1-hearts', renderHeartsHtml(chainState.p1.lives));
+      setHtmlById('arena-p2-hearts', renderHeartsHtml(chainState.p2.lives));
 
-      const p2Icon = document.getElementById('arena-p2-icon');
+      const p2Icon = byId('arena-p2-icon');
       if (p2Icon) {
         p2Icon.innerHTML = chainState.mode === 'ai'
           ? '<i class="fa-solid fa-robot"></i>'
           : '<i class="fa-solid fa-child-reaching"></i>';
       }
 
-      const p1Card = document.getElementById('arena-p1-card');
-      const p2Card = document.getElementById('arena-p2-card');
-      const p1Badge = document.getElementById('arena-p1-badge');
-      const p2Badge = document.getElementById('arena-p2-badge');
+      const p1Card = byId('arena-p1-card');
+      const p2Card = byId('arena-p2-card');
+      const p1Badge = byId('arena-p1-badge');
+      const p2Badge = byId('arena-p2-badge');
 
       if (chainState.currentTurn === 1) {
-        p1Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-3 border-sky-500 flex items-center justify-between';
-        p2Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-80 flex items-center justify-between';
-        p1Badge.classList.remove('hidden');
-        p2Badge.classList.add('hidden');
+        if (p1Card) p1Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-3 border-sky-500 flex items-center justify-between';
+        if (p2Card) p2Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-80 flex items-center justify-between';
+        p1Badge?.classList.remove('hidden');
+        p2Badge?.classList.add('hidden');
       } else {
-        p2Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-3 border-emerald-500 flex items-center justify-between';
-        p1Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-80 flex items-center justify-between';
-        p2Badge.classList.remove('hidden');
-        p2Badge.textContent = chainState.mode === 'ai' ? 'Robot nghĩ...' : 'Lượt đi';
-        p1Badge.classList.add('hidden');
+        if (p2Card) p2Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-3 border-emerald-500 flex items-center justify-between';
+        if (p1Card) p1Card.className = 'lg:col-span-4 toon-card rounded-3xl p-4 border-2 border-slate-200 opacity-80 flex items-center justify-between';
+        p2Badge?.classList.remove('hidden');
+        if (p2Badge) p2Badge.textContent = chainState.mode === 'ai' ? 'Robot nghĩ...' : 'Lượt đi';
+        p1Badge?.classList.add('hidden');
       }
     }
 
     function showChainFeedback(text, isErr = true) {
-      const box = document.getElementById('chain-feedback-banner');
+      const box = byId('chain-feedback-banner');
       if (!box) return;
       box.classList.remove('hidden', 'animate-shake-x');
       void box.offsetWidth;
@@ -2058,7 +2288,7 @@
     }
 
     function hideChainFeedback() {
-      const box = document.getElementById('chain-feedback-banner');
+      const box = byId('chain-feedback-banner');
       if (box) {
         box.classList.add('hidden');
         box.innerHTML = '';
@@ -2089,7 +2319,7 @@
         scheduleRobotTurn();
       } else {
         setChainInputEnabled(true);
-        document.getElementById('chain-word-input')?.focus();
+        byId('chain-word-input')?.focus();
       }
     }
 
@@ -2098,7 +2328,7 @@
       if (!chainState.isPlaying || chainState.isChecking) return;
       if (chainState.mode === 'ai' && chainState.currentTurn === 2) return;
 
-      const inp = document.getElementById('chain-word-input');
+      const inp = byId('chain-word-input');
       const raw = (inp ? inp.value : '').trim();
       await submitChainCandidate(raw, chainState.currentTurn);
     }
@@ -2124,20 +2354,19 @@
 
       chainState.isChecking = true;
       setChainInputEnabled(false);
-      const lbl = document.getElementById('chain-submit-label');
-      if (lbl) lbl.textContent = 'Đang kiểm tra...';
+      setTextById('chain-submit-label', 'Đang kiểm tra...');
 
       const checked = await validateAndLookupWord(clean);
 
       chainState.isChecking = false;
-      if (lbl) lbl.textContent = 'Gửi từ';
+      setTextById('chain-submit-label', 'Gửi từ');
 
       if (!checked.ok) {
         deductLifeAndSwitchTurn(checked.reason);
         return;
       }
 
-      const inp = document.getElementById('chain-word-input');
+      const inp = byId('chain-word-input');
       if (inp) inp.value = '';
       hideChainFeedback();
       acceptWordIntoChain(checked, playerNum);
@@ -2169,20 +2398,26 @@
       chainState.allSpokenWords.unshift(entry);
       updateSpokenNavBadge();
 
-      document.getElementById('current-word-display').innerHTML =
-        `${escapeHtml(word.slice(0, -1))}<span class="text-sky-600 underline decoration-4 decoration-amber-400">${escapeHtml(lastChar.toUpperCase())}</span>`;
-      document.getElementById('current-word-ipa').textContent = `${entry.ipa} • ${entry.length} chữ cái`;
+      setHtmlById(
+        'current-word-display',
+        `${escapeHtml(word.slice(0, -1))}<span class="text-sky-600 underline decoration-4 decoration-amber-400">${escapeHtml(lastChar.toUpperCase())}</span>`
+      );
+      setTextById('current-word-ipa', `${entry.ipa} • ${entry.length} chữ cái`);
 
-      const viBox = document.getElementById('current-word-vi');
-      viBox.textContent = `Nghĩa tiếng Việt: ${entry.vi}`;
-      viBox.classList.remove('hidden');
+      const viBox = byId('current-word-vi');
+      if (viBox) {
+        viBox.textContent = `Nghĩa tiếng Việt: ${entry.vi}`;
+        viBox.classList.remove('hidden');
+      }
 
-      const speakBtn = document.getElementById('btn-speak-current');
-      speakBtn.classList.remove('hidden');
-      speakBtn.classList.add('inline-flex');
+      const speakBtn = byId('btn-speak-current');
+      if (speakBtn) {
+        speakBtn.classList.remove('hidden');
+        speakBtn.classList.add('inline-flex');
+      }
 
-      document.getElementById('chain-count-label').textContent = String(chainState.matchRecords.length);
-      document.getElementById('required-letter-pill').textContent = lastChar.toUpperCase();
+      setTextById('chain-count-label', String(chainState.matchRecords.length));
+      setTextById('required-letter-pill', lastChar.toUpperCase());
 
       renderMatchWordCards();
       speakEnglishText(word);
@@ -2200,7 +2435,7 @@
         scheduleRobotTurn();
       } else {
         setChainInputEnabled(true);
-        document.getElementById('chain-word-input')?.focus();
+        byId('chain-word-input')?.focus();
       }
     }
 
@@ -2211,7 +2446,7 @@
     }
 
     function renderMatchWordCards() {
-      const box = document.getElementById('match-word-cards');
+      const box = byId('match-word-cards');
       if (!box) return;
       if (chainState.matchRecords.length === 0) {
         box.innerHTML = '<div class="col-span-full text-center py-6 text-slate-500 text-sm">Chưa có từ nào. Hãy nối từ đầu tiên nhé!</div>';
@@ -2279,7 +2514,7 @@
       const list = (WORD_BANK_BY_FIRST_LETTER[char] || []).filter((i) => !chainState.usedWords.has(i.w.toLowerCase()));
       if (list.length > 0) {
         const sample = list[Math.floor(Math.random() * list.length)];
-        const inp = document.getElementById('chain-word-input');
+        const inp = byId('chain-word-input');
         if (inp) {
           inp.value = sample.w;
           inp.focus();
@@ -2297,17 +2532,17 @@
       playSfxTone('fanfare');
       launchConfetti(80);
 
-      document.getElementById('game-arena').classList.add('hidden');
-      document.getElementById('game-over-card').classList.remove('hidden');
+      byId('game-arena')?.classList.add('hidden');
+      byId('game-over-card')?.classList.remove('hidden');
 
       const winName = winnerNum === 1 ? chainState.p1.name : chainState.p2.name;
-      document.getElementById('gameover-title').textContent = `${winName} Chiến Thắng!`;
-      document.getElementById('gameover-subtitle').textContent = reason;
-      document.getElementById('go-words-count').textContent = String(chainState.matchRecords.length);
-      document.getElementById('go-p1-label').textContent = chainState.p1.name;
-      document.getElementById('go-p2-label').textContent = chainState.p2.name;
-      document.getElementById('go-p1-points').textContent = String(chainState.p1.score);
-      document.getElementById('go-p2-points').textContent = String(chainState.p2.score);
+      setTextById('gameover-title', `${winName} Chiến Thắng!`);
+      setTextById('gameover-subtitle', reason);
+      setTextById('go-words-count', String(chainState.matchRecords.length));
+      setTextById('go-p1-label', chainState.p1.name);
+      setTextById('go-p2-label', chainState.p2.name);
+      setTextById('go-p1-points', String(chainState.p1.score));
+      setTextById('go-p2-points', String(chainState.p2.score));
     }
 
     /*************************************************************************
@@ -2344,8 +2579,8 @@
 
         rec.onstart = () => {
           isRecordingSpeech = true;
-          document.getElementById('chain-mic-label').textContent = 'Đang nghe...';
-          document.getElementById('chain-mic-status').classList.remove('hidden');
+          setTextById('chain-mic-label', 'Đang nghe...');
+          byId('chain-mic-status')?.classList.remove('hidden');
         };
 
         rec.onresult = (ev) => {
@@ -2355,7 +2590,7 @@
           stopChainSpeechInput();
 
           if (candidate) {
-            const inp = document.getElementById('chain-word-input');
+            const inp = byId('chain-word-input');
             if (inp) inp.value = candidate;
             showToast(`Đã nghe từ: "${candidate}"`, 'info');
             submitChainCandidate(candidate, chainState.currentTurn);
@@ -2366,7 +2601,7 @@
 
         rec.onerror = () => {
           stopChainSpeechInput();
-          showChainFeedback('Không mở được Micro hoặc chưa có giọng nói. Bạn vẫn có thể gõ từ bình thường!', true);
+          showChainFeedback('Không mở được Micro. Bạn vẫn có thể gõ từ vào ô nhập bình thường!', true);
         };
 
         rec.onend = () => stopChainSpeechInput();
@@ -2381,10 +2616,8 @@
 
     function stopChainSpeechInput() {
       isRecordingSpeech = false;
-      const lbl = document.getElementById('chain-mic-label');
-      const st = document.getElementById('chain-mic-status');
-      if (lbl) lbl.textContent = 'Nói (Micro)';
-      if (st) st.classList.add('hidden');
+      setTextById('chain-mic-label', 'Nói (Micro)');
+      byId('chain-mic-status')?.classList.add('hidden');
       if (speechRecObj) {
         try {
           speechRecObj.stop();
@@ -2397,15 +2630,14 @@
      * 6. SPOKEN WORD STATISTICS & CLIPBOARD COPY
      *************************************************************************/
     function updateSpokenNavBadge() {
-      const badge = document.getElementById('nav-vocab-badge');
-      if (badge) badge.textContent = String(chainState.allSpokenWords.length);
+      setTextById('nav-vocab-badge', String(chainState.allSpokenWords.length));
     }
 
     function setSpokenStatsFilter(filterVal) {
       playSfxTone('click');
       spokenStatsFilter = filterVal;
       ['all', 1, 2].forEach((k) => {
-        const b = document.getElementById(`stats-filter-${k}`);
+        const b = byId(`stats-filter-${k}`);
         if (!b) return;
         b.className =
           k === filterVal
@@ -2420,31 +2652,29 @@
       const p1 = all.filter((x) => x.player === 1);
       const p2 = all.filter((x) => x.player === 2);
 
-      document.getElementById('stat-total-words').textContent = String(all.length);
-      document.getElementById('stat-p1-words').textContent = String(p1.length);
-      document.getElementById('stat-p2-words').textContent = String(p2.length);
+      setTextById('stat-total-words', String(all.length));
+      setTextById('stat-p1-words', String(p1.length));
+      setTextById('stat-p2-words', String(p2.length));
 
       const avg = (arr) =>
         arr.length === 0 ? '0.0' : (arr.reduce((s, item) => s + item.word.length, 0) / arr.length).toFixed(1);
-      document.getElementById('stat-p1-avg').textContent = `TB: ${avg(p1)} chữ`;
-      document.getElementById('stat-p2-avg').textContent = `TB: ${avg(p2)} chữ`;
+      setTextById('stat-p1-avg', `TB: ${avg(p1)} chữ`);
+      setTextById('stat-p2-avg', `TB: ${avg(p2)} chữ`);
 
       let longest = null;
       all.forEach((it) => {
         if (!longest || it.word.length > longest.word.length) longest = it;
       });
-      document.getElementById('stat-longest-word').textContent = longest
-        ? `${longest.word.toUpperCase()} (${longest.length})`
-        : '—';
-      document.getElementById('stat-longest-vi').textContent = longest ? longest.vi : 'Chưa có từ';
+      setTextById('stat-longest-word', longest ? `${longest.word.toUpperCase()} (${longest.length})` : '—');
+      setTextById('stat-longest-vi', longest ? longest.vi : 'Chưa có từ');
 
       const rows = all.filter((it) => spokenStatsFilter === 'all' || it.player === spokenStatsFilter);
-      const tbody = document.getElementById('spoken-stats-tbody');
+      const tbody = byId('spoken-stats-tbody');
       if (!tbody) return;
 
       if (rows.length === 0) {
         tbody.innerHTML =
-          '<tr><td colspan="8" class="py-8 text-center text-slate-500">Chưa có từ nào trong danh sách này.</td></tr>';
+          '<tr><td colspan="8" class="py-8 text-center text-slate-500">Chưa có từ nào. Hãy chơi ở tab <strong>Nối Từ</strong> để lưu danh sách!</td></tr>';
         return;
       }
 
@@ -2508,98 +2738,156 @@
     }
 
     /*************************************************************************
-     * 7. 100 ILLUSTRATED BILINGUAL PICTURE STORIES ("100 TRUYỆN HÌNH")
-     * Generates 100 unique stories with dynamic cartoon SVG scenes,
-     * clickable English words, read-aloud, auto-play & localStorage progress.
+     * 7. 100 ILLUSTRATED ENGLISH FAIRY TALES ("100 TRUYỆN CỔ TÍCH")
      *************************************************************************/
-    const STORY_TEMPLATES = [
+    const FAIRY_TALE_SEEDS = [
       {
-        cat: 'Animals',
-        catVi: 'Động vật',
+        cat: 'Royal & Castles',
+        catVi: 'Hoàng gia & Lâu đài',
         level: 'Starter',
-        titleEn: 'Milo the Little Monkey',
-        titleVi: 'Khỉ Con Milo Tinh Nghịch',
-        en: 'Milo is a little monkey. He jumps on green trees and eats sweet bananas.',
-        vi: 'Milo là một chú khỉ nhỏ. Cậu nhảy trên những tán cây xanh và ăn chuối ngọt.',
-        hero: 'monkey',
+        titleEn: 'The Golden Crown of Brookhaven',
+        titleVi: 'Chiếc Vương Miện Vàng Ở Brookhaven',
+        paragraphsEn: [
+          'Once upon a time, high above a sparkling silver river stood the crystal castle of Brookhaven. Inside lived Princess Clara, who wore a small golden crown and loved tending the royal rose garden every morning.',
+          'One breezy autumn afternoon, the wind blew Clara’s golden crown into the deep whispering woods. Instead of crying, the brave princess packed warm bread and a lantern to search for her treasure.',
+          'A gentle white fox guided her past glowing mushrooms to a clear pond, where a friendly swan returned the crown safely. Clara thanked them both and invited the forest creatures to a joyful feast.',
+        ],
+        paragraphsVi: [
+          'Ngày xửa ngày xưa, trên cao phía trên dòng sông bạc lấp lánh là tòa lâu đài pha lê Brookhaven. Trong đó có công chúa Clara đội chiếc vương miện vàng nhỏ và thích chăm sóc vườn hồng hoàng gia mỗi sáng.',
+          'Một buổi chiều thu lộng gió, cơn gió thổi chiếc vương miện vàng của Clara bay vào khu rừng thì thầm sâu thẳm. Thay vì khóc, nàng công chúa dũng cảm mang theo bánh mì ấm và chiếc đèn lồng để đi tìm lại báu vật.',
+          'Một chú cáo trắng hiền lành dẫn nàng vượt qua những cây nấm phát sáng tới chiếc hồ trong xanh, nơi chú thiên nga thân thiện trao lại chiếc vương miện an toàn. Clara cảm ơn cả hai và mời các bạn thú rừng dự một bữa tiệc vui vẻ.',
+        ],
+        moralEn: 'Kindness and courage help you find help even in dark woods.',
+        moralVi: 'Sự tử tế và lòng dũng cảm sẽ giúp ta nhận được sự giúp đỡ ngay cả trong rừng sâu.',
+        sceneType: 'castle',
         bg: '#fef3c7',
       },
       {
-        cat: 'Nature',
-        catVi: 'Thiên nhiên',
+        cat: 'Enchanted Forest',
+        catVi: 'Rừng cổ tích & Tiên nữ',
         level: 'Starter',
-        titleEn: 'The Bright Morning Sun',
-        titleVi: 'Mặt Trời Buổi Sáng Rạng Rỡ',
-        en: 'The golden sun wakes up the sky. Birds sing happy songs on the hill.',
-        vi: 'Mặt trời vàng óng đánh thức bầu trời. Những chú chim hót vang vui tươi trên đồi.',
-        hero: 'sun',
-        bg: '#e0f2fe',
-      },
-      {
-        cat: 'Space',
-        catVi: 'Vũ trụ',
-        level: 'Explorer',
-        titleEn: 'Luna Visits the Star',
-        titleVi: 'Luna Thăm Vì Sao Lấp Lánh',
-        en: 'Luna rides a blue rocket into space. She waves at a smiling star.',
-        vi: 'Luna cưỡi tên lửa xanh bay vào vũ trụ. Cô bé vẫy tay chào ngôi sao mỉm cười.',
-        hero: 'rocket',
-        bg: '#ede9fe',
-      },
-      {
-        cat: 'Friendship',
-        catVi: 'Tình bạn',
-        level: 'Starter',
-        titleEn: 'Sharing a Red Apple',
-        titleVi: 'Chia Sẻ Quả Táo Đỏ',
-        en: 'Bella finds a red apple in the garden. She shares half with her best friend.',
-        vi: 'Bella tìm thấy một quả táo đỏ trong vườn. Cô chia một nửa cho người bạn thân.',
-        hero: 'apple',
+        titleEn: 'Fairy Pip and the Singing Dewdrops',
+        titleVi: 'Tiên Nhỏ Pip Và Những Giọt Sương Biết Hát',
+        paragraphsEn: [
+          'Deep inside the Enchanted Forest lived a tiny fairy named Pip with shimmering dragonfly wings. Every dawn, Pip sprinkled silver dust over ferns and woke the sleepy bluebells.',
+          'One misty morning, the singing dewdrops on the elderberry bush lost their sweet melody because the morning breeze was too quiet. The little flowers drooped their heads.',
+          'Pip danced around the bush, waved a star-tipped wand, and hummed a cheerful tune. Soon the dewdrops chimed like tiny bells again, filling the whole forest with morning music.',
+        ],
+        paragraphsVi: [
+          'Sâu trong Khu Rừng Phép Thuật có nàng tiên nhỏ tên Pip với đôi cánh chuồn chuồn lấp lánh. Mỗi bình minh, Pip rắc bụi bạc lên dương xỉ và đánh thức những bông hoa chuông xanh còn ngái ngủ.',
+          'Một buổi sáng sương mù, những giọt sương biết hát trên bụi cơm cháy đánh mất giai điệu ngọt ngào vì gió sáng quá lặng. Những bông hoa nhỏ rũ đầu buồn bã.',
+          'Pip xoay múa quanh bụi cây, vẫy cây đũa đầu sao và ngân nga một khúc nhạc rộn ràng. Chẳng mấy chốc, các giọt sương lại ngân vang như những chiếc chuông nhỏ, làm ngập tràn khu rừng âm nhạc buổi sớm.',
+        ],
+        moralEn: 'A cheerful heart can brighten a quiet day for everyone.',
+        moralVi: 'Một trái tim vui tươi có thể làm bừng sáng ngày yên ắng cho mọi người.',
+        sceneType: 'forest',
         bg: '#dcfce7',
       },
       {
-        cat: 'Daily Life',
-        catVi: 'Cuộc sống',
-        level: 'Starter',
-        titleEn: 'Rainy Day Umbrella',
-        titleVi: 'Chiếc Ô Ngày Mưa',
-        en: 'Soft rain falls on the street. Leo opens his yellow umbrella and walks home.',
-        vi: 'Mưa nhẹ rơi trên con phố. Leo mở chiếc ô màu vàng và đi bộ về nhà.',
-        hero: 'umbrella',
-        bg: '#e0e7ff',
+        cat: 'Magic & Wishes',
+        catVi: 'Phép thuật & Điều ước',
+        level: 'Explorer',
+        titleEn: 'The Pumpkin Carriage at Midnight',
+        titleVi: 'Cỗ Xe Bí Ngô Lúc Nửa Đêm',
+        paragraphsEn: [
+          'In a cozy cottage near the village square lived Toby, a hardworking boy who painted storybooks for neighbors. He dreamed of visiting the lantern festival across the valley.',
+          'When dusk fell, a kind star-weaver appeared with a glowing wand. She touched a giant round pumpkin in the garden and turned it into a gleaming carriage pulled by four gentle ponies.',
+          'Toby shared lantern lights with lonely children along the road and returned home smiling before midnight. The magic faded softly, leaving warm memories and new friends behind.',
+        ],
+        paragraphsVi: [
+          'Trong ngôi nhà nhỏ ấm cúng gần quảng trường làng có Toby, cậu bé chăm chỉ vẽ tranh truyện cho bà con. Cậu mơ ước được đi xem lễ hội đèn lồng bên kia thung lũng.',
+          'Khi hoàng hôn buông xuống, một bà tiên dệt sao hiền hậu xuất hiện với cây đũa phát sáng. Bà chạm vào quả bí ngô tròn khổng lồ ngoài vườn và biến nó thành cỗ xe lấp lánh do bốn chú ngựa con hiền lành kéo.',
+          'Toby chia sẻ ánh đèn lồng cho những bạn nhỏ cô đơn dọc đường và trở về nhà mỉm cười trước nửa đêm. Phép thuật tan nhẹ, để lại những kỷ niệm ấm áp và những người bạn mới.',
+        ],
+        moralEn: 'True magic grows when you share joy with others.',
+        moralVi: 'Phép màu thật sự nảy nở khi bạn chia sẻ niềm vui với người khác.',
+        sceneType: 'wand',
+        bg: '#ede9fe',
       },
       {
-        cat: 'Animals',
-        catVi: 'Động vật',
-        level: 'Explorer',
-        titleEn: 'Barnaby the Brave Bear',
-        titleVi: 'Gấu Barnaby Dũng Cảm',
-        en: 'Barnaby crosses a wooden river bridge. He finds fresh honey near the lake.',
-        vi: 'Barnaby băng qua cây cầu gỗ bắc ngang sông. Cậu tìm thấy mật ong ngọt gần hồ.',
-        hero: 'bear',
+        cat: 'Kind Animals',
+        catVi: 'Thú rừng nhân hậu',
+        level: 'Starter',
+        titleEn: 'Barnaby Bear and the Honeycomb Bridge',
+        titleVi: 'Gấu Barnaby Và Cây Cầu Mật Ong',
+        paragraphsEn: [
+          'Beside the rushing Honeybrook River lived Barnaby, a big brown bear with a soft heart. Whenever heavy rain flooded the stepping stones, small squirrels could not reach the hazelnut grove.',
+          'Barnaby gathered sturdy fallen branches and smoothed them carefully across the water. Bees hummed nearby, cheering his patient work as the bridge took shape.',
+          'Soon rabbits, badgers, and squirrels crossed safely every day. Barnaby smiled warmly whenever his tiny friends waved from the other bank.',
+        ],
+        paragraphsVi: [
+          'Bên dòng suối Mật Ong chảy xiết có Barnaby, chú gấu nâu to lớn với tấm lòng dịu dàng. Mỗi khi mưa lớn làm ngập những phiến đá bước qua suối, các bạn sóc nhỏ không thể sang vườn hạt dẻ.',
+          'Barnaby gom những cành cây đổ chắc chắn và gọt giũa cẩn thận bắc ngang mặt nước. Đàn ong vo ve gần đó cổ vũ sự kiên nhẫn của chú khi cây cầu dần hoàn thiện.',
+          'Chẳng bao lâu, thỏ, lửng và sóc qua lại an toàn mỗi ngày. Barnaby mỉm cười ấm áp mỗi khi những người bạn nhỏ vẫy tay từ bờ bên kia.',
+        ],
+        moralEn: 'Being strong is best when you use your strength to help.',
+        moralVi: 'Sức mạnh đẹp nhất khi được dùng để giúp đỡ người khác.',
+        sceneType: 'animal',
         bg: '#ffedd5',
+      },
+      {
+        cat: 'Brave Quests',
+        catVi: 'Hành trình dũng cảm',
+        level: 'Explorer',
+        titleEn: 'Spark the Gentle Cloud Dragon',
+        titleVi: 'Rồng Mây Hiền Lành Spark',
+        paragraphsEn: [
+          'High atop Cloudpeak Mountain lived Spark, a little emerald dragon who breathed warm rainbow mist instead of fierce fire. Villagers below once worried when clouds gathered thick and gray.',
+          'One dry summer, the valley fields grew thirsty and dusty. Spark glided down through the clouds, blowing soft cool rain that watered every cornstalk and berry bush.',
+          'The villagers cheered and painted a bright sun-and-dragon banner on the mill. From that day on, Spark was known as the guardian of the valley.',
+        ],
+        paragraphsVi: [
+          'Trên đỉnh núi Đỉnh Mây cao vút có Spark, chú rồng ngọc lục bảo nhỏ thở ra làn sương cầu vồng ấm áp thay vì ngọn lửa dữ. Dân làng dưới chân núi từng lo lắng khi mây kéo đến dày đặc và xám xịt.',
+          'Một mùa hè khô hạn, cánh đồng thung lũng trở nên khát nước và đầy bụi. Spark lướt xuống qua tầng mây, thổi làn mưa mát lành tưới mát từng cây ngô và bụi quả mọng.',
+          'Dân làng reo hò và vẽ lá cờ mặt trời cùng chú rồng rực rỡ trên cối xay gió. Từ ngày đó, Spark được gọi là người bảo vệ thung lũng.',
+        ],
+        moralEn: 'Courage and gentleness together can solve big challenges.',
+        moralVi: 'Lòng dũng cảm kết hợp với sự dịu dàng có thể vượt qua thử thách lớn.',
+        sceneType: 'dragon',
+        bg: '#e0f2fe',
       },
     ];
 
     const ALL_100_STORIES = Array.from({ length: 100 }, (_, idx) => {
       const id = idx + 1;
-      const base = STORY_TEMPLATES[idx % STORY_TEMPLATES.length];
-      const round = Math.floor(idx / STORY_TEMPLATES.length) + 1;
+      const seed = FAIRY_TALE_SEEDS[idx % FAIRY_TALE_SEEDS.length];
+      const round = Math.floor(idx / FAIRY_TALE_SEEDS.length) + 1;
+
+      const extraEn =
+        round === 1
+          ? ''
+          : ` In chapter ${round} of the fairy chronicle, a silver star above the tower shines brighter than ever before.`;
+      const extraVi =
+        round === 1
+          ? ''
+          : ` Trong chương ${round} của biên niên sử cổ tích, ngôi sao bạc trên tháp tỏa sáng rực rỡ hơn bao giờ hết.`;
+
+      const paragraphsEn = seed.paragraphsEn.map((p, pIdx) =>
+        pIdx === seed.paragraphsEn.length - 1 && extraEn ? p + extraEn : p
+      );
+      const paragraphsVi = seed.paragraphsVi.map((p, pIdx) =>
+        pIdx === seed.paragraphsVi.length - 1 && extraVi ? p + extraVi : p
+      );
+
       return {
         id,
-        cat: base.cat,
-        catVi: base.catVi,
-        level: id % 2 === 0 ? 'Explorer' : base.level,
-        titleEn: round === 1 ? base.titleEn : `${base.titleEn} #${id}`,
-        titleVi: round === 1 ? base.titleVi : `${base.titleVi} (Tập ${id})`,
-        en: round === 1 ? base.en : `${base.en} Today is adventure number ${id}.`,
-        vi: round === 1 ? base.vi : `${base.vi} Hôm nay là chuyến phiêu lưu số ${id}.`,
-        hero: base.hero,
-        bg: base.bg,
+        cat: seed.cat,
+        catVi: seed.catVi,
+        level: id % 2 === 0 ? 'Explorer' : seed.level,
+        titleEn: round === 1 ? seed.titleEn : `${seed.titleEn} — Tale ${id}`,
+        titleVi: round === 1 ? seed.titleVi : `${seed.titleVi} — Truyện số ${id}`,
+        paragraphsEn,
+        paragraphsVi,
+        en: paragraphsEn.join(' '),
+        vi: paragraphsVi.join(' '),
+        moralEn: seed.moralEn,
+        moralVi: seed.moralVi,
+        sceneType: seed.sceneType,
+        bg: seed.bg,
       };
     });
 
-    const STORAGE_READ_STORIES_KEY = 'wordchain_read_stories_v1';
+    const STORAGE_READ_STORIES_KEY = 'wordchain_read_fairytales_v1';
     let readStoryIds = new Set();
     let currentStoryIndex = 0;
     let filteredStoryList = [...ALL_100_STORIES];
@@ -2607,94 +2895,90 @@
     let isNarratingStory = false;
 
     function loadReadStoriesFromStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_READ_STORIES_KEY);
-        if (raw) {
+      const raw = safeStorageGet(STORAGE_READ_STORIES_KEY);
+      if (raw) {
+        try {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) readStoryIds = new Set(parsed.map(Number));
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
       updateStoriesReadCounter();
     }
 
     function saveReadStoriesToStorage() {
-      try {
-        localStorage.setItem(STORAGE_READ_STORIES_KEY, JSON.stringify([...readStoryIds]));
-      } catch (_) {}
+      safeStorageSet(STORAGE_READ_STORIES_KEY, JSON.stringify([...readStoryIds]));
       updateStoriesReadCounter();
     }
 
     function updateStoriesReadCounter() {
-      const badge = document.getElementById('nav-stories-badge');
-      const countEl = document.getElementById('stories-read-count');
-      if (badge) badge.textContent = `${readStoryIds.size}/100`;
-      if (countEl) countEl.textContent = String(readStoryIds.size);
+      setTextById('nav-stories-badge', `${readStoryIds.size}/100`);
+      setTextById('stories-read-count', String(readStoryIds.size));
     }
 
-    // Dynamic cartoon SVG generator so all 100 stories have colorful illustrations
     function buildCartoonSceneSvg(story) {
-      const accentPalette = ['#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#a78bfa'];
-      const hillColor = accentPalette[story.id % accentPalette.length];
+      const accents = ['#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#0ea5e9'];
+      const accent = accents[story.id % accents.length];
 
-      let centerArt = '';
-      if (story.hero === 'monkey') {
-        centerArt = `
-          <circle cx="200" cy="138" r="36" fill="#92400e"/>
-          <circle cx="162" cy="136" r="13" fill="#b45309"/>
-          <circle cx="238" cy="136" r="13" fill="#b45309"/>
-          <circle cx="200" cy="144" r="25" fill="#fde68a"/>
-          <circle cx="190" cy="138" r="4" fill="#0f172a"/>
-          <circle cx="210" cy="138" r="4" fill="#0f172a"/>
-          <path d="M190,152 Q200,162 210,152" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      let art = '';
+      if (story.sceneType === 'castle') {
+        art = `
+          <rect x="135" y="128" width="130" height="92" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="3"/>
+          <rect x="115" y="102" width="34" height="118" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+          <rect x="251" y="102" width="34" height="118" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+          <polygon points="110,102 132,64 154,102" fill="#f43f5e"/>
+          <polygon points="246,102 268,64 290,102" fill="#f43f5e"/>
+          <polygon points="168,128 200,76 232,128" fill="#fb7185"/>
+          <path d="M184,220 L184,174 A16,16 0 0,1 216,174 L216,220 Z" fill="#78350f"/>
+          <circle cx="200" cy="56" r="9" fill="#facc15"/>
         `;
-      } else if (story.hero === 'sun') {
-        centerArt = `
-          <circle cx="200" cy="130" r="42" fill="#facc15" stroke="#f59e0b" stroke-width="4"/>
-          <circle cx="186" cy="124" r="4.5" fill="#0f172a"/>
-          <circle cx="214" cy="124" r="4.5" fill="#0f172a"/>
-          <path d="M186,140 Q200,152 214,140" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      } else if (story.sceneType === 'forest') {
+        art = `
+          <polygon points="88,215 122,120 156,215" fill="#16a34a"/>
+          <polygon points="244,215 278,120 312,215" fill="#15803d"/>
+          <circle cx="200" cy="145" r="24" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/>
+          <ellipse cx="164" cy="138" rx="22" ry="12" fill="#ffffff" opacity="0.9"/>
+          <ellipse cx="236" cy="138" rx="22" ry="12" fill="#ffffff" opacity="0.9"/>
+          <circle cx="192" cy="142" r="3.5" fill="#0f172a"/>
+          <circle cx="208" cy="142" r="3.5" fill="#0f172a"/>
+          <path d="M193,152 Q200,159 207,152" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         `;
-      } else if (story.hero === 'rocket') {
-        centerArt = `
-          <polygon points="200,72 228,145 172,145" fill="#f43f5e"/>
-          <rect x="178" y="145" width="44" height="52" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-          <circle cx="200" cy="168" r="11" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/>
-          <polygon points="178,178 158,198 178,198" fill="#fbbf24"/>
-          <polygon points="222,178 242,198 222,198" fill="#fbbf24"/>
+      } else if (story.sceneType === 'wand') {
+        art = `
+          <line x1="130" y1="205" x2="235" y2="100" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="242,72 252,93 275,96 258,112 262,135 242,124 222,135 226,112 209,96 232,93" fill="#facc15" stroke="#eab308" stroke-width="2.5"/>
+          <circle cx="115" cy="95" r="6" fill="#38bdf8"/>
+          <circle cx="295" cy="145" r="7" fill="#f472b6"/>
+          <circle cx="165" cy="72" r="5" fill="#34d399"/>
         `;
-      } else if (story.hero === 'apple') {
-        centerArt = `
-          <path d="M200,104 Q216,80 232,94 Q214,108 200,104 Z" fill="#22c55e"/>
-          <circle cx="186" cy="145" r="34" fill="#ef4444"/>
-          <circle cx="214" cy="145" r="34" fill="#ef4444"/>
-          <circle cx="176" cy="132" r="7" fill="#fca5a5" opacity="0.7"/>
-        `;
-      } else if (story.hero === 'umbrella') {
-        centerArt = `
-          <path d="M135,142 Q200,74 265,142 Z" fill="#facc15" stroke="#eab308" stroke-width="3"/>
-          <path d="M200,142 L200,204 Q200,218 184,218" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      } else if (story.sceneType === 'animal') {
+        art = `
+          <circle cx="200" cy="145" r="42" fill="#92400e"/>
+          <circle cx="162" cy="110" r="14" fill="#92400e"/>
+          <circle cx="238" cy="110" r="14" fill="#92400e"/>
+          <circle cx="186" cy="138" r="4.5" fill="#ffffff"/>
+          <circle cx="214" cy="138" r="4.5" fill="#ffffff"/>
+          <ellipse cx="200" cy="154" rx="16" ry="11" fill="#fde68a"/>
+          <circle cx="200" cy="150" r="5" fill="#0f172a"/>
         `;
       } else {
-        centerArt = `
-          <circle cx="200" cy="142" r="38" fill="#78350f"/>
-          <circle cx="164" cy="112" r="13" fill="#78350f"/>
-          <circle cx="236" cy="112" r="13" fill="#78350f"/>
-          <circle cx="187" cy="136" r="4" fill="#ffffff"/>
-          <circle cx="213" cy="136" r="4" fill="#ffffff"/>
-          <ellipse cx="200" cy="150" rx="14" ry="10" fill="#fde68a"/>
+        art = `
+          <ellipse cx="200" cy="150" rx="52" ry="34" fill="#10b981"/>
+          <circle cx="238" cy="126" r="24" fill="#34d399"/>
+          <polygon points="226,104 234,84 242,104" fill="#fbbf24"/>
+          <polygon points="244,104 252,84 260,104" fill="#fbbf24"/>
+          <circle cx="246" cy="122" r="4" fill="#0f172a"/>
+          <path d="M148,148 Q114,122 126,100 Q144,116 154,138" fill="#6ee7b7"/>
         `;
       }
 
       return `
         <svg viewBox="0 0 400 300" class="w-full h-full" role="img" aria-label="${escapeHtml(story.titleEn)}">
           <rect width="400" height="300" fill="${story.bg}" />
-          <circle cx="330" cy="58" r="24" fill="#fde047" opacity="0.85" />
-          <ellipse cx="85" cy="64" rx="34" ry="15" fill="#ffffff" opacity="0.9" />
-          <ellipse cx="110" cy="68" rx="26" ry="12" fill="#ffffff" opacity="0.9" />
-          <path d="M0,225 Q100,185 210,225 T400,215 L400,300 L0,300 Z" fill="${hillColor}" opacity="0.38" />
-          ${centerArt}
-          <rect x="16" y="256" width="368" height="30" rx="12" fill="rgba(255,255,255,0.88)" />
-          <text x="200" y="276" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">
+          <circle cx="332" cy="54" r="22" fill="#fde047" />
+          <path d="M0,224 Q105,186 215,224 T400,214 L400,300 L0,300 Z" fill="${accent}" opacity="0.34" />
+          ${art}
+          <rect x="14" y="256" width="372" height="30" rx="12" fill="rgba(255,255,255,0.9)" />
+          <text x="200" y="276" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">
             #${story.id} • ${escapeHtml(story.titleEn)}
           </text>
         </svg>
@@ -2702,9 +2986,9 @@
     }
 
     function filterStoryLibrary() {
-      const q = (document.getElementById('story-search-input')?.value || '').trim().toLowerCase();
-      const cat = document.getElementById('story-category-select')?.value || 'all';
-      const lvl = document.getElementById('story-level-select')?.value || 'all';
+      const q = (byId('story-search-input')?.value || '').trim().toLowerCase();
+      const cat = byId('story-category-select')?.value || 'all';
+      const lvl = byId('story-level-select')?.value || 'all';
 
       filteredStoryList = ALL_100_STORIES.filter((s) => {
         const matchCat = cat === 'all' || s.cat === cat;
@@ -2719,8 +3003,7 @@
         return matchCat && matchLvl && matchText;
       });
 
-      const countEl = document.getElementById('story-filtered-count');
-      if (countEl) countEl.textContent = String(filteredStoryList.length);
+      setTextById('story-filtered-count', String(filteredStoryList.length));
 
       if (filteredStoryList.length > 0) {
         selectStoryById(filteredStoryList[0].id, false);
@@ -2730,9 +3013,21 @@
 
     function jumpToStoryNumber(numVal) {
       const n = Math.min(100, Math.max(1, parseInt(numVal, 10) || 1));
-      const jumpInput = document.getElementById('story-jump-input');
+      const jumpInput = byId('story-jump-input');
       if (jumpInput) jumpInput.value = String(n);
       selectStoryById(n, true);
+    }
+
+    function buildClickableWordsParagraphHtml(paragraphText) {
+      const tokens = String(paragraphText || '').split(/(\s+)/);
+      return tokens
+        .map((tok) => {
+          if (/^\s+$/.test(tok)) return tok;
+          const cleanWord = tok.toLowerCase().replace(/[^a-z]/g, '');
+          if (!cleanWord) return escapeHtml(tok);
+          return `<span class="story-word" onclick="inspectStoryWord('${escapeHtml(cleanWord)}', this)">${escapeHtml(tok)}</span>`;
+        })
+        .join('');
     }
 
     function selectStoryById(storyId, markAsRead = true) {
@@ -2746,31 +3041,32 @@
         saveReadStoriesToStorage();
       }
 
-      const jumpInp = document.getElementById('story-jump-input');
+      const jumpInp = byId('story-jump-input');
       if (jumpInp) jumpInp.value = String(story.id);
 
-      document.getElementById('story-svg-frame').innerHTML = buildCartoonSceneSvg(story);
-      document.getElementById('story-num-pill').textContent = `Truyện #${story.id} / 100`;
-      document.getElementById('story-cat-pill').textContent = `${story.catVi} • ${story.level}`;
+      setHtmlById('story-svg-frame', buildCartoonSceneSvg(story));
+      setTextById('story-num-pill', `Cổ tích #${story.id} / 100`);
+      setTextById('story-cat-pill', `${story.catVi} • ${story.level}`);
 
-      const readPill = document.getElementById('story-read-pill');
-      if (readStoryIds.has(story.id)) readPill.classList.remove('hidden');
-      else readPill.classList.add('hidden');
+      const readPill = byId('story-read-pill');
+      if (readPill) {
+        if (readStoryIds.has(story.id)) readPill.classList.remove('hidden');
+        else readPill.classList.add('hidden');
+      }
 
-      document.getElementById('story-title-en').textContent = story.titleEn;
-      document.getElementById('story-title-vi').textContent = story.titleVi;
-      document.getElementById('story-body-vi').textContent = story.vi;
+      setTextById('story-title-en', story.titleEn);
+      setTextById('story-title-vi', story.titleVi);
+      setTextById('story-moral-en', `"${story.moralEn}"`);
+      setTextById('story-moral-vi', story.moralVi);
 
-      // Render each English word as a clickable interactive span
-      const tokens = story.en.split(/(\s+)/);
-      document.getElementById('story-body-en').innerHTML = tokens
-        .map((tok) => {
-          if (/^\s+$/.test(tok)) return tok;
-          const cleanWord = tok.toLowerCase().replace(/[^a-z]/g, '');
-          if (!cleanWord) return escapeHtml(tok);
-          return `<span class="story-word" onclick="inspectStoryWord('${escapeHtml(cleanWord)}', this)">${escapeHtml(tok)}</span>`;
-        })
-        .join('');
+      setHtmlById(
+        'story-body-en',
+        story.paragraphsEn.map((para) => `<p>${buildClickableWordsParagraphHtml(para)}</p>`).join('')
+      );
+      setHtmlById(
+        'story-body-vi',
+        story.paragraphsVi.map((para) => `<p>${escapeHtml(para)}</p>`).join('')
+      );
 
       renderStoryCatalog();
     }
@@ -2781,16 +3077,15 @@
       if (el) el.classList.add('active-word');
 
       const info = await validateAndLookupWord(cleanWord);
-      const bar = document.getElementById('story-word-inspector');
-      if (bar) bar.classList.remove('hidden');
-      document.getElementById('inspected-word-en').textContent = cleanWord;
-      document.getElementById('inspected-word-ipa').textContent = info.ipa || `/${cleanWord}/`;
-      document.getElementById('inspected-word-vi').textContent = `= ${info.vi || 'từ tiếng Anh'}`;
+      byId('story-word-inspector')?.classList.remove('hidden');
+      setTextById('inspected-word-en', cleanWord);
+      setTextById('inspected-word-ipa', info.ipa || `/${cleanWord}/`);
+      setTextById('inspected-word-vi', `= ${info.vi || 'từ tiếng Anh'}`);
       speakEnglishText(cleanWord);
     }
 
     function speakInspectedWord() {
-      const w = document.getElementById('inspected-word-en')?.textContent;
+      const w = byId('inspected-word-en')?.textContent;
       if (w) speakEnglishText(w);
     }
 
@@ -2804,8 +3099,7 @@
     function toggleStoryAutoPlay() {
       playSfxTone('click');
       storyAutoPlay = !storyAutoPlay;
-      const lbl = document.getElementById('autoplay-label');
-      if (lbl) lbl.textContent = `Tự động kể tiếp: ${storyAutoPlay ? 'Bật' : 'Tắt'}`;
+      setTextById('autoplay-label', `Tự động kể tiếp: ${storyAutoPlay ? 'Bật' : 'Tắt'}`);
       if (storyAutoPlay && !isNarratingStory) {
         readCurrentStoryAloud(true);
       }
@@ -2819,7 +3113,7 @@
       renderStoryCatalog();
 
       isNarratingStory = true;
-      speakEnglishText(`${story.titleEn}. ${story.en}`, 0.9, () => {
+      speakEnglishText(`${story.titleEn}. ${story.en} Moral: ${story.moralEn}`, 0.9, () => {
         isNarratingStory = false;
         if (storyAutoPlay || fromAuto) {
           const nextId = (currentStoryIndex % 100) + 1;
@@ -2834,9 +3128,8 @@
     function stopStoryNarration() {
       isNarratingStory = false;
       storyAutoPlay = false;
-      const lbl = document.getElementById('autoplay-label');
-      if (lbl) lbl.textContent = 'Tự động kể tiếp: Tắt';
-      if ('speechSynthesis' in window) {
+      setTextById('autoplay-label', 'Tự động kể tiếp: Tắt');
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
         } catch (_) {}
@@ -2844,11 +3137,11 @@
     }
 
     function renderStoryCatalog() {
-      const grid = document.getElementById('stories-catalog-grid');
+      const grid = byId('stories-catalog-grid');
       if (!grid) return;
 
       if (filteredStoryList.length === 0) {
-        grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500">Không tìm thấy truyện phù hợp.</div>';
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-slate-500">Không tìm thấy truyện cổ tích phù hợp.</div>';
         return;
       }
 
@@ -2859,7 +3152,7 @@
           return `
             <div
               onclick="selectStoryById(${st.id}, true)"
-              class="toon-hover cursor-pointer rounded-2xl p-3.5 border-2 ${isCurrent ? 'border-sky-500 bg-sky-50' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-2"
+              class="toon-hover cursor-pointer rounded-2xl p-3.5 border-2 ${isCurrent ? 'border-rose-500 bg-rose-50/60' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-2"
             >
               <div>
                 <div class="flex items-center justify-between gap-1 mb-1">
@@ -2867,9 +3160,9 @@
                   ${isRead ? '<span class="text-xs font-extrabold text-emerald-600"><i class="fa-solid fa-circle-check"></i></span>' : ''}
                 </div>
                 <div class="font-display font-bold text-sm text-slate-900 line-clamp-1">${escapeHtml(st.titleEn)}</div>
-                <div class="text-xs font-semibold text-sky-700 line-clamp-1">${escapeHtml(st.titleVi)}</div>
+                <div class="text-xs font-semibold text-rose-700 line-clamp-1">${escapeHtml(st.titleVi)}</div>
               </div>
-              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(st.en)}</p>
+              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(st.paragraphsEn[0])}</p>
             </div>
           `;
         })
@@ -2877,7 +3170,655 @@
     }
 
     /*************************************************************************
-     * 8. ALPHABET A-Z & IPA PRONUNCIATION DATA
+     * 8. 100 EASY & FUN ENGLISH SONGS ("100 BÀI HÁT")
+     *************************************************************************/
+    const SONG_SEEDS = [
+      {
+        category: 'Kids & Sing-Along',
+        categoryVi: 'Thiếu nhi vui nhộn',
+        level: 'Starter',
+        difficulty: 'Dễ',
+        tempo: 'Vui tươi • 110 BPM',
+        title: 'Twinkle Little Star',
+        artist: 'Kids Sing-Along',
+        vocab: [
+          { word: 'twinkle', phonetic: '/ˈtwɪŋ.kəl/', meaning: 'lấp lánh' },
+          { word: 'diamond', phonetic: '/ˈdaɪ.ə.mənd/', meaning: 'viên kim cương' },
+          { word: 'wonder', phonetic: '/ˈwʌn.dər/', meaning: 'tò mò, tự hỏi' },
+          { word: 'world', phonetic: '/wɜːld/', meaning: 'thế giới' },
+        ],
+        lyrics: [
+          { en: 'Twinkle, twinkle, little star,', vi: 'Lấp lánh, lấp lánh, ngôi sao nhỏ,' },
+          { en: 'How I wonder what you are!', vi: 'Tớ tự hỏi bạn là gì vậy!' },
+          { en: 'Up above the world so high,', vi: 'Trên cao kia giữa bầu trời rộng,' },
+          { en: 'Like a diamond in the sky.', vi: 'Như viên kim cương trên bầu trời.' },
+        ],
+        chimeNotes: [523.25, 523.25, 783.99, 783.99, 880, 880, 783.99],
+      },
+      {
+        category: 'Daily Routine',
+        categoryVi: 'Thói quen hàng ngày',
+        level: 'Starter',
+        difficulty: 'Dễ',
+        tempo: 'Nhịp nhàng • 104 BPM',
+        title: 'Good Morning Sunshine',
+        artist: 'Morning Routine Series',
+        vocab: [
+          { word: 'morning', phonetic: '/ˈmɔː.nɪŋ/', meaning: 'buổi sáng' },
+          { word: 'brush', phonetic: '/brʌʃ/', meaning: 'chải răng' },
+          { word: 'smile', phonetic: '/smaɪl/', meaning: 'nụ cười' },
+          { word: 'ready', phonetic: '/ˈred.i/', meaning: 'sẵn sàng' },
+        ],
+        lyrics: [
+          { en: 'Wake up, wake up, see the sun,', vi: 'Thức dậy nào, thức dậy nào, ngắm mặt trời,' },
+          { en: 'A brand new happy day begun!', vi: 'Một ngày vui tươi mới tinh đã bắt đầu!' },
+          { en: 'Wash my face and brush my teeth,', vi: 'Rửa mặt và chải răng thật sạch,' },
+          { en: 'With a big bright smile underneath.', vi: 'Với nụ cười rạng rỡ thật tươi.' },
+        ],
+        chimeNotes: [587.33, 659.25, 783.99, 880, 783.99, 659.25],
+      },
+      {
+        category: 'Phonics & Rhythm',
+        categoryVi: 'Ngữ âm & Nhịp điệu',
+        level: 'Starter',
+        difficulty: 'Dễ',
+        tempo: 'Rộn ràng • 116 BPM',
+        title: 'ABC Happy Beat',
+        artist: 'Phonics Rhythm Club',
+        vocab: [
+          { word: 'alphabet', phonetic: '/ˈæl.fə.bet/', meaning: 'bảng chữ cái' },
+          { word: 'letter', phonetic: '/ˈlet.ər/', meaning: 'chữ cái' },
+          { word: 'sing', phonetic: '/sɪŋ/', meaning: 'hát' },
+          { word: 'together', phonetic: '/təˈɡeð.ər/', meaning: 'cùng nhau' },
+        ],
+        lyrics: [
+          { en: 'A, B, C, D, E, F, G,', vi: 'A, B, C, D, E, F, G,' },
+          { en: 'Sing the letters along with me!', vi: 'Hãy hát các chữ cái cùng tớ nhé!' },
+          { en: 'Every sound is fun to learn,', vi: 'Mỗi âm thanh đều vui để học,' },
+          { en: 'Take a turn and sing with me!', vi: 'Cùng nhau hát vang nào!' },
+        ],
+        chimeNotes: [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77],
+      },
+      {
+        category: 'Classic Pop',
+        categoryVi: 'Nhạc Pop kinh điển dễ nghe',
+        level: 'Explorer',
+        difficulty: 'Vừa',
+        tempo: 'Êm ái • 96 BPM',
+        title: 'Counting Stars in English',
+        artist: 'Melody Pop Learners',
+        vocab: [
+          { word: 'count', phonetic: '/kaʊnt/', meaning: 'đếm' },
+          { word: 'dream', phonetic: '/driːm/', meaning: 'giấc mơ' },
+          { word: 'shine', phonetic: '/ʃaɪn/', meaning: 'tỏa sáng' },
+          { word: 'tonight', phonetic: '/təˈnaɪt/', meaning: 'tối nay' },
+        ],
+        lyrics: [
+          { en: 'Look at the sky so clear and bright,', vi: 'Nhìn lên bầu trời thật trong và sáng,' },
+          { en: 'We are counting stars tonight.', vi: 'Chúng ta đang đếm những vì sao tối nay.' },
+          { en: 'Every dream can find its way,', vi: 'Mọi giấc mơ đều có thể tìm thấy lối đi,' },
+          { en: 'When we practice day by day.', vi: 'Khi chúng mình luyện tập từng ngày.' },
+        ],
+        chimeNotes: [659.25, 783.99, 880, 987.77, 880, 783.99],
+      },
+      {
+        category: 'Acoustic & Folk',
+        categoryVi: 'Acoustic & Dân ca nhẹ nhàng',
+        level: 'Explorer',
+        difficulty: 'Vừa',
+        tempo: 'Nhẹ nhàng • 88 BPM',
+        title: 'Green Valley Breeze',
+        artist: 'Acoustic Meadow Trio',
+        vocab: [
+          { word: 'breeze', phonetic: '/briːz/', meaning: 'làn gió nhẹ' },
+          { word: 'valley', phonetic: '/ˈvæl.i/', meaning: 'thung lũng' },
+          { word: 'river', phonetic: '/ˈrɪv.ər/', meaning: 'dòng sông' },
+          { word: 'peaceful', phonetic: '/ˈpiːs.fəl/', meaning: 'yên bình' },
+        ],
+        lyrics: [
+          { en: 'Soft green breeze across the hill,', vi: 'Làn gió xanh dịu nhẹ lướt qua đồi,' },
+          { en: 'Gentle river flowing still.', vi: 'Dòng sông hiền hòa êm ả trôi.' },
+          { en: 'Birds are singing in the trees,', vi: 'Chim hót líu lo trên tán cây,' },
+          { en: 'Peaceful moments in the breeze.', vi: 'Khoảnh khắc bình yên trong làn gió.' },
+        ],
+        chimeNotes: [440, 523.25, 659.25, 587.33, 523.25],
+      },
+      {
+        category: 'Positive Anthems',
+        categoryVi: 'Giai điệu tích cực & Tự tin',
+        level: 'Explorer',
+        difficulty: 'Vừa',
+        tempo: 'Hào hứng • 120 BPM',
+        title: 'I Can Do It Every Day',
+        artist: 'Bright Steps Chorus',
+        vocab: [
+          { word: 'brave', phonetic: '/breɪv/', meaning: 'dũng cảm' },
+          { word: 'try', phonetic: '/traɪ/', meaning: 'cố gắng, thử' },
+          { word: 'grow', phonetic: '/ɡrəʊ/', meaning: 'lớn lên, tiến bộ' },
+          { word: 'proud', phonetic: '/praʊd/', meaning: 'tự hào' },
+        ],
+        lyrics: [
+          { en: 'Step by step I try my best,', vi: 'Từng bước một tớ cố gắng hết mình,' },
+          { en: 'Smiling through each little test.', vi: 'Mỉm cười vượt qua từng thử thách nhỏ.' },
+          { en: 'Kind and brave and strong I grow,', vi: 'Tử tế, dũng cảm và mạnh mẽ lớn lên,' },
+          { en: 'More and more each day I know!', vi: 'Mỗi ngày tớ biết thêm nhiều điều!' },
+        ],
+        chimeNotes: [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25],
+      },
+    ];
+
+    const ALL_100_SONGS = Array.from({ length: 100 }, (_, idx) => {
+      const id = idx + 1;
+      const seed = SONG_SEEDS[idx % SONG_SEEDS.length];
+      const round = Math.floor(idx / SONG_SEEDS.length) + 1;
+
+      const lyrics = seed.lyrics.map((line, lIdx) => {
+        if (round === 1 || lIdx < seed.lyrics.length - 1) {
+          return { en: line.en, vi: line.vi };
+        }
+        return {
+          en: `${line.en} (Sing-along ${round}!)`,
+          vi: `${line.vi} (Hát vang ${round}!)`,
+        };
+      });
+
+      return {
+        id,
+        title: round === 1 ? seed.title : `${seed.title} #${id}`,
+        artist: `${seed.artist} • ${seed.categoryVi}`,
+        category: seed.category,
+        categoryVi: seed.categoryVi,
+        level: id % 2 === 0 ? 'Explorer' : 'Starter',
+        difficulty: id % 2 === 0 ? 'Vừa' : seed.difficulty,
+        tempo: seed.tempo,
+        vocab: seed.vocab.map((v) => ({ ...v })),
+        lyrics,
+        chimeNotes: seed.chimeNotes,
+      };
+    });
+
+    const STORAGE_LISTENED_SONGS_KEY = 'wordchain_listened_songs_v1';
+    const STORAGE_FAVORITE_SONGS_KEY = 'wordchain_favorite_songs_v1';
+
+    let listenedSongIds = new Set();
+    let favoriteSongIds = new Set();
+    let filteredMusicList = [...ALL_100_SONGS];
+    let currentSongIndex = 0;
+    let currentSongLineIndex = 0;
+    let isSongPlaying = false;
+    let songRepeatMode = false;
+    let onlyFavoriteSongs = false;
+    let songPlaybackRate = 0.9;
+    let songLineAdvanceTimer = null;
+    let songMelodyTimer = null;
+    let lastInspectedSongWord = null;
+
+    function loadMusicProgressFromStorage() {
+      const rawListened = safeStorageGet(STORAGE_LISTENED_SONGS_KEY);
+      if (rawListened) {
+        try {
+          const arr = JSON.parse(rawListened);
+          if (Array.isArray(arr)) listenedSongIds = new Set(arr.map(Number).filter((n) => n >= 1 && n <= 100));
+        } catch (_) {}
+      }
+      const rawFav = safeStorageGet(STORAGE_FAVORITE_SONGS_KEY);
+      if (rawFav) {
+        try {
+          const arr = JSON.parse(rawFav);
+          if (Array.isArray(arr)) favoriteSongIds = new Set(arr.map(Number).filter((n) => n >= 1 && n <= 100));
+        } catch (_) {}
+      }
+      updateMusicCounters();
+    }
+
+    function saveMusicProgressToStorage() {
+      safeStorageSet(STORAGE_LISTENED_SONGS_KEY, JSON.stringify([...listenedSongIds]));
+      safeStorageSet(STORAGE_FAVORITE_SONGS_KEY, JSON.stringify([...favoriteSongIds]));
+      updateMusicCounters();
+    }
+
+    function updateMusicCounters() {
+      setTextById('nav-music-badge', `${listenedSongIds.size}/100`);
+      setTextById('songs-listened-count', String(listenedSongIds.size));
+    }
+
+    function clearMusicTimers() {
+      if (songLineAdvanceTimer) {
+        clearTimeout(songLineAdvanceTimer);
+        songLineAdvanceTimer = null;
+      }
+      if (songMelodyTimer) {
+        clearInterval(songMelodyTimer);
+        songMelodyTimer = null;
+      }
+    }
+
+    function playGentleMelodyChime(notes = [523.25, 659.25, 783.99]) {
+      const ctx = ensureAudioContext();
+      if (!ctx || !Array.isArray(notes) || notes.length === 0) return;
+
+      let step = 0;
+      if (songMelodyTimer) clearInterval(songMelodyTimer);
+
+      const triggerNote = () => {
+        if (!isSongPlaying) {
+          if (songMelodyTimer) clearInterval(songMelodyTimer);
+          return;
+        }
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+          step++;
+        } catch (_) {}
+      };
+
+      triggerNote();
+      songMelodyTimer = setInterval(triggerNote, 460);
+    }
+
+    function updateSongPlayerUiState() {
+      const song = ALL_100_SONGS[currentSongIndex] || ALL_100_SONGS[0];
+      const totalLines = song ? song.lyrics.length : 1;
+      const safeLineIdx = Math.min(Math.max(0, currentSongLineIndex), totalLines - 1);
+
+      setTextById('song-line-status', `Dòng ${safeLineIdx + 1} / ${totalLines}`);
+      const pct = Math.round(((safeLineIdx + 1) / totalLines) * 100);
+      const bar = byId('song-progress-bar');
+      if (bar) bar.style.width = `${pct}%`;
+
+      const slider = byId('song-progress-slider');
+      if (slider) {
+        slider.max = String(Math.max(0, totalLines - 1));
+        slider.value = String(safeLineIdx);
+      }
+
+      const playIcon = byId('play-song-icon');
+      const playLabel = byId('play-song-label');
+      if (playIcon) playIcon.className = isSongPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+      if (playLabel) playLabel.textContent = isSongPlaying ? 'Tạm dừng' : 'Nghe & Hát theo';
+
+      const eq = byId('music-equalizer');
+      if (eq) {
+        if (isSongPlaying) eq.classList.add('is-playing');
+        else eq.classList.remove('is-playing');
+      }
+
+      const repeatBtn = byId('btn-repeat-song');
+      setTextById('repeat-song-label', `Lặp lại: ${songRepeatMode ? 'Bật' : 'Tắt'}`);
+      if (repeatBtn) {
+        repeatBtn.className = songRepeatMode
+          ? 'toon-btn px-3.5 py-2 rounded-xl bg-amber-300 text-amber-950 border-2 border-amber-500 text-xs sm:text-sm font-extrabold flex items-center gap-1.5'
+          : 'toon-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5';
+      }
+
+      const isFav = song ? favoriteSongIds.has(song.id) : false;
+      const favIcon = byId('fav-song-icon');
+      if (favIcon) favIcon.className = isFav ? 'fa-solid fa-heart text-rose-600' : 'fa-regular fa-heart';
+      setTextById('fav-song-label', isFav ? 'Đã thích' : 'Yêu thích');
+
+      document.querySelectorAll('#song-lyrics-container .lyric-line-card').forEach((card, idx) => {
+        if (idx === safeLineIdx) card.classList.add('is-active-lyric');
+        else card.classList.remove('is-active-lyric');
+      });
+    }
+
+    function selectSongById(songId, markListened = false, autoStart = false) {
+      const targetId = Number(songId);
+      const foundIdx = ALL_100_SONGS.findIndex((s) => s.id === targetId);
+      if (foundIdx < 0) return;
+
+      stopMusicPlayback(false);
+      currentSongIndex = foundIdx;
+      currentSongLineIndex = 0;
+
+      const song = ALL_100_SONGS[currentSongIndex];
+      const jumpInp = byId('music-jump-input');
+      if (jumpInp) jumpInp.value = String(song.id);
+
+      setTextById('song-num-pill', `Bài #${song.id} / 100`);
+      setTextById('song-cat-pill', `${song.categoryVi} • ${song.level}`);
+      setTextById('song-tempo-pill', `${song.difficulty} • ${song.tempo}`);
+      setTextById('song-title-display', song.title);
+      setTextById('song-artist-display', song.artist);
+
+      byId('song-vocab-banner')?.classList.add('hidden');
+
+      setHtmlById(
+        'song-vocab-list',
+        song.vocab
+          .map(
+            (v) => `
+              <button
+                type="button"
+                onclick="inspectSongVocabulary('${escapeHtml(v.word)}', '${escapeHtml(v.phonetic)}', '${escapeHtml(v.meaning)}')"
+                class="toon-btn px-3.5 py-2 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-300 text-left flex items-center gap-2"
+              >
+                <i class="fa-solid fa-volume-high text-sky-600 text-xs"></i>
+                <span class="font-display font-bold text-sm text-slate-900">${escapeHtml(v.word)}</span>
+                <span class="text-xs font-mono text-indigo-700">${escapeHtml(v.phonetic)}</span>
+                <span class="text-xs font-extrabold text-emerald-700">(${escapeHtml(v.meaning)})</span>
+              </button>
+            `
+          )
+          .join('')
+      );
+
+      setHtmlById(
+        'song-lyrics-container',
+        song.lyrics
+          .map(
+            (line, idx) => `
+              <div
+                onclick="speakSongLineAt(${idx}, true)"
+                class="lyric-line-card toon-hover cursor-pointer rounded-2xl p-4 bg-white border-2 border-sky-200 flex items-start justify-between gap-3"
+              >
+                <div class="space-y-1">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">
+                    Câu ${idx + 1} • Bấm để nghe &amp; xem nghĩa
+                  </div>
+                  <div class="tv-body text-base sm:text-lg font-extrabold text-slate-900">
+                    ${escapeHtml(line.en)}
+                  </div>
+                  <div class="tv-body text-xs sm:text-sm font-semibold text-emerald-800">
+                    ${escapeHtml(line.vi)}
+                  </div>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-1">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </span>
+              </div>
+            `
+          )
+          .join('')
+      );
+
+      if (markListened) {
+        listenedSongIds.add(song.id);
+        saveMusicProgressToStorage();
+      }
+
+      updateSongPlayerUiState();
+      renderMusicCatalog();
+
+      if (autoStart) {
+        startSongPlayback();
+      }
+    }
+
+    function inspectSongVocabulary(word, phonetic, meaning) {
+      playSfxTone('click');
+      lastInspectedSongWord = { word, phonetic, meaning };
+      byId('song-vocab-banner')?.classList.remove('hidden');
+      setTextById('song-inspected-word', word);
+      setTextById('song-inspected-phonetic', phonetic);
+      setTextById('song-inspected-meaning', `= ${meaning}`);
+      speakEnglishText(word, songPlaybackRate);
+    }
+
+    function replayInspectedSongWord() {
+      if (!lastInspectedSongWord || !lastInspectedSongWord.word) return;
+      playSfxTone('click');
+      speakEnglishText(lastInspectedSongWord.word, songPlaybackRate);
+    }
+
+    function speakSongLineAt(lineIdx, showLineMeaningBanner = false) {
+      const song = ALL_100_SONGS[currentSongIndex];
+      if (!song || !Array.isArray(song.lyrics) || song.lyrics.length === 0) return;
+
+      const bounded = Math.min(Math.max(0, Number(lineIdx) || 0), song.lyrics.length - 1);
+      currentSongLineIndex = bounded;
+      const lineObj = song.lyrics[bounded];
+      updateSongPlayerUiState();
+
+      if (showLineMeaningBanner && lineObj) {
+        byId('song-vocab-banner')?.classList.remove('hidden');
+        setTextById('song-inspected-word', `Câu ${bounded + 1}: "${lineObj.en}"`);
+        setTextById('song-inspected-phonetic', '');
+        setTextById('song-inspected-meaning', `— ${lineObj.vi}`);
+      }
+
+      speakEnglishText(lineObj ? lineObj.en : '', songPlaybackRate);
+    }
+
+    function scrubSongLine(val) {
+      const idx = Math.max(0, parseInt(val, 10) || 0);
+      currentSongLineIndex = idx;
+      if (isSongPlaying) {
+        if (songLineAdvanceTimer) clearTimeout(songLineAdvanceTimer);
+        speakCurrentPlayingLine();
+      } else {
+        updateSongPlayerUiState();
+      }
+    }
+
+    function speakCurrentPlayingLine() {
+      const song = ALL_100_SONGS[currentSongIndex];
+      if (!song || !isSongPlaying) return;
+
+      if (currentSongLineIndex >= song.lyrics.length) {
+        if (songRepeatMode) {
+          currentSongLineIndex = 0;
+        } else {
+          stopMusicPlayback(false);
+          showToast(`Đã hát xong bài "${song.title}"!`, 'success');
+          return;
+        }
+      }
+
+      const lineObj = song.lyrics[currentSongLineIndex];
+      updateSongPlayerUiState();
+
+      let advanced = false;
+      const scheduleNext = (delayMs = 450) => {
+        if (advanced) return;
+        advanced = true;
+        if (!isSongPlaying) return;
+        if (songLineAdvanceTimer) clearTimeout(songLineAdvanceTimer);
+        songLineAdvanceTimer = setTimeout(() => {
+          if (!isSongPlaying) return;
+          currentSongLineIndex++;
+          speakCurrentPlayingLine();
+        }, delayMs);
+      };
+
+      const spoken = speakEnglishText(lineObj ? lineObj.en : '', songPlaybackRate, () => {
+        scheduleNext(400);
+      });
+
+      const estimatedMs = Math.max(2200, Math.min(5500, ((lineObj?.en || '').split(/\s+/).length * 460) / songPlaybackRate));
+      songLineAdvanceTimer = setTimeout(() => {
+        if (!spoken || isSongPlaying) {
+          scheduleNext(0);
+        }
+      }, estimatedMs);
+    }
+
+    function startSongPlayback() {
+      const song = ALL_100_SONGS[currentSongIndex];
+      if (!song) return;
+
+      listenedSongIds.add(song.id);
+      saveMusicProgressToStorage();
+      renderMusicCatalog();
+
+      isSongPlaying = true;
+      if (currentSongLineIndex >= song.lyrics.length) currentSongLineIndex = 0;
+      updateSongPlayerUiState();
+      playGentleMelodyChime(song.chimeNotes);
+      speakCurrentPlayingLine();
+    }
+
+    function stopMusicPlayback(resetLine = false) {
+      isSongPlaying = false;
+      clearMusicTimers();
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+      if (resetLine) {
+        currentSongLineIndex = 0;
+      }
+      updateSongPlayerUiState();
+    }
+
+    function togglePlayCurrentSong() {
+      playSfxTone('click');
+      if (isSongPlaying) {
+        stopMusicPlayback(false);
+      } else {
+        startSongPlayback();
+      }
+    }
+
+    function playNextSongLyricLine() {
+      const song = ALL_100_SONGS[currentSongIndex];
+      if (!song) return;
+      playSfxTone('click');
+      if (songLineAdvanceTimer) clearTimeout(songLineAdvanceTimer);
+      currentSongLineIndex = (currentSongLineIndex + 1) % song.lyrics.length;
+      speakSongLineAt(currentSongLineIndex, true);
+    }
+
+    function toggleSongRepeatMode() {
+      playSfxTone('click');
+      songRepeatMode = !songRepeatMode;
+      updateSongPlayerUiState();
+      showToast(songRepeatMode ? 'Đã bật chế độ lặp lại bài hát.' : 'Đã tắt chế độ lặp lại bài hát.', 'info');
+    }
+
+    function toggleFavoriteCurrentSong() {
+      const song = ALL_100_SONGS[currentSongIndex];
+      if (!song) return;
+      playSfxTone('click');
+      if (favoriteSongIds.has(song.id)) {
+        favoriteSongIds.delete(song.id);
+        showToast(`Đã bỏ "${song.title}" khỏi danh sách yêu thích.`, 'info');
+      } else {
+        favoriteSongIds.add(song.id);
+        showToast(`Đã thêm "${song.title}" vào danh sách yêu thích!`, 'success');
+      }
+      saveMusicProgressToStorage();
+      updateSongPlayerUiState();
+      if (onlyFavoriteSongs) filterMusicLibrary();
+      else renderMusicCatalog();
+    }
+
+    function toggleMusicFavoritesFilter() {
+      playSfxTone('click');
+      onlyFavoriteSongs = !onlyFavoriteSongs;
+      const btn = byId('btn-music-fav-filter');
+      if (btn) {
+        btn.className = onlyFavoriteSongs
+          ? 'w-full h-full px-3.5 py-2.5 rounded-2xl bg-rose-500 text-white border-2 border-rose-600 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition'
+          : 'w-full h-full px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border-2 border-rose-200 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition';
+      }
+      filterMusicLibrary();
+    }
+
+    function changeSongSpeed(val) {
+      const parsed = parseFloat(val);
+      songPlaybackRate = Number.isFinite(parsed) ? parsed : 0.9;
+      playSfxTone('click');
+      if (isSongPlaying) {
+        if (songLineAdvanceTimer) clearTimeout(songLineAdvanceTimer);
+        speakCurrentPlayingLine();
+      }
+    }
+
+    function navigateSong(delta) {
+      playSfxTone('click');
+      const wasPlaying = isSongPlaying;
+      const nextIdx = (currentSongIndex + delta + ALL_100_SONGS.length) % ALL_100_SONGS.length;
+      const nextSong = ALL_100_SONGS[nextIdx];
+      if (nextSong) {
+        selectSongById(nextSong.id, true, wasPlaying);
+      }
+    }
+
+    function jumpToSongNumber(val) {
+      const clamped = Math.min(100, Math.max(1, parseInt(val, 10) || 1));
+      const inp = byId('music-jump-input');
+      if (inp) inp.value = String(clamped);
+      selectSongById(clamped, true, false);
+    }
+
+    function filterMusicLibrary() {
+      const q = (byId('music-search-input')?.value || '').trim().toLowerCase();
+      const cat = byId('music-category-select')?.value || 'all';
+      const lvl = byId('music-level-select')?.value || 'all';
+
+      filteredMusicList = ALL_100_SONGS.filter((song) => {
+        const matchesCat = cat === 'all' || song.category === cat;
+        const matchesLvl = lvl === 'all' || song.level === lvl;
+        const matchesFav = !onlyFavoriteSongs || favoriteSongIds.has(song.id);
+        const lyricsHaystack = song.lyrics.map((l) => `${l.en} ${l.vi}`).join(' ').toLowerCase();
+        const vocabHaystack = song.vocab.map((v) => `${v.word} ${v.meaning}`).join(' ').toLowerCase();
+        const matchesQuery =
+          !q ||
+          String(song.id) === q ||
+          song.title.toLowerCase().includes(q) ||
+          song.artist.toLowerCase().includes(q) ||
+          song.categoryVi.toLowerCase().includes(q) ||
+          lyricsHaystack.includes(q) ||
+          vocabHaystack.includes(q);
+        return matchesCat && matchesLvl && matchesFav && matchesQuery;
+      });
+
+      setTextById('music-filtered-count', String(filteredMusicList.length));
+      renderMusicCatalog();
+    }
+
+    function renderMusicCatalog() {
+      const grid = byId('music-catalog-grid');
+      if (!grid) return;
+
+      if (filteredMusicList.length === 0) {
+        grid.innerHTML =
+          '<div class="col-span-full text-center py-8 text-slate-500 text-sm font-semibold">Không tìm thấy bài hát phù hợp với bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      const activeSongId = ALL_100_SONGS[currentSongIndex]?.id;
+      grid.innerHTML = filteredMusicList
+        .map((song) => {
+          const isSelected = song.id === activeSongId;
+          const isListened = listenedSongIds.has(song.id);
+          const isFav = favoriteSongIds.has(song.id);
+          return `
+            <div
+              onclick="selectSongById(${song.id}, true, false)"
+              class="toon-hover cursor-pointer rounded-2xl p-3.5 border-2 ${isSelected ? 'border-sky-500 bg-sky-50/70' : 'border-slate-200 bg-white'} flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-950">#${song.id} • ${escapeHtml(song.categoryVi)}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${isFav ? '<i class="fa-solid fa-heart text-rose-500 text-xs"></i>' : ''}
+                    ${isListened ? '<i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i>' : ''}
+                  </div>
+                </div>
+                <div class="font-display font-bold text-sm text-slate-900 line-clamp-1">${escapeHtml(song.title)}</div>
+                <div class="text-xs font-semibold text-sky-800 line-clamp-1">${escapeHtml(song.artist)}</div>
+              </div>
+              <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(song.lyrics[0]?.en || '')}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /*************************************************************************
+     * 9. ALPHABET A-Z & IPA PRONUNCIATION DATA
      *************************************************************************/
     const ALPHABET_DATA = [
       { ch: 'A', ipa: '/eɪ/', word: 'Apple', vi: 'quả táo' },
@@ -2945,9 +3886,9 @@
     ];
 
     function renderAlphabetAndIpaSection() {
-      const azBox = document.getElementById('alphabet-az-cards');
-      if (azBox) {
-        azBox.innerHTML = ALPHABET_DATA.map(
+      setHtmlById(
+        'alphabet-az-cards',
+        ALPHABET_DATA.map(
           (a) => `
             <div onclick="playSfxTone('click'); speakEnglishText('${a.word}')" class="toon-hover cursor-pointer rounded-2xl p-4 bg-white border-2 border-sky-200 flex flex-col justify-between">
               <div class="flex items-center justify-between">
@@ -2961,8 +3902,8 @@
               </div>
             </div>
           `
-        ).join('');
-      }
+        ).join('')
+      );
 
       const mapIpa = (arr) =>
         arr
@@ -2980,34 +3921,32 @@
           )
           .join('');
 
-      const vEl = document.getElementById('ipa-vowels-list');
-      const cEl = document.getElementById('ipa-consonants-list');
-      if (vEl) vEl.innerHTML = mapIpa(IPA_VOWELS);
-      if (cEl) cEl.innerHTML = mapIpa(IPA_CONSONANTS);
+      setHtmlById('ipa-vowels-list', mapIpa(IPA_VOWELS));
+      setHtmlById('ipa-consonants-list', mapIpa(IPA_CONSONANTS));
     }
 
     function switchIpaView(view) {
       playSfxTone('click');
-      const azBtn = document.getElementById('ipa-sub-az');
-      const soBtn = document.getElementById('ipa-sub-sounds');
-      const azGrid = document.getElementById('alphabet-az-cards');
-      const soGrid = document.getElementById('phoneme-ipa-cards');
+      const azBtn = byId('ipa-sub-az');
+      const soBtn = byId('ipa-sub-sounds');
+      const azGrid = byId('alphabet-az-cards');
+      const soGrid = byId('phoneme-ipa-cards');
 
       if (view === 'az') {
-        azBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white';
-        soBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700';
-        azGrid.classList.remove('hidden');
-        soGrid.classList.add('hidden');
+        if (azBtn) azBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white';
+        if (soBtn) soBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700';
+        azGrid?.classList.remove('hidden');
+        soGrid?.classList.add('hidden');
       } else {
-        soBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white';
-        azBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700';
-        soGrid.classList.remove('hidden');
-        azGrid.classList.add('hidden');
+        if (soBtn) soBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-500 text-white';
+        if (azBtn) azBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700';
+        soGrid?.classList.remove('hidden');
+        azGrid?.classList.add('hidden');
       }
     }
 
     /*************************************************************************
-     * 9. 12 TENSES & SENTENCE STRUCTURES
+     * 10. 12 TENSES & SENTENCE STRUCTURES
      *************************************************************************/
     const TWELVE_TENSES_LIST = [
       {
@@ -3174,7 +4113,7 @@
     function filterGrammarTenses(grp) {
       playSfxTone('click');
       ['all', 'present', 'past', 'future'].forEach((g) => {
-        const btn = document.getElementById(`tense-tab-${g}`);
+        const btn = byId(`tense-tab-${g}`);
         if (!btn) return;
         btn.className =
           g === grp
@@ -3183,60 +4122,61 @@
       });
 
       const list = grp === 'all' ? TWELVE_TENSES_LIST : TWELVE_TENSES_LIST.filter((t) => t.group === grp);
-      const grid = document.getElementById('grammar-tenses-grid');
-      if (!grid) return;
-
-      grid.innerHTML = list
-        .map(
-          (t) => `
-            <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-2 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-900">${t.label}</span>
-                  <button type="button" onclick="speakEnglishText('${escapeHtml(t.ex)}')" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white text-xs font-extrabold">
-                    <i class="fa-solid fa-volume-high mr-1"></i>Nghe
-                  </button>
+      setHtmlById(
+        'grammar-tenses-grid',
+        list
+          .map(
+            (t) => `
+              <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 text-sky-900">${t.label}</span>
+                    <button type="button" onclick="speakEnglishText('${escapeHtml(t.ex)}')" class="px-2.5 py-1 rounded-lg bg-sky-500 text-white text-xs font-extrabold">
+                      <i class="fa-solid fa-volume-high mr-1"></i>Nghe
+                    </button>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-slate-900">${escapeHtml(t.title)}</h3>
+                  <div class="mt-2 space-y-1 text-xs">
+                    <div class="text-emerald-800 font-semibold"><strong>(+)</strong> ${escapeHtml(t.aff)}</div>
+                    <div class="text-rose-800 font-semibold"><strong>(-)</strong> ${escapeHtml(t.neg)}</div>
+                    <div class="text-indigo-800 font-semibold"><strong>(?)</strong> ${escapeHtml(t.int)}</div>
+                  </div>
+                  <div class="mt-1.5 text-xs text-amber-900"><strong>Dấu hiệu:</strong> ${escapeHtml(t.sig)}</div>
                 </div>
-                <h3 class="font-display font-bold text-base text-slate-900">${escapeHtml(t.title)}</h3>
-                <div class="mt-2 space-y-1 text-xs">
-                  <div class="text-emerald-800 font-semibold"><strong>(+)</strong> ${escapeHtml(t.aff)}</div>
-                  <div class="text-rose-800 font-semibold"><strong>(-)</strong> ${escapeHtml(t.neg)}</div>
-                  <div class="text-indigo-800 font-semibold"><strong>(?)</strong> ${escapeHtml(t.int)}</div>
+                <div class="pt-2 border-t border-slate-100 text-xs">
+                  <div class="font-extrabold text-slate-900">"${escapeHtml(t.ex)}"</div>
+                  <div class="text-slate-600">${escapeHtml(t.vi)}</div>
                 </div>
-                <div class="mt-1.5 text-xs text-amber-900"><strong>Dấu hiệu:</strong> ${escapeHtml(t.sig)}</div>
               </div>
-              <div class="pt-2 border-t border-slate-100 text-xs">
-                <div class="font-extrabold text-slate-900">"${escapeHtml(t.ex)}"</div>
-                <div class="text-slate-600">${escapeHtml(t.vi)}</div>
-              </div>
-            </div>
-          `
-        )
-        .join('');
+            `
+          )
+          .join('')
+      );
     }
 
     function renderGrammarSentences() {
-      const grid = document.getElementById('grammar-sentences-grid');
-      if (!grid) return;
-      grid.innerHTML = SENTENCE_TYPES_LIST.map(
-        (s) => `
-          <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-2">
-            <div class="flex items-center justify-between">
-              <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${escapeHtml(s.name)}</h4>
-              <button type="button" onclick="speakEnglishText('${escapeHtml(s.ex)}')" class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 text-xs">
-                <i class="fa-solid fa-volume-high"></i>
-              </button>
+      setHtmlById(
+        'grammar-sentences-grid',
+        SENTENCE_TYPES_LIST.map(
+          (s) => `
+            <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${escapeHtml(s.name)}</h4>
+                <button type="button" onclick="speakEnglishText('${escapeHtml(s.ex)}')" class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 text-xs">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+              <div class="text-xs font-mono font-bold text-indigo-800 bg-sky-50 px-3 py-1.5 rounded-xl">${escapeHtml(s.formula)}</div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">"${escapeHtml(s.ex)}"</div>
+              <div class="text-xs text-slate-600">${escapeHtml(s.vi)}</div>
             </div>
-            <div class="text-xs font-mono font-bold text-indigo-800 bg-sky-50 px-3 py-1.5 rounded-xl">${escapeHtml(s.formula)}</div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900">"${escapeHtml(s.ex)}"</div>
-            <div class="text-xs text-slate-600">${escapeHtml(s.vi)}</div>
-          </div>
-        `
-      ).join('');
+          `
+        ).join('')
+      );
     }
 
     /*************************************************************************
-     * 10. PRACTICE QUIZ WITH SCORE & VIETNAMESE EXPLANATIONS
+     * 11. PRACTICE QUIZ WITH SCORE & VIETNAMESE EXPLANATIONS
      *************************************************************************/
     const QUIZ_ITEMS = [
       {
@@ -3288,7 +4228,7 @@
       playSfxTone('click');
       activeQuizTopic = topic;
       ['all', 'present', 'past', 'future', 'structures'].forEach((t) => {
-        const b = document.getElementById(`qtopic-${t}`);
+        const b = byId(`qtopic-${t}`);
         if (!b) return;
         b.className =
           t === topic
@@ -3314,61 +4254,76 @@
     }
 
     function renderPracticeQuiz() {
-      const box = document.getElementById('practice-quiz-list');
-      if (!box) return;
-
       let score = 0;
       QUIZ_ITEMS.forEach((it) => {
         if (userQuizAnswers.get(it.id) === it.ans) score++;
       });
-      const scoreEl = document.getElementById('quiz-score-text');
-      if (scoreEl) scoreEl.textContent = `${score} / ${QUIZ_ITEMS.length}`;
+      setTextById('quiz-score-text', `${score} / ${QUIZ_ITEMS.length}`);
 
       const list = activeQuizTopic === 'all' ? QUIZ_ITEMS : QUIZ_ITEMS.filter((it) => it.topic === activeQuizTopic);
 
-      box.innerHTML = list
-        .map((it, i) => {
-          const chosen = userQuizAnswers.has(it.id) ? userQuizAnswers.get(it.id) : null;
-          const done = chosen !== null;
-          const optsHtml = it.opts
-            .map((opt, oIdx) => {
-              let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
-              if (done) {
-                if (oIdx === it.ans) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
-                else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-500 text-rose-950 font-extrabold';
-              }
-              return `
-                <button type="button" ${done ? 'disabled' : ''} onclick="answerPracticeQuiz('${it.id}', ${oIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold ${cls}">
-                  ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
-                </button>
-              `;
-            })
-            .join('');
+      setHtmlById(
+        'practice-quiz-list',
+        list
+          .map((it, i) => {
+            const chosen = userQuizAnswers.has(it.id) ? userQuizAnswers.get(it.id) : null;
+            const done = chosen !== null;
+            const optsHtml = it.opts
+              .map((opt, oIdx) => {
+                let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-sky-400';
+                if (done) {
+                  if (oIdx === it.ans) cls = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
+                  else if (oIdx === chosen) cls = 'bg-rose-100 border-rose-500 text-rose-950 font-extrabold';
+                }
+                return `
+                  <button type="button" ${done ? 'disabled' : ''} onclick="answerPracticeQuiz('${it.id}', ${oIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold ${cls}">
+                    ${String.fromCharCode(65 + oIdx)}. ${escapeHtml(opt)}
+                  </button>
+                `;
+              })
+              .join('');
 
-          return `
-            <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-3">
-              <div class="font-display font-bold text-base text-slate-900">Câu ${i + 1}: ${escapeHtml(it.q)}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
-              ${done ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-semibold text-amber-950"><strong>Giải thích:</strong> ${escapeHtml(it.exp)}</div>` : ''}
-            </div>
-          `;
-        })
-        .join('');
+            return `
+              <div class="rounded-2xl p-4 bg-white border-2 border-sky-200 space-y-3">
+                <div class="font-display font-bold text-base text-slate-900">Câu ${i + 1}: ${escapeHtml(it.q)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+                ${done ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-semibold text-amber-950"><strong>Giải thích:</strong> ${escapeHtml(it.exp)}</div>` : ''}
+              </div>
+            `;
+          })
+          .join('')
+      );
     }
 
     /*************************************************************************
-     * 11. INITIALIZATION ON DOM READY
+     * 12. SAFE INITIALIZATION ON DOM READY
      *************************************************************************/
     window.addEventListener('DOMContentLoaded', () => {
-      loadReadStoriesFromStorage();
-      selectStoryById(1, false);
-      renderStoryCatalog();
-      renderAlphabetAndIpaSection();
-      filterGrammarTenses('all');
-      renderGrammarSentences();
-      renderPracticeQuiz();
-      renderSpokenStatsTable();
-      updateSpokenNavBadge();
+      try {
+        syncWheelLabels();
+        renderMatchWordCards();
+      } catch (_) {}
+
+      try {
+        loadReadStoriesFromStorage();
+        selectStoryById(1, false);
+        renderStoryCatalog();
+      } catch (_) {}
+
+      try {
+        loadMusicProgressFromStorage();
+        selectSongById(1, false, false);
+        renderMusicCatalog();
+      } catch (_) {}
+
+      try {
+        renderAlphabetAndIpaSection();
+        filterGrammarTenses('all');
+        renderGrammarSentences();
+        renderPracticeQuiz();
+        renderSpokenStatsTable();
+        updateSpokenNavBadge();
+      } catch (_) {}
     });
   </script>
 </body>
