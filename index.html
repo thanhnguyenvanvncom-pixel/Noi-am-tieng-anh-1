@@ -18,7 +18,6 @@
     --purple: #7B61FF;
     --blue: #3B82F6;
     --green: #10B981;
-    --red: #EF4444;
     --text-main: #1E293B;
     --text-muted: #64748B;
     --border: #E2E8F0;
@@ -381,45 +380,6 @@
     animation: shake 0.4s ease;
   }
 
-  .quiz-score-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 18px;
-    padding: 14px;
-    border-radius: 18px;
-    background: var(--bg-soft);
-    border: 2px solid var(--border);
-  }
-
-  .quiz-stat-box {
-    background: var(--bg-card);
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-    border: 2px solid var(--border);
-  }
-
-  .wrong-history-box {
-    margin-top: 14px;
-    padding: 14px;
-    border-radius: 16px;
-    background: #FEF2F2;
-    border: 2px solid #FECACA;
-    color: #7F1D1D;
-  }
-
-  .wrong-item-pill {
-    display: inline-block;
-    background: #FFFFFF;
-    border: 1px solid #FCA5A5;
-    border-radius: 10px;
-    padding: 4px 10px;
-    margin: 4px 6px 0 0;
-    font-size: 0.88rem;
-    font-weight: 700;
-  }
-
   @keyframes bouncePop {
     0% { transform: scale(1); }
     40% { transform: scale(1.08); }
@@ -709,7 +669,6 @@
   }
   .badge-blue { background: #DBEAFE; color: #1E40AF; }
   .badge-green { background: #D1FAE5; color: #065F46; }
-  .badge-red { background: #FEE2E2; color: #991B1B; }
   .badge-amber { background: #FEF3C7; color: #92400E; }
 </style>
 </head>
@@ -797,7 +756,6 @@
           </select>
           <input type="number" id="riddle-jump" min="1" max="1000" placeholder="Câu trong chủ đề (1-1000)" style="width:210px;" />
           <button class="btn btn-outline" onclick="jumpToRiddle()">Đi tới</button>
-          <button class="btn btn-outline" onclick="resetRiddleStats()">🔄 Đặt lại Đúng/Sai</button>
         </div>
       </div>
 
@@ -805,8 +763,7 @@
         <div>
           <span class="badge badge-blue" id="riddle-number-badge">Câu 1 / 1.000</span>
           <span class="badge badge-amber" id="riddle-cat-badge">Chủ đề: Động Vật</span>
-          <span class="badge badge-green">Đúng: <span id="riddle-solved-count">0</span> / <span id="riddle-total-count">20.000</span></span>
-          <span class="badge badge-red">Sai: <span id="riddle-wrong-count">0</span></span>
+          <span class="badge badge-green">Đã giải đúng: <span id="riddle-solved-count">0</span> / <span id="riddle-total-count">20.000</span></span>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-outline" onclick="prevRiddle()">⬅️ Câu trước</button>
@@ -833,27 +790,6 @@
             <span id="riddle-feedback" style="font-weight:800; font-size:1.05rem;"></span>
           </div>
         </div>
-      </div>
-
-      <!-- Tổng kết số câu đúng & sai của bé -->
-      <div class="quiz-score-summary" id="riddle-summary-box">
-        <div class="quiz-stat-box">
-          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">✅ Số câu bé trả lời ĐÚNG</div>
-          <div style="font-size:1.7rem; font-weight:900; color:#059669;" id="summary-right-count">0</div>
-        </div>
-        <div class="quiz-stat-box">
-          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">❌ Số câu bé trả lời SAI</div>
-          <div style="font-size:1.7rem; font-weight:900; color:#DC2626;" id="summary-wrong-count">0</div>
-        </div>
-        <div class="quiz-stat-box">
-          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">📈 Tổng lượt đã trả lời / Tỷ lệ đúng</div>
-          <div style="font-size:1.5rem; font-weight:900; color:var(--blue);" id="summary-accuracy-text">0 lượt (0%)</div>
-        </div>
-      </div>
-
-      <div class="wrong-history-box" id="riddle-wrong-history">
-        <div style="font-weight:800; margin-bottom:4px;">📋 Danh sách câu bé trả lời sai (bấm để ôn lại câu đó):</div>
-        <div id="riddle-wrong-list" style="font-size:0.92rem; color:#991B1B;">Chưa có câu trả lời sai nào.</div>
       </div>
     </div>
   </div>
@@ -976,8 +912,8 @@
           <div style="font-size:1.5rem; font-weight:900; color:var(--purple);" id="stat-longest-word">—</div>
         </div>
         <div style="background:var(--bg-soft); padding:16px; border-radius:16px; border:2px solid var(--border);">
-          <div style="color:var(--text-muted); font-weight:700;">Đố vui hình ảnh (Đúng / Sai)</div>
-          <div style="font-size:1.5rem; font-weight:900; color:var(--green);" id="stat-riddles-done">0 đúng • 0 sai</div>
+          <div style="color:var(--text-muted); font-weight:700;">Câu đố hình ảnh đã giải</div>
+          <div style="font-size:1.8rem; font-weight:900; color:var(--green);" id="stat-riddles-done">0 / 20.000</div>
         </div>
       </div>
 
@@ -1212,4 +1148,1617 @@ function switchSubTab(section, panelId, btnEl) {
 /* ==================== DICTIONARY & VIETNAMESE TRANSLATION ==================== */
 const DICT_DB = {
   apple: { ipa: '/ˈæp.əl/', vi: 'quả táo' },
-  ant
+  ant: { ipa: '/ænt/', vi: 'con kiến' },
+  airplane: { ipa: '/ˈeə.pleɪn/', vi: 'máy bay' },
+  alligator: { ipa: '/ˈæl.ɪ.ɡeɪ.tər/', vi: 'cá sấu Mỹ' },
+  banana: { ipa: '/bəˈnɑː.nə/', vi: 'quả chuối' },
+  ball: { ipa: '/bɔːl/', vi: 'quả bóng' },
+  bear: { ipa: '/beər/', vi: 'con gấu' },
+  bird: { ipa: '/bɜːd/', vi: 'con chim' },
+  book: { ipa: '/bʊk/', vi: 'quyển sách' },
+  boy: { ipa: '/bɔɪ/', vi: 'cậu bé' },
+  butterfly: { ipa: '/ˈbʌt.ə.flaɪ/', vi: 'con bướm' },
+  cat: { ipa: '/kæt/', vi: 'con mèo' },
+  car: { ipa: '/kɑːr/', vi: 'xe ô tô' },
+  cake: { ipa: '/keɪk/', vi: 'bánh ngọt' },
+  cow: { ipa: '/kaʊ/', vi: 'con bò sữa' },
+  cloud: { ipa: '/klaʊd/', vi: 'đám mây' },
+  dog: { ipa: '/dɒɡ/', vi: 'con chó' },
+  duck: { ipa: '/dʌk/', vi: 'con vịt' },
+  dolphin: { ipa: '/ˈdɒl.fɪn/', vi: 'cá heo' },
+  dragon: { ipa: '/ˈdræɡ.ən/', vi: 'con rồng' },
+  door: { ipa: '/dɔːr/', vi: 'cánh cửa' },
+  elephant: { ipa: '/ˈel.ɪ.fənt/', vi: 'con voi' },
+  egg: { ipa: '/eɡ/', vi: 'quả trứng' },
+  eagle: { ipa: '/ˈiː.ɡəl/', vi: 'chim đại bàng' },
+  earth: { ipa: '/ɜːθ/', vi: 'Trái Đất' },
+  eye: { ipa: '/aɪ/', vi: 'đôi mắt' },
+  fish: { ipa: '/fɪʃ/', vi: 'con cá' },
+  frog: { ipa: '/frɒɡ/', vi: 'con ếch' },
+  flower: { ipa: '/ˈflaʊ.ər/', vi: 'bông hoa' },
+  fox: { ipa: '/fɒks/', vi: 'con cáo' },
+  friend: { ipa: '/frend/', vi: 'người bạn' },
+  giraffe: { ipa: '/dʒɪˈrɑːf/', vi: 'hươu cao cổ' },
+  grape: { ipa: '/ɡreɪp/', vi: 'quả nho' },
+  green: { ipa: '/ɡriːn/', vi: 'màu xanh lá' },
+  guitar: { ipa: '/ɡɪˈtɑːr/', vi: 'đàn ghi-ta' },
+  girl: { ipa: '/ɡɜːl/', vi: 'cô bé' },
+  hat: { ipa: '/hæt/', vi: 'cái mũ' },
+  horse: { ipa: '/hɔːs/', vi: 'con ngựa' },
+  house: { ipa: '/haʊs/', vi: 'ngôi nhà' },
+  happy: { ipa: '/ˈhæp.i/', vi: 'vui vẻ' },
+  heart: { ipa: '/hɑːt/', vi: 'trái tim' },
+  ice: { ipa: '/aɪs/', vi: 'nước đá' },
+  island: { ipa: '/ˈaɪ.lənd/', vi: 'hòn đảo' },
+  igloo: { ipa: '/ˈɪɡ.luː/', vi: 'lều tuyết' },
+  insect: { ipa: '/ˈɪn.sekt/', vi: 'côn trùng' },
+  juice: { ipa: '/dʒuːs/', vi: 'nước ép' },
+  jump: { ipa: '/dʒʌmp/', vi: 'nhảy lên' },
+  jacket: { ipa: '/ˈdʒæk.ɪt/', vi: 'áo khoác' },
+  jungle: { ipa: '/ˈdʒʌŋ.ɡəl/', vi: 'rừng rậm' },
+  kite: { ipa: '/kaɪt/', vi: 'cánh diều' },
+  king: { ipa: '/kɪŋ/', vi: 'nhà vua' },
+  kangaroo: { ipa: '/ˌkæŋ.ɡəˈruː/', vi: 'chuột túi' },
+  key: { ipa: '/kiː/', vi: 'chìa khóa' },
+  lion: { ipa: '/ˈlaɪ.ən/', vi: 'con sư tử' },
+  lemon: { ipa: '/ˈlem.ən/', vi: 'quả chanh' },
+  leaf: { ipa: '/liːf/', vi: 'chiếc lá' },
+  lamp: { ipa: '/læmp/', vi: 'cái đèn' },
+  moon: { ipa: '/muːn/', vi: 'mặt trăng' },
+  monkey: { ipa: '/ˈmʌŋ.ki/', vi: 'con khỉ' },
+  milk: { ipa: '/mɪlk/', vi: 'sữa' },
+  mountain: { ipa: '/ˈmaʊn.tɪn/', vi: 'ngọn núi' },
+  music: { ipa: '/ˈmjuː.zɪk/', vi: 'âm nhạc' },
+  nest: { ipa: '/nest/', vi: 'tổ chim' },
+  nose: { ipa: '/nəʊz/', vi: 'cái mũi' },
+  night: { ipa: '/naɪt/', vi: 'ban đêm' },
+  notebook: { ipa: '/ˈnəʊt.bʊk/', vi: 'quyển vở' },
+  orange: { ipa: '/ˈɒr.ɪndʒ/', vi: 'quả cam / màu cam' },
+  owl: { ipa: '/aʊl/', vi: 'chim cú mèo' },
+  ocean: { ipa: '/ˈəʊ.ʃən/', vi: 'đại dương' },
+  octopus: { ipa: '/ˈɒk.tə.pəs/', vi: 'bạch tuộc' },
+  panda: { ipa: '/ˈpæn.də/', vi: 'gấu trúc' },
+  pen: { ipa: '/pen/', vi: 'cây bút mực' },
+  pencil: { ipa: '/ˈpen.səl/', vi: 'bút chì' },
+  pig: { ipa: '/pɪɡ/', vi: 'con lợn' },
+  pineapple: { ipa: '/ˈpaɪnˌæp.əl/', vi: 'quả dứa' },
+  queen: { ipa: '/kwiːn/', vi: 'nữ hoàng' },
+  question: { ipa: '/ˈkwes.tʃən/', vi: 'câu hỏi' },
+  rabbit: { ipa: '/ˈræb.ɪt/', vi: 'con thỏ' },
+  rainbow: { ipa: '/ˈreɪn.bəʊ/', vi: 'cầu vồng' },
+  river: { ipa: '/ˈrɪv.ər/', vi: 'dòng sông' },
+  robot: { ipa: '/ˈrəʊ.bɒt/', vi: 'người máy' },
+  red: { ipa: '/red/', vi: 'màu đỏ' },
+  sun: { ipa: '/sʌn/', vi: 'mặt trời' },
+  star: { ipa: '/stɑːr/', vi: 'ngôi sao' },
+  school: { ipa: '/skuːl/', vi: 'trường học' },
+  snake: { ipa: '/sneɪk/', vi: 'con rắn' },
+  ship: { ipa: '/ʃɪp/', vi: 'con tàu' },
+  tiger: { ipa: '/ˈtaɪ.ɡər/', vi: 'con hổ' },
+  tree: { ipa: '/triː/', vi: 'cái cây' },
+  train: { ipa: '/treɪn/', vi: 'tàu hỏa' },
+  turtle: { ipa: '/ˈtɜː.təl/', vi: 'con rùa' },
+  today: { ipa: '/təˈdeɪ/', vi: 'hôm nay' },
+  umbrella: { ipa: '/ʌmˈbrel.ə/', vi: 'cái ô (dù)' },
+  unicorn: { ipa: '/ˈjuː.nɪ.kɔːn/', vi: 'kỳ lân' },
+  universe: { ipa: '/ˈjuː.nɪ.vɜːs/', vi: 'vũ trụ' },
+  violin: { ipa: '/ˌvaɪəˈlɪn/', vi: 'đàn vi-ô-lông' },
+  village: { ipa: '/ˈvɪl.ɪdʒ/', vi: 'ngôi làng' },
+  volcano: { ipa: '/vɒlˈkeɪ.nəʊ/', vi: 'núi lửa' },
+  water: { ipa: '/ˈwɔː.tər/', vi: 'nước' },
+  whale: { ipa: '/weɪl/', vi: 'cá voi' },
+  window: { ipa: '/ˈwɪn.dəʊ/', vi: 'cửa sổ' },
+  watermelon: { ipa: '/ˈwɔː.təˌmel.ən/', vi: 'quả dưa hấu' },
+  xylophone: { ipa: '/ˈzaɪ.lə.fəʊn/', vi: 'đàn phiến gỗ' },
+  yellow: { ipa: '/ˈjel.əʊ/', vi: 'màu vàng' },
+  yacht: { ipa: '/jɒt/', vi: 'du thuyền' },
+  yak: { ipa: '/jæk/', vi: 'bò Tây Tạng' },
+  zebra: { ipa: '/ˈzeb.rə/', vi: 'ngựa vằn' },
+  zoo: { ipa: '/zuː/', vi: 'sở thú' }
+};
+
+async function lookupWordInfo(word) {
+  const clean = word.toLowerCase().trim();
+  if (DICT_DB[clean]) {
+    return { valid: true, ipa: DICT_DB[clean].ipa, vi: DICT_DB[clean].vi };
+  }
+  let valid = /^[a-z]{2,24}$/.test(clean);
+  let ipa = `/${clean}/`;
+  let vi = '(Từ tiếng Anh hợp lệ)';
+
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+    if (res.ok) {
+      const data = await res.json();
+      valid = true;
+      if (data[0]?.phonetic) ipa = data[0].phonetic;
+      else if (data[0]?.phonetics?.find(p => p.text)) ipa = data[0].phonetics.find(p => p.text).text;
+    } else if (res.status === 404) {
+      valid = false;
+    }
+  } catch (e) {}
+
+  if (valid) {
+    try {
+      const trRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|vi`);
+      if (trRes.ok) {
+        const trData = await trRes.json();
+        if (trData?.responseData?.translatedText) {
+          vi = trData.responseData.translatedText.toLowerCase();
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (valid) DICT_DB[clean] = { ipa, vi };
+  return { valid, ipa, vi };
+}
+
+/* ==================== 20,000 ILLUSTRATED PICTURE RIDDLES (20 THEMES x 1,000) ==================== */
+const RIDDLE_CATEGORIES = [
+  'Động Vật Hoang Dã & Thú Cưng',
+  'Trái Cây & Đồ Ăn Ngon',
+  'Phương Tiện Giao Thông',
+  'Thiên Nhiên & Thời Tiết',
+  'Đồ Vật Quen Thuộc',
+  'Màu Sắc & Hình Khối',
+  'Đếm Số & Toán Vui',
+  'Nghề Nghiệp Mơ Ước',
+  'Cơ Thể & Cảm Xúc',
+  'Hành Động Hằng Ngày',
+  'Sinh Vật Đại Dương',
+  'Vũ Trụ & Hành Tinh',
+  'Trường Học & Dụng Cụ Học Tập',
+  'Quần Áo & Phụ Kiện',
+  'Ngôi Nhà & Đồ Nội Thất',
+  'Nhạc Cụ & Âm Nhạc',
+  'Thể Thao & Vận Động',
+  'Thế Giới Khủng Long',
+  'Lễ Hội & Ngày Tết',
+  'Địa Điểm Trong Thành Phố'
+];
+
+const RIDDLE_SEEDS = [
+  // 0: Animals
+  [
+    { word: 'Lion', vi: 'Con sư tử', qEn: 'Who is the king of the jungle with a big golden mane?', qVi: 'Ai là chúa tể rừng xanh có bờm vàng rực rỡ?', color: '#F59E0B', shape: 'lion', opts: ['Lion', 'Rabbit', 'Fish', 'Duck'] },
+    { word: 'Elephant', vi: 'Con voi', qEn: 'Which huge gray animal has a very long trunk and big ears?', qVi: 'Con vật khổng lồ màu xám nào có chiếc vòi dài và đôi tai to?', color: '#94A3B8', shape: 'elephant', opts: ['Elephant', 'Cat', 'Mouse', 'Bird'] },
+    { word: 'Rabbit', vi: 'Con thỏ', qEn: 'Which cute animal has two long ears and loves carrots?', qVi: 'Con vật đáng yêu nào có hai tai dài và thích ăn cà rốt?', color: '#F472B6', shape: 'rabbit', opts: ['Rabbit', 'Tiger', 'Shark', 'Snake'] },
+    { word: 'Fish', vi: 'Con cá', qEn: 'Which animal lives underwater and swims with fins?', qVi: 'Con vật nào sống dưới nước và bơi bằng vây?', color: '#38BDF8', shape: 'fish', opts: ['Fish', 'Bear', 'Horse', 'Chicken'] },
+    { word: 'Owl', vi: 'Chim cú mèo', qEn: 'Which bird has big round eyes and stays awake at night?', qVi: 'Loài chim nào có đôi mắt tròn to và thức vào ban đêm?', color: '#8B5CF6', shape: 'owl', opts: ['Owl', 'Cow', 'Pig', 'Dog'] },
+    { word: 'Turtle', vi: 'Con rùa', qEn: 'Which slow green animal carries its house on its back?', qVi: 'Con vật màu xanh đi chậm nào mang ngôi nhà trên lưng?', color: '#10B981', shape: 'turtle', opts: ['Turtle', 'Monkey', 'Eagle', 'Fox'] },
+    { word: 'Butterfly', vi: 'Con bướm', qEn: 'Which colorful insect flies from flower to flower?', qVi: 'Loài côn trùng sặc sỡ nào bay từ bông hoa này sang bông hoa khác?', color: '#EC4899', shape: 'butterfly', opts: ['Butterfly', 'Whale', 'Wolf', 'Crocodile'] },
+    { word: 'Cat', vi: 'Con mèo', qEn: 'Which pet says "Meow" and loves catching mice?', qVi: 'Thú cưng nào kêu "Meo meo" và thích bắt chuột?', color: '#FB923C', shape: 'cat', opts: ['Cat', 'Duck', 'Zebra', 'Giraffe'] },
+    { word: 'Dog', vi: 'Con chó', qEn: 'Which loyal pet says "Woof woof" and wags its tail?', qVi: 'Thú cưng trung thành nào sủa "Gâu gâu" và vẫy đuôi?', color: '#D97706', shape: 'dog', opts: ['Dog', 'Frog', 'Penguin', 'Bee'] },
+    { word: 'Panda', vi: 'Gấu trúc', qEn: 'Which black-and-white bear loves eating green bamboo?', qVi: 'Loài gấu trắng đen đáng yêu nào rất thích ăn lá trúc xanh?', color: '#334155', shape: 'lion', opts: ['Panda', 'Ant', 'Goat', 'Sheep'] }
+  ],
+  // 1: Fruits & Food
+  [
+    { word: 'Apple', vi: 'Quả táo', qEn: 'Which crunchy red fruit keeps the doctor away?', qVi: 'Quả gì màu đỏ giòn ngọt rất tốt cho sức khỏe?', color: '#EF4444', shape: 'apple', opts: ['Apple', 'Banana', 'Carrot', 'Bread'] },
+    { word: 'Banana', vi: 'Quả chuối', qEn: 'Which long yellow fruit do monkeys love to eat?', qVi: 'Quả gì dài màu vàng mà các chú khỉ rất thích ăn?', color: '#FACC15', shape: 'banana', opts: ['Banana', 'Grape', 'Watermelon', 'Lemon'] },
+    { word: 'Watermelon', vi: 'Quả dưa hấu', qEn: 'Which big fruit is green outside and sweet red inside?', qVi: 'Quả gì to vỏ xanh ruột đỏ ngọt mát vào mùa hè?', color: '#16A34A', shape: 'watermelon', opts: ['Watermelon', 'Orange', 'Pear', 'Peach'] },
+    { word: 'Orange', vi: 'Quả cam', qEn: 'Which round citrus fruit shares its name with a color?', qVi: 'Quả gì hình tròn có tên trùng với một màu sắc?', color: '#F97316', shape: 'orange', opts: ['Orange', 'Strawberry', 'Corn', 'Milk'] },
+    { word: 'Strawberry', vi: 'Quả dâu tây', qEn: 'Which small red heart-shaped fruit has tiny seeds outside?', qVi: 'Quả gì nhỏ màu đỏ hình trái tim có các hạt li ti bên ngoài?', color: '#E11D48', shape: 'heart', opts: ['Strawberry', 'Coconut', 'Potato', 'Egg'] },
+    { word: 'Cake', vi: 'Bánh sinh nhật', qEn: 'What sweet treat with candles do we eat on birthdays?', qVi: 'Món bánh ngọt có cắm nến chúng ta ăn vào ngày sinh nhật là gì?', color: '#EC4899', shape: 'cake', opts: ['Cake', 'Soup', 'Rice', 'Salad'] },
+    { word: 'Ice Cream', vi: 'Kem ốc quế', qEn: 'What cold sweet dessert melts in the sun?', qVi: 'Món tráng miệng mát lạnh ngọt ngào nào dễ tan chảy dưới nắng?', color: '#38BDF8', shape: 'triangle', opts: ['Ice Cream', 'Pizza', 'Noodles', 'Cheese'] },
+    { word: 'Carrot', vi: 'Củ cà rốt', qEn: 'Which crunchy orange vegetable grows under the ground?', qVi: 'Loại củ màu cam giòn ngọt nào mọc dưới lòng đất?', color: '#EA580C', shape: 'carrot', opts: ['Carrot', 'Tomato', 'Mango', 'Cherry'] },
+    { word: 'Egg', vi: 'Quả trứng', qEn: 'What oval food comes from hens and has a yellow yolk?', qVi: 'Món ăn hình bầu dục nào từ gà mái và có lòng đỏ màu vàng?', color: '#FDE047', shape: 'circle', opts: ['Egg', 'Cookie', 'Juice', 'Honey'] },
+    { word: 'Pineapple', vi: 'Quả dứa', qEn: 'Which tropical yellow fruit wears a spiky green crown?', qVi: 'Quả nhiệt đới màu vàng nào đội chiếc vương miện lá xanh gai góc?', color: '#EAB308', shape: 'crown', opts: ['Pineapple', 'Kiwi', 'Plum', 'Onion'] }
+  ],
+  // 2: Vehicles
+  [
+    { word: 'Car', vi: 'Xe ô tô', qEn: 'Which vehicle has four wheels and drives on the road?', qVi: 'Phương tiện nào có 4 bánh và chạy trên đường bộ?', color: '#EF4444', shape: 'car', opts: ['Car', 'Boat', 'Plane', 'Helicopter'] },
+    { word: 'Airplane', vi: 'Máy bay', qEn: 'Which vehicle has big wings and flies high in the clouds?', qVi: 'Phương tiện nào có đôi cánh lớn và bay cao trên bầu trời?', color: '#3B82F6', shape: 'plane', opts: ['Airplane', 'Train', 'Bicycle', 'Bus'] },
+    { word: 'Ship', vi: 'Tàu thủy', qEn: 'Which big vessel sails across the deep blue ocean?', qVi: 'Con tàu lớn nào lướt sóng vượt đại dương xanh?', color: '#0284C7', shape: 'ship', opts: ['Ship', 'Truck', 'Subway', 'Scooter'] },
+    { word: 'Rocket', vi: 'Tên lửa vũ trụ', qEn: 'Which fast spacecraft blasts off to the moon and stars?', qVi: 'Con tàu vũ trụ siêu nhanh nào bay tới mặt trăng và các vì sao?', color: '#8B5CF6', shape: 'rocket', opts: ['Rocket', 'Tractor', 'Taxi', 'Van'] },
+    { word: 'Train', vi: 'Tàu hỏa', qEn: 'Which long vehicle runs on iron tracks and goes "Choo-choo"?', qVi: 'Phương tiện dài nào chạy trên đường ray sắt và kêu "Xình xịch"?', color: '#10B981', shape: 'train', opts: ['Train', 'Canoe', 'Balloon', 'Skateboard'] },
+    { word: 'Bicycle', vi: 'Xe đạp', qEn: 'Which two-wheeled vehicle do you ride by pedaling?', qVi: 'Phương tiện 2 bánh nào bạn điều khiển bằng cách đạp bàn đạp?', color: '#F59E0B', shape: 'bicycle', opts: ['Bicycle', 'Ferry', 'Jet', 'Ambulance'] },
+    { word: 'Bus', vi: 'Xe buýt', qEn: 'Which big yellow vehicle takes many kids to school?', qVi: 'Chiếc xe lớn màu vàng nào chở nhiều học sinh đến trường mỗi ngày?', color: '#FACC15', shape: 'bus', opts: ['Bus', 'Yacht', 'Submarine', 'Glider'] },
+    { word: 'Helicopter', vi: 'Máy bay trực thăng', qEn: 'Which flying machine has spinning blades on top?', qVi: 'Phương tiện bay nào có cánh quạt quay tít trên đỉnh?', color: '#EC4899', shape: 'plane', opts: ['Helicopter', 'Motorbike', 'Wagon', 'Sled'] },
+    { word: 'Fire Truck', vi: 'Xe cứu hỏa', qEn: 'Which red emergency truck carries water and ladders?', qVi: 'Chiếc xe khẩn cấp màu đỏ nào chở nước và thang cứu hộ?', color: '#DC2626', shape: 'firetruck', opts: ['Fire Truck', 'Sailboat', 'Cable Car', 'Rickshaw'] },
+    { word: 'Hot Air Balloon', vi: 'Khinh khí cầu', qEn: 'Which colorful giant balloon floats gently in the sky?', qVi: 'Quả bóng khổng lồ sặc sỡ nào bay lơ lửng trên bầu trời?', color: '#14B8A6', shape: 'balloon', opts: ['Hot Air Balloon', 'Bulldozer', 'Tram', 'Jeep'] }
+  ],
+  // 3: Nature & Weather
+  [
+    { word: 'Sun', vi: 'Mặt trời', qEn: 'What bright golden star shines in the sky during the day?', qVi: 'Ngôi sao vàng rực rỡ nào chiếu sáng bầu trời vào ban ngày?', color: '#F59E0B', shape: 'sun', opts: ['Sun', 'Moon', 'Cloud', 'Snow'] },
+    { word: 'Moon', vi: 'Mặt trăng', qEn: 'What glows softly in the night sky beside the stars?', qVi: 'Vật thể nào tỏa sáng dịu dàng trên bầu trời đêm bên cạnh các vì sao?', color: '#FDE047', shape: 'moon', opts: ['Moon', 'Rainbow', 'Tree', 'River'] },
+    { word: 'Rainbow', vi: 'Cầu vồng', qEn: 'What colorful arch appears after rain when the sun shines?', qVi: 'Vòng cung 7 sắc màu nào xuất hiện sau cơn mưa khi nắng lên?', color: '#EC4899', shape: 'rainbow', opts: ['Rainbow', 'Mountain', 'Desert', 'Cave'] },
+    { word: 'Cloud', vi: 'Đám mây', qEn: 'What white fluffy shape floats in the blue sky?', qVi: 'Hình khối trắng bồng bềnh nào trôi trên bầu trời xanh?', color: '#60A5FA', shape: 'cloud', opts: ['Cloud', 'Rock', 'Sand', 'Fire'] },
+    { word: 'Tree', vi: 'Cái cây', qEn: 'What tall plant has a brown trunk and green leaves?', qVi: 'Loài thực vật cao lớn nào có thân nâu và tán lá xanh?', color: '#16A34A', shape: 'tree', opts: ['Tree', 'Star', 'Wave', 'Lightning'] },
+    { word: 'Flower', vi: 'Bông hoa', qEn: 'What pretty blooming plant smells sweet in the garden?', qVi: 'Loài thực vật nở cánh xinh đẹp và tỏa hương thơm trong vườn?', color: '#F43F5E', shape: 'flower', opts: ['Flower', 'Stone', 'Ice', 'Smoke'] },
+    { word: 'Mountain', vi: 'Ngọn núi', qEn: 'What huge rocky landform rises high into the clouds?', qVi: 'Địa hình đá khổng lồ nào vươn cao chạm tới những đám mây?', color: '#64748B', shape: 'triangle', opts: ['Mountain', 'Pond', 'Leaf', 'Seed'] },
+    { word: 'Star', vi: 'Ngôi sao', qEn: 'What tiny twinkling light sparkles in the dark night?', qVi: 'Ánh sáng nhỏ lấp lánh nào tỏa sáng trong màn đêm?', color: '#EAB308', shape: 'star', opts: ['Star', 'Raindrop', 'Mud', 'Grass'] },
+    { word: 'Rain', vi: 'Cơn mưa', qEn: 'What water drops fall from dark clouds to water the plants?', qVi: 'Những giọt nước nào rơi từ đám mây đen xuống tưới mát cây cối?', color: '#2563EB', shape: 'cloud', opts: ['Rain', 'Sunshine', 'Wind', 'Dust'] },
+    { word: 'Snowman', vi: 'Người tuyết', qEn: 'What frosty figure do children build in winter snow?', qVi: 'Nhân vật bằng tuyết trắng nào trẻ em thường đắp vào mùa đông?', color: '#38BDF8', shape: 'snowman', opts: ['Snowman', 'Volcano', 'Island', 'Forest'] }
+  ],
+  // 4: Objects
+  [
+    { word: 'Book', vi: 'Quyển sách', qEn: 'What has pages full of stories and pictures to read?', qVi: 'Vật gì có nhiều trang chứa đầy câu chuyện và tranh để đọc?', color: '#3B82F6', shape: 'square', opts: ['Book', 'Spoon', 'Shoe', 'Pillow'] },
+    { word: 'Clock', vi: 'Đồng hồ', qEn: 'What round object on the wall tells us the time?', qVi: 'Vật hình tròn treo tường nào cho chúng ta biết giờ giấc?', color: '#F59E0B', shape: 'circle', opts: ['Clock', 'Chair', 'Cup', 'Towel'] },
+    { word: 'Umbrella', vi: 'Cái ô (dù)', qEn: 'What do you open over your head to stay dry in the rain?', qVi: 'Bạn mở vật gì trên đầu để không bị ướt khi trời mưa?', color: '#8B5CF6', shape: 'rainbow', opts: ['Umbrella', 'Lamp', 'Brush', 'Plate'] },
+    { word: 'Pencil', vi: 'Bút chì', qEn: 'What wooden tool do you use to draw and write on paper?', qVi: 'Dụng cụ bằng gỗ nào dùng để vẽ và viết lên giấy?', color: '#EAB308', shape: 'rocket', opts: ['Pencil', 'Fork', 'Mirror', 'Soap'] },
+    { word: 'House', vi: 'Ngôi nhà', qEn: 'What building with a roof and windows is where a family lives?', qVi: 'Công trình có mái và cửa sổ là nơi gia đình sinh sống?', color: '#EF4444', shape: 'house', opts: ['House', 'Bridge', 'Tent', 'Box'] },
+    { word: 'Ball', vi: 'Quả bóng', qEn: 'What round toy do you kick, throw, or bounce in games?', qVi: 'Món đồ chơi hình tròn nào bạn đá, ném hoặc tung hứng khi chơi?', color: '#10B981', shape: 'circle', opts: ['Ball', 'Ruler', 'Key', 'Comb'] },
+    { word: 'Crown', vi: 'Vương miện', qEn: 'What golden headpiece does a king or queen wear?', qVi: 'Chiếc mũ bằng vàng lấp lánh nào vua và nữ hoàng đội trên đầu?', color: '#FACC15', shape: 'crown', opts: ['Crown', 'Helmet', 'Scarf', 'Glove'] },
+    { word: 'Key', vi: 'Chìa khóa', qEn: 'What small metal object opens a locked door?', qVi: 'Vật nhỏ bằng kim loại nào dùng để mở cánh cửa đang khóa?', color: '#D97706', shape: 'star', opts: ['Key', 'Bell', 'Coin', 'Button'] },
+    { word: 'Gift Box', vi: 'Hộp quà', qEn: 'What colorful box tied with a ribbon holds a birthday surprise?', qVi: 'Chiếc hộp rực rỡ thắt nơ chứa món quà bất ngờ ngày sinh nhật?', color: '#EC4899', shape: 'square', opts: ['Gift Box', 'Backpack', 'Basket', 'Bucket'] },
+    { word: 'Camera', vi: 'Máy ảnh', qEn: 'What device do we click to take family photos?', qVi: 'Thiết bị nào dùng để chụp lại những bức ảnh kỷ niệm gia đình?', color: '#0284C7', shape: 'square', opts: ['Camera', 'Drum', 'Flute', 'Hammer'] }
+  ],
+  // 5: Colors & Shapes
+  [
+    { word: 'Red Circle', vi: 'Hình tròn màu đỏ', qEn: 'Which shape is completely round like a wheel and colored red?', qVi: 'Hình nào tròn trịa như bánh xe và có màu đỏ?', color: '#EF4444', shape: 'circle', opts: ['Red Circle', 'Blue Square', 'Green Triangle', 'Yellow Star'] },
+    { word: 'Blue Square', vi: 'Hình vuông màu xanh dương', qEn: 'Which blue shape has 4 equal sides and 4 right corners?', qVi: 'Hình màu xanh dương nào có 4 cạnh bằng nhau và 4 góc vuông?', color: '#3B82F6', shape: 'square', opts: ['Blue Square', 'Red Circle', 'Pink Heart', 'Orange Oval'] },
+    { word: 'Green Triangle', vi: 'Hình tam giác màu xanh lá', qEn: 'Which green shape has 3 straight sides and 3 corners?', qVi: 'Hình màu xanh lá nào có 3 cạnh thẳng và 3 góc nhọn?', color: '#10B981', shape: 'triangle', opts: ['Green Triangle', 'Purple Cube', 'White Sphere', 'Brown Ring'] },
+    { word: 'Pink Heart', vi: 'Hình trái tim màu hồng', qEn: 'Which pink shape stands for love and kindness?', qVi: 'Hình màu hồng nào tượng trưng cho tình yêu thương?', color: '#EC4899', shape: 'heart', opts: ['Pink Heart', 'Gray Rectangle', 'Black Cross', 'Blue Diamond'] },
+    { word: 'Yellow Star', vi: 'Ngôi sao màu vàng', qEn: 'Which bright yellow shape has 5 shiny points?', qVi: 'Hình màu vàng tươi nào có 5 cánh nhọn tỏa sáng?', color: '#FACC15', shape: 'star', opts: ['Yellow Star', 'Green Oval', 'Red Square', 'Purple Line'] },
+    { word: 'Purple Diamond', vi: 'Hình thoi màu tím', qEn: 'Which purple 4-sided shape looks like a flying kite?', qVi: 'Hình 4 cạnh màu tím nào trông giống như một cánh diều?', color: '#8B5CF6', shape: 'triangle', opts: ['Purple Diamond', 'Orange Circle', 'Yellow Triangle', 'Blue Heart'] },
+    { word: 'Orange Oval', vi: 'Hình bầu dục màu cam', qEn: 'Which orange stretched circle looks like an egg?', qVi: 'Hình tròn kéo dài màu cam nào trông giống quả trứng?', color: '#F97316', shape: 'circle', opts: ['Orange Oval', 'Pink Circle', 'Green Star', 'Blue Crescent'] },
+    { word: 'Yellow Crescent', vi: 'Hình trăng lưỡi liềm vàng', qEn: 'Which curved yellow shape looks like a banana or crescent moon?', qVi: 'Hình cong màu vàng nào trông giống quả chuối hoặc trăng khuyết?', color: '#EAB308', shape: 'moon', opts: ['Yellow Crescent', 'Red Square', 'Purple Triangle', 'Green Cube'] },
+    { word: 'Blue Pentagon', vi: 'Hình ngũ giác màu xanh', qEn: 'Which blue polygon has 5 straight sides?', qVi: 'Hình đa giác màu xanh nào có đúng 5 cạnh thẳng?', color: '#0284C7', shape: 'star', opts: ['Blue Pentagon', 'Red Heart', 'Yellow Circle', 'Orange Cross'] },
+    { word: 'Rainbow Colors', vi: 'Bảy sắc cầu vồng', qEn: 'What do we call red, orange, yellow, green, blue, indigo, violet together?', qVi: 'Tập hợp đỏ, cam, vàng, lục, lam, chàm, tím gọi là gì?', color: '#EC4899', shape: 'rainbow', opts: ['Rainbow Colors', 'Black and White', 'Dark Shadow', 'Gray Fog'] }
+  ],
+  // 6: Counting & Math
+  [
+    { word: 'Three Apples', vi: 'Ba quả táo (1 + 2 = 3)', qEn: 'Count the apples in the picture: 1 apple + 2 apples = ?', qVi: 'Đếm số táo trong hình: 1 quả táo + 2 quả táo bằng mấy?', color: '#EF4444', shape: 'count3', opts: ['Three Apples', 'Five Apples', 'One Apple', 'Ten Apples'] },
+    { word: 'Five Stars', vi: 'Năm ngôi sao (3 + 2 = 5)', qEn: 'How many golden stars are shining here? (3 + 2 = ?)', qVi: 'Có bao nhiêu ngôi sao vàng đang tỏa sáng ở đây? (3 + 2 = ?)', color: '#F59E0B', shape: 'count5', opts: ['Five Stars', 'Two Stars', 'Eight Stars', 'One Star'] },
+    { word: 'Two Hearts', vi: 'Hai trái tim (1 + 1 = 2)', qEn: 'Count the pink hearts: 1 heart + 1 heart = ?', qVi: 'Đếm số trái tim hồng: 1 trái tim + 1 trái tim bằng mấy?', color: '#EC4899', shape: 'count2', opts: ['Two Hearts', 'Four Hearts', 'Six Hearts', 'Zero Hearts'] },
+    { word: 'Four Balloons', vi: 'Bốn quả bóng bay (2 + 2 = 4)', qEn: 'Count the colorful balloons: 2 + 2 = ?', qVi: 'Đếm số bóng bay sặc sỡ: 2 + 2 bằng mấy?', color: '#3B82F6', shape: 'count4', opts: ['Four Balloons', 'Seven Balloons', 'One Balloon', 'Nine Balloons'] },
+    { word: 'One Sun', vi: 'Một ông mặt trời', qEn: 'How many suns shine in our sky?', qVi: 'Có bao nhiêu ông mặt trời chiếu sáng trên bầu trời của chúng ta?', color: '#F97316', shape: 'sun', opts: ['One Sun', 'Three Suns', 'Six Suns', 'Ten Suns'] },
+    { word: 'Six Dots', vi: 'Sáu chấm tròn (3 + 3 = 6)', qEn: 'Look at the dice face: 3 + 3 equals what number?', qVi: 'Nhìn mặt xúc xắc: 3 + 3 bằng số mấy?', color: '#8B5CF6', shape: 'count6', opts: ['Six Dots', 'Two Dots', 'Four Dots', 'Nine Dots'] },
+    { word: 'Ten Fingers', vi: 'Mười ngón tay (5 + 5 = 10)', qEn: 'How many fingers do you have on both hands together? (5 + 5)', qVi: 'Bạn có tổng cộng bao nhiêu ngón tay trên cả hai bàn tay? (5 + 5)', color: '#10B981', shape: 'count10', opts: ['Ten Fingers', 'Five Fingers', 'Eight Fingers', 'Three Fingers'] },
+    { word: 'Zero', vi: 'Số không (0)', qEn: 'If you have 2 candies and eat 2 candies, how many are left?', qVi: 'Nếu bé có 2 chiếc kẹo và ăn hết 2 chiếc, bé còn lại mấy chiếc?', color: '#64748B', shape: 'circle', opts: ['Zero', 'Four', 'Two', 'Five'] },
+    { word: 'Seven Days', vi: 'Bảy ngày trong tuần', qEn: 'How many days are there in one week?', qVi: 'Một tuần lễ có tất cả bao nhiêu ngày?', color: '#0284C7', shape: 'rainbow', opts: ['Seven Days', 'Three Days', 'Ten Days', 'Twelve Days'] },
+    { word: 'Twelve Months', vi: 'Mười hai tháng trong năm', qEn: 'How many months are there in one full year?', qVi: 'Một năm trọn vẹn có bao nhiêu tháng?', color: '#D97706', shape: 'circle', opts: ['Twelve Months', 'Six Months', 'Eight Months', 'Four Months'] }
+  ],
+  // 7: Jobs
+  [
+    { word: 'Doctor', vi: 'Bác sĩ', qEn: 'Who wears a white coat and helps sick people feel better?', qVi: 'Ai mặc áo blouse trắng và khám chữa bệnh giúp mọi người khỏe lại?', color: '#3B82F6', shape: 'heart', opts: ['Doctor', 'Chef', 'Farmer', 'Pilot'] },
+    { word: 'Teacher', vi: 'Giáo viên', qEn: 'Who teaches children to read, write, and count at school?', qVi: 'Ai dạy các bạn nhỏ đọc, viết và làm toán ở trường học?', color: '#8B5CF6', shape: 'square', opts: ['Teacher', 'Firefighter', 'Driver', 'Sailor'] },
+    { word: 'Chef', vi: 'Đầu bếp', qEn: 'Who wears a tall white hat and cooks delicious meals?', qVi: 'Ai đội chiếc mũ trắng cao và nấu những món ăn thật ngon?', color: '#F59E0B', shape: 'cloud', opts: ['Chef', 'Astronaut', 'Dentist', 'Singer'] },
+    { word: 'Firefighter', vi: 'Lính cứu hỏa', qEn: 'Who bravely puts out fires and rescues people?', qVi: 'Ai dũng cảm dập tắt đám cháy và giải cứu mọi người?', color: '#EF4444', shape: 'firetruck', opts: ['Firefighter', 'Baker', 'Painter', 'Tailor'] },
+    { word: 'Astronaut', vi: 'Phi hành gia', qEn: 'Who wears a space suit and travels in a rocket to space?', qVi: 'Ai mặc đồ du hành vũ trụ và bay bằng tên lửa vào không gian?', color: '#6366F1', shape: 'rocket', opts: ['Astronaut', 'Gardener', 'Carpenter', 'Postman'] },
+    { word: 'Pilot', vi: 'Phi công', qEn: 'Who flies airplanes high above the clouds?', qVi: 'Ai là người lái máy bay bay cao trên những tầng mây?', color: '#0284C7', shape: 'plane', opts: ['Pilot', 'Fisherman', 'Barber', 'Mechanic'] },
+    { word: 'Farmer', vi: 'Người nông dân', qEn: 'Who grows vegetables, fruits, and raises animals on a farm?', qVi: 'Ai trồng rau củ, trái cây và chăn nuôi gia súc trên nông trại?', color: '#16A34A', shape: 'tree', opts: ['Farmer', 'Magician', 'Judge', 'Scientist'] },
+    { word: 'Police Officer', vi: 'Cảnh sát', qEn: 'Who keeps our neighborhood safe and directs traffic?', qVi: 'Ai giữ gìn trật tự an toàn cho khu phố và điều tiết giao thông?', color: '#1D4ED8', shape: 'car', opts: ['Police Officer', 'Clown', 'Dancer', 'Librarian'] },
+    { word: 'Artist', vi: 'Họa sĩ', qEn: 'Who uses brushes and colorful paints to create pictures?', qVi: 'Ai dùng cọ vẽ và bảng màu rực rỡ để sáng tạo nên các bức tranh?', color: '#EC4899', shape: 'flower', opts: ['Artist', 'Plumber', 'Builder', 'Butcher'] },
+    { word: 'Musician', vi: 'Nhạc sĩ / Nghệ sĩ âm nhạc', qEn: 'Who plays instruments like guitar and piano to make music?', qVi: 'Ai chơi các nhạc cụ như ghi-ta, piano để tạo nên âm nhạc?', color: '#EA580C', shape: 'star', opts: ['Musician', 'Swimmer', 'Nurse', 'Cashier'] }
+  ],
+  // 8: Body & Emotions
+  [
+    { word: 'Happy Smile', vi: 'Nụ cười vui vẻ', qEn: 'How do you feel when you get a birthday present and smile?', qVi: 'Bé cảm thấy thế nào khi nhận được quà sinh nhật và mỉm cười?', color: '#FACC15', shape: 'sun', opts: ['Happy Smile', 'Sad Tears', 'Sleepy Yawn', 'Angry Frown'] },
+    { word: 'Eyes', vi: 'Đôi mắt', qEn: 'Which part of your face do you use to see colors and books?', qVi: 'Bộ phận nào trên khuôn mặt giúp bé nhìn thấy màu sắc và sách vở?', color: '#3B82F6', shape: 'count2', opts: ['Eyes', 'Ears', 'Hands', 'Feet'] },
+    { word: 'Heart', vi: 'Trái tim', qEn: 'Which organ beats inside your chest and pumps blood?', qVi: 'Cơ quan nào đập nhịp nhàng trong lồng ngực của chúng ta?', color: '#EF4444', shape: 'heart', opts: ['Heart', 'Knee', 'Elbow', 'Tooth'] },
+    { word: 'Hand', vi: 'Bàn tay', qEn: 'What has five fingers and helps you wave hello and hold toys?', qVi: 'Bộ phận nào có 5 ngón giúp bé vẫy chào và cầm nắm đồ chơi?', color: '#FB923C', shape: 'count5', opts: ['Hand', 'Nose', 'Chin', 'Shoulder'] },
+    { word: 'Sleepy', vi: 'Buồn ngủ', qEn: 'How do you feel at bedtime when you yawn and close your eyes?', qVi: 'Bé cảm thấy thế nào vào giờ đi ngủ khi ngáp dài và nhắm mắt?', color: '#8B5CF6', shape: 'moon', opts: ['Sleepy', 'Hungry', 'Energetic', 'Surprised'] },
+    { word: 'Brain', vi: 'Bộ não thông minh', qEn: 'What inside your head helps you think, learn, and solve puzzles?', qVi: 'Bộ phận nào bên trong đầu giúp bé suy nghĩ, học tập và giải đố?', color: '#EC4899', shape: 'star', opts: ['Brain', 'Foot', 'Back', 'Neck'] },
+    { word: 'Ear', vi: 'Đôi tai', qEn: 'Which part of your body do you use to listen to music?', qVi: 'Bộ phận nào trên cơ thể giúp bé lắng nghe âm nhạc?', color: '#14B8A6', shape: 'circle', opts: ['Ear', 'Thumb', 'Ankle', 'Forehead'] },
+    { word: 'Strong Muscle', vi: 'Cơ bắp khỏe mạnh', qEn: 'What gets stronger when you eat healthy food and exercise?', qVi: 'Điều gì trở nên khỏe khoắn hơn khi bé ăn uống đủ chất và tập thể dục?', color: '#10B981', shape: 'crown', opts: ['Strong Muscle', 'Lazy Nap', 'Broken Toy', 'Cold Ice'] },
+    { word: 'Tooth', vi: 'Chiếc răng', qEn: 'What white part in your mouth do you brush every morning and night?', qVi: 'Bộ phận màu trắng nào trong miệng mà bé chải sạch mỗi sáng và tối?', color: '#38BDF8', shape: 'square', opts: ['Tooth', 'Hair', 'Nail', 'Cheek'] },
+    { word: 'Love', vi: 'Tình yêu thương', qEn: 'What warm feeling do you share when you hug your family?', qVi: 'Cảm xúc ấm áp nào bé chia sẻ khi ôm ba mẹ và người thân?', color: '#F43F5E', shape: 'heart', opts: ['Love', 'Fear', 'Boredom', 'Anger'] }
+  ],
+  // 9: Actions
+  [
+    { word: 'Read a Book', vi: 'Đọc sách', qEn: 'What action are you doing when you look at pages and enjoy a story?', qVi: 'Hành động nào diễn ra khi bé mở từng trang giấy và thưởng thức câu chuyện?', color: '#3B82F6', shape: 'square', opts: ['Read a Book', 'Swim Fast', 'Sleep Tight', 'Dig Sand'] },
+    { word: 'Play Football', vi: 'Đá bóng', qEn: 'What sport do you play by kicking a ball into a goal?', qVi: 'Môn thể thao nào bé chơi bằng cách sút quả bóng vào khung thành?', color: '#10B981', shape: 'circle', opts: ['Play Football', 'Paint Wall', 'Wash Dishes', 'Bake Bread'] },
+    { word: 'Ride a Bike', vi: 'Đạp xe đạp', qEn: 'What fun outdoor activity uses two wheels and pedals?', qVi: 'Hoạt động ngoài trời vui nhộn nào dùng xe 2 bánh và bàn đạp?', color: '#F59E0B', shape: 'bicycle', opts: ['Ride a Bike', 'Fly a Kite', 'Climb Tree', 'Row Boat'] },
+    { word: 'Sing a Song', vi: 'Ca hát', qEn: 'What do you do when you make musical sounds with your voice?', qVi: 'Bé đang làm gì khi cất giọng ngân nga theo giai điệu âm nhạc?', color: '#EC4899', shape: 'star', opts: ['Sing a Song', 'Brush Teeth', 'Tie Shoes', 'Water Plants'] },
+    { word: 'Draw and Color', vi: 'Vẽ và tô màu', qEn: 'What creative action uses pencils and crayons on paper?', qVi: 'Hành động sáng tạo nào dùng bút chì và sáp màu vẽ lên giấy?', color: '#8B5CF6', shape: 'rainbow', opts: ['Draw and Color', 'Catch Fish', 'Jump Rope', 'Drive Car'] },
+    { word: 'Swim', vi: 'Bơi lội', qEn: 'How do you move through water in a swimming pool?', qVi: 'Bé di chuyển trong làn nước ở hồ bơi bằng hành động gì?', color: '#0284C7', shape: 'fish', opts: ['Swim', 'Skate', 'Ski', 'Climb'] },
+    { word: 'Fly', vi: 'Bay lượn', qEn: 'How do birds, butterflies, and airplanes travel in the sky?', qVi: 'Chim chóc, bướm và máy bay di chuyển trên bầu trời bằng cách nào?', color: '#38BDF8', shape: 'plane', opts: ['Fly', 'Crawl', 'Hop', 'Roll'] },
+    { word: 'Sleep', vi: 'Ngủ ngon', qEn: 'What do you do at night under the moon and stars to rest?', qVi: 'Bé làm gì vào ban đêm dưới ánh trăng sao để cơ thể nghỉ ngơi?', color: '#6366F1', shape: 'moon', opts: ['Sleep', 'Shout', 'Run', 'Dance'] },
+    { word: 'Eat Healthy', vi: 'Ăn uống lành mạnh', qEn: 'What do you do when you enjoy fresh fruits and vegetables?', qVi: 'Bé đang làm gì khi thưởng thức trái cây tươi và rau củ bổ dưỡng?', color: '#EF4444', shape: 'apple', opts: ['Eat Healthy', 'Hide Seek', 'Build Blocks', 'Fold Paper'] },
+    { word: 'Celebrate', vi: 'Ăn mừng chiến thắng', qEn: 'What joyful action do we do with confetti and stars when we win?', qVi: 'Hành động vui sướng nào chúng ta làm cùng pháo hoa và sao khi chiến thắng?', color: '#FACC15', shape: 'crown', opts: ['Celebrate', 'Cry', 'Worry', 'Wait'] }
+  ],
+  // 10: Ocean Creatures
+  [
+    { word: 'Dolphin', vi: 'Cá heo thông minh', qEn: 'Which friendly gray ocean mammal leaps out of waves and clicks?', qVi: 'Loài động vật biển thông minh nào hay nhảy vọt lên khỏi sóng nước?', color: '#38BDF8', shape: 'whale', opts: ['Dolphin', 'Camel', 'Eagle', 'Rabbit'] },
+    { word: 'Octopus', vi: 'Con bạch tuộc', qEn: 'Which soft sea creature has eight long arms with suckers?', qVi: 'Sinh vật biển mềm mại nào có tới 8 chiếc xúc tu dài?', color: '#EC4899', shape: 'octopus', opts: ['Octopus', 'Horse', 'Spider', 'Owl'] },
+    { word: 'Shark', vi: 'Cá mập', qEn: 'Which fast ocean predator has a tall fin on its back and sharp teeth?', qVi: 'Loài cá săn mồi bơi cực nhanh nào có vây lưng cao và hàm răng sắc?', color: '#475569', shape: 'fish', opts: ['Shark', 'Goldfish', 'Duck', 'Snail'] },
+    { word: 'Starfish', vi: 'Sao biển', qEn: 'Which five-armed sea animal looks like a bright star on the sand?', qVi: 'Sinh vật biển 5 cánh nào trông hệt như một ngôi sao trên cát?', color: '#F97316', shape: 'star', opts: ['Starfish', 'Seahorse', 'Crab', 'Seal'] },
+    { word: 'Sea Turtle', vi: 'Rùa biển', qEn: 'Which ocean reptile swims gracefully with flippers and a hard shell?', qVi: 'Loài bò sát biển nào bơi uyển chuyển bằng mái chèo và mang mai cứng?', color: '#10B981', shape: 'turtle', opts: ['Sea Turtle', 'Penguin', 'Frog', 'Whale'] },
+    { word: 'Crab', vi: 'Con cua biển', qEn: 'Which red sea creature walks sideways and has two big claws?', qVi: 'Sinh vật biển màu đỏ nào bò ngang và có hai chiếc càng to?', color: '#EF4444', shape: 'crab', opts: ['Crab', 'Jellyfish', 'Clam', 'Eel'] },
+    { word: 'Jellyfish', vi: 'Con sứa biển', qEn: 'Which glowing bell-shaped sea creature floats gently in water?', qVi: 'Sinh vật biển hình chiếc chuông trong suốt nào trôi bồng bềnh dưới nước?', color: '#A855F7', shape: 'cloud', opts: ['Jellyfish', 'Lobster', 'Walrus', 'Otter'] },
+    { word: 'Whale', vi: 'Cá voi xanh', qEn: 'Which is the largest animal ever to live in the ocean?', qVi: 'Loài động vật nào lớn nhất từng sống trên đại dương?', color: '#1D4ED8', shape: 'whale', opts: ['Whale', 'Shrimp', 'Tuna', 'Sardine'] },
+    { word: 'Seahorse', vi: 'Cá ngựa', qEn: 'Which tiny fish has a head shaped like a horse and a curled tail?', qVi: 'Loài cá nhỏ nào có đầu giống chú ngựa và chiếc đuôi cuộn tròn?', color: '#EAB308', shape: 'fish', opts: ['Seahorse', 'Stingray', 'Squid', 'Coral'] },
+    { word: 'Pearl Oyster', vi: 'Con trai ngọc', qEn: 'Which ocean shell hides a shiny white pearl inside?', qVi: 'Loài sò biển hai mảnh vỏ nào ẩn giấu viên ngọc trai lấp lánh bên trong?', color: '#F472B6', shape: 'circle', opts: ['Pearl Oyster', 'Seaweed', 'Anchor', 'Submarine'] }
+  ],
+  // 11: Space & Planets
+  [
+    { word: 'Earth', vi: 'Hành tinh Trái Đất', qEn: 'Which blue and green planet is our home in space?', qVi: 'Hành tinh xanh dương và xanh lá nào chính là ngôi nhà của chúng ta?', color: '#2563EB', shape: 'planet', opts: ['Earth', 'Mars', 'Saturn', 'Venus'] },
+    { word: 'Saturn', vi: 'Sao Thổ', qEn: 'Which giant golden planet is famous for its bright icy rings?', qVi: 'Hành tinh khổng lồ màu vàng nào nổi tiếng với chiếc vành đai rực rỡ?', color: '#F59E0B', shape: 'saturn', opts: ['Saturn', 'Mercury', 'Moon', 'Comet'] },
+    { word: 'Mars', vi: 'Sao Hỏa (Hành tinh Đỏ)', qEn: 'Which dusty red planet is Earth’s neighbor in the solar system?', qVi: 'Hành tinh màu đỏ bụi bặm nào là hàng xóm của Trái Đất?', color: '#EF4444', shape: 'planet', opts: ['Mars', 'Neptune', 'Uranus', 'Sun'] },
+    { word: 'Rocket', vi: 'Tàu tên lửa', qEn: 'What powerful vehicle carries astronauts from Earth into orbit?', qVi: 'Phương tiện mạnh mẽ nào đưa các phi hành gia từ Trái Đất lên quỹ đạo?', color: '#8B5CF6', shape: 'rocket', opts: ['Rocket', 'Submarine', 'Tractor', 'Train'] },
+    { word: 'Sun', vi: 'Mặt Trời trung tâm', qEn: 'Which giant hot star sits at the center of our solar system?', qVi: 'Ngôi sao khổng lồ nóng rực nào nằm ở trung tâm Hệ Mặt Trời?', color: '#FACC15', shape: 'sun', opts: ['Sun', 'Pluto', 'Asteroid', 'Meteor'] },
+    { word: 'Moon', vi: 'Mặt Trăng', qEn: 'What orbits around Earth and changes shape from crescent to full?', qVi: 'Thiên thể nào quay quanh Trái Đất và thay đổi từ trăng khuyết sang trăng tròn?', color: '#FDE047', shape: 'moon', opts: ['Moon', 'Galaxy', 'Telescope', 'Satellite'] },
+    { word: 'Shooting Star', vi: 'Sao băng', qEn: 'What bright streak of light flashes across the night sky?', qVi: 'Vệt sáng rực rỡ nào lướt nhanh qua bầu trời đêm để bé ước nguyện?', color: '#38BDF8', shape: 'star', opts: ['Shooting Star', 'Black Hole', 'Cloud', 'Rainbow'] },
+    { word: 'UFO Spaceship', vi: 'Đĩa bay vũ trụ', qEn: 'What saucer-shaped flying craft do sci-fi stories show in space?', qVi: 'Chiếc tàu bay hình đĩa nào thường xuất hiện trong truyện khoa học viễn tưởng?', color: '#10B981', shape: 'saturn', opts: ['UFO Spaceship', 'Bicycle', 'Sailboat', 'Bus'] },
+    { word: 'Telescope', vi: 'Kính thiên văn', qEn: 'What optical tube helps astronomers look closely at distant stars?', qVi: 'Ống kính nào giúp các nhà thiên văn quan sát rõ những vì sao ở xa?', color: '#6366F1', shape: 'rocket', opts: ['Telescope', 'Microscope', 'Stethoscope', 'Compass'] },
+    { word: 'Constellation', vi: 'Chòm sao', qEn: 'What do we call a group of stars that forms a picture in the sky?', qVi: 'Tập hợp các ngôi sao nối lại thành hình vẽ trên bầu trời gọi là gì?', color: '#EC4899', shape: 'count5', opts: ['Constellation', 'Ocean', 'Desert', 'Canyon'] }
+  ],
+  // 12: School & Stationery
+  [
+    { word: 'Backpack', vi: 'Ba lô đi học', qEn: 'What bag do you wear on your shoulders to carry school books?', qVi: 'Chiếc túi nào bé đeo trên vai để đựng sách vở tới trường?', color: '#EF4444', shape: 'house', opts: ['Backpack', 'Suitcase', 'Pillow', 'Basket'] },
+    { word: 'Pencil', vi: 'Bút chì', qEn: 'What has a sharp graphite tip and an eraser on top?', qVi: 'Cây bút nào có ngòi than nhọn và cục tẩy nhỏ ở đuôi?', color: '#EAB308', shape: 'rocket', opts: ['Pencil', 'Ruler', 'Scissors', 'Glue'] },
+    { word: 'Ruler', vi: 'Thước kẻ', qEn: 'What straight tool with numbers helps you draw straight lines?', qVi: 'Dụng cụ thẳng có chia vạch số nào giúp bé kẻ đường thẳng tắp?', color: '#3B82F6', shape: 'square', opts: ['Ruler', 'Eraser', 'Crayon', 'Chalk'] },
+    { word: 'Notebook', vi: 'Quyển vở', qEn: 'What lined paper book do students write their lessons in?', qVi: 'Quyển sách có dòng kẻ nào để học sinh ghi chép bài học?', color: '#10B981', shape: 'square', opts: ['Notebook', 'Globe', 'Blackboard', 'Clock'] },
+    { word: 'Globe', vi: 'Quả địa cầu', qEn: 'What round model of Earth spins on a stand in the classroom?', qVi: 'Mô hình Trái Đất hình tròn xoay trên trục đặt trong lớp học là gì?', color: '#0284C7', shape: 'planet', opts: ['Globe', 'Basketball', 'Apple', 'Balloon'] },
+    { word: 'School Bus', vi: 'Xe buýt trường học', qEn: 'What yellow bus picks up students in the morning?', qVi: 'Chiếc xe màu vàng nào đón các bạn học sinh vào mỗi buổi sáng?', color: '#FACC15', shape: 'bus', opts: ['School Bus', 'Subway', 'Tractor', 'Canoe'] },
+    { word: 'Blackboard', vi: 'Bảng đen lớp học', qEn: 'What large board at the front of class does the teacher write on?', qVi: 'Tấm bảng lớn phía trước lớp học để thầy cô viết bài là gì?', color: '#1E293B', shape: 'square', opts: ['Blackboard', 'Window', 'Carpet', 'Mirror'] },
+    { word: 'Crayons', vi: 'Bút sáp màu', qEn: 'What colorful wax sticks do kids use to color drawings?', qVi: 'Những thỏi sáp nhiều màu sắc nào bé dùng để tô màu bức tranh?', color: '#EC4899', shape: 'rainbow', opts: ['Crayons', 'Stapler', 'Calculator', 'Compass'] },
+    { word: 'Scissors', vi: 'Cái kéo', qEn: 'What two-bladed tool is used to cut paper shapes?', qVi: 'Dụng cụ có hai lưỡi sắc dùng để cắt giấy thủ công là gì?', color: '#8B5CF6', shape: 'triangle', opts: ['Scissors', 'Tape', 'Brush', 'Folder'] },
+    { word: 'Medal', vi: 'Huy chương học tập', qEn: 'What shiny prize hangs on a ribbon for top students?', qVi: 'Phần thưởng lấp lánh đeo dây ruy băng dành cho học sinh xuất sắc là gì?', color: '#F59E0B', shape: 'star', opts: ['Medal', 'Eraser', 'Sharpener', 'Bookmark'] }
+  ],
+  // 13: Clothes & Accessories
+  [
+    { word: 'T-Shirt', vi: 'Áo phông (áo thun)', qEn: 'What short-sleeved cotton top is comfy to wear in summer?', qVi: 'Chiếc áo ngắn tay bằng vải cotton mặc thật thoải mái vào mùa hè là gì?', color: '#3B82F6', shape: 'shirt', opts: ['T-Shirt', 'Boots', 'Scarf', 'Gloves'] },
+    { word: 'Sun Hat', vi: 'Mũ rộng vành che nắng', qEn: 'What do you wear on your head at the beach to block the sun?', qVi: 'Bé đội gì trên đầu khi đi biển để che nắng chiếu vào mặt?', color: '#F59E0B', shape: 'hat', opts: ['Sun Hat', 'Socks', 'Belt', 'Tie'] },
+    { word: 'Sunglasses', vi: 'Kính râm', qEn: 'What dark glasses protect your eyes on bright sunny days?', qVi: 'Chiếc kính tối màu nào bảo vệ đôi mắt của bé trong ngày nắng chói?', color: '#1E293B', shape: 'count2', opts: ['Sunglasses', 'Earrings', 'Watch', 'Ring'] },
+    { word: 'Winter Scarf', vi: 'Khăn quàng cổ mùa đông', qEn: 'What long warm cloth do you wrap around your neck in winter?', qVi: 'Chiếc khăn dài ấm áp nào bé quấn quanh cổ vào mùa đông lạnh giá?', color: '#EF4444', shape: 'rainbow', opts: ['Winter Scarf', 'Swimsuit', 'Sandals', 'Shorts'] },
+    { word: 'Sneakers', vi: 'Giày thể thao', qEn: 'What comfortable shoes with laces do you wear for running?', qVi: 'Đôi giày êm ái có dây buộc nào bé mang khi chạy nhảy thể thao?', color: '#10B981', shape: 'car', opts: ['Sneakers', 'Crown', 'Necklace', 'Umbrella'] },
+    { word: 'Dress', vi: 'Váy đầm công chúa', qEn: 'What pretty one-piece outfit do girls wear to a party?', qVi: 'Bộ trang phục liền thân xinh xắn nào các bạn gái mặc đi dự tiệc?', color: '#EC4899', shape: 'triangle', opts: ['Dress', 'Helmet', 'Jacket', 'Trousers'] },
+    { word: 'Raincoat', vi: 'Áo mưa', qEn: 'What waterproof coat keeps your clothes dry in a storm?', qVi: 'Chiếc áo chống thấm nước nào giữ quần áo khô ráo khi trời mưa?', color: '#FACC15', shape: 'shirt', opts: ['Raincoat', 'Sweater', 'Pajamas', 'Apron'] },
+    { word: 'Crown', vi: 'Vương miện lễ hội', qEn: 'What sparkling golden accessory sits on a princess’s head?', qVi: 'Phụ kiện bằng vàng lấp lánh nào đội trên đầu nàng công chúa?', color: '#EAB308', shape: 'crown', opts: ['Crown', 'Mittens', 'Backpack', 'Slippers'] },
+    { word: 'Wristwatch', vi: 'Đồng hồ đeo tay', qEn: 'What small clock straps onto your wrist to show the time?', qVi: 'Chiếc đồng hồ nhỏ đeo trên cổ tay giúp xem giờ là gì?', color: '#8B5CF6', shape: 'circle', opts: ['Wristwatch', 'Bracelet', 'Glasses', 'Cap'] },
+    { word: 'Mittens', vi: 'Găng tay giữ ấm', qEn: 'What cozy hand covers keep your fingers warm in snow?', qVi: 'Đôi bao tay ấm áp nào giữ các ngón tay không bị lạnh trong tuyết?', color: '#F43F5E', shape: 'heart', opts: ['Mittens', 'Flip-flops', 'Sunhat', 'Vest'] }
+  ],
+  // 14: Home & Furniture
+  [
+    { word: 'Bed', vi: 'Chiếc giường ngủ', qEn: 'What soft piece of furniture with pillows do you sleep on?', qVi: 'Món đồ nội thất êm ái có gối và chăn để bé nằm ngủ mỗi đêm là gì?', color: '#3B82F6', shape: 'square', opts: ['Bed', 'Fridge', 'Stove', 'Sink'] },
+    { word: 'Sofa', vi: 'Ghế sô-pha phòng khách', qEn: 'What long cushioned seat in the living room fits the whole family?', qVi: 'Chiếc ghế đệm dài ở phòng khách đủ chỗ cho cả gia đình ngồi là gì?', color: '#F59E0B', shape: 'car', opts: ['Sofa', 'Lamp', 'Mirror', 'Toilet'] },
+    { word: 'Table Lamp', vi: 'Đèn bàn', qEn: 'What stands on your desk and shines light when you read?', qVi: 'Vật gì đặt trên bàn học và tỏa ánh sáng giúp bé đọc sách?', color: '#FACC15', shape: 'triangle', opts: ['Table Lamp', 'Rug', 'Curtain', 'Door'] },
+    { word: 'House', vi: 'Ngôi nhà thân yêu', qEn: 'What place has a roof, walls, doors, and windows where you live?', qVi: 'Nơi có mái ngói, tường, cửa ra vào và cửa sổ là tổ ấm của bé?', color: '#EF4444', shape: 'house', opts: ['House', 'Garage', 'Garden', 'Fence'] },
+    { word: 'Window', vi: 'Cửa sổ', qEn: 'What glass opening in the wall lets sunlight and fresh air in?', qVi: 'Ô kính trên tường đón ánh nắng mặt trời và gió mát vào phòng là gì?', color: '#38BDF8', shape: 'square', opts: ['Window', 'Chimney', 'Stairs', 'Floor'] },
+    { word: 'Television', vi: 'Ti vi (Màn hình)', qEn: 'What screen in the living room shows cartoons and educational games?', qVi: 'Màn hình lớn trong phòng khách chiếu phim hoạt hình và trò chơi học tập?', color: '#6366F1', shape: 'square', opts: ['Television', 'Toaster', 'Blender', 'Iron'] },
+    { word: 'Refrigerator', vi: 'Tủ lạnh', qEn: 'What tall kitchen appliance keeps milk, fruit, and ice cream cold?', qVi: 'Thiết bị cao lớn trong bếp giữ sữa, trái cây và kem luôn mát lạnh?', color: '#10B981', shape: 'square', opts: ['Refrigerator', 'Oven', 'Microwave', 'Washing Machine'] },
+    { word: 'Door', vi: 'Cánh cửa ra vào', qEn: 'What do you knock on and open to enter a room?', qVi: 'Bạn gõ cửa và mở vật gì để bước vào trong phòng?', color: '#D97706', shape: 'square', opts: ['Door', 'Ceiling', 'Pillow', 'Blanket'] },
+    { word: 'Garden Flower', vi: 'Hoa trong vườn nhà', qEn: 'What colorful plant grows in pots on the balcony or yard?', qVi: 'Loài cây nở hoa rực rỡ trồng trong chậu ngoài ban công hay sân vườn?', color: '#EC4899', shape: 'flower', opts: ['Garden Flower', 'Sofa Cushion', 'Bookshelf', 'Broom'] },
+    { word: 'Wall Clock', vi: 'Đồng hồ treo tường', qEn: 'What hangs high on the living room wall ticking every second?', qVi: 'Vật gì treo cao trên tường phòng khách tích tắc từng giây?', color: '#14B8A6', shape: 'circle', opts: ['Wall Clock', 'Calendar', 'Painting', 'Fan'] }
+  ],
+  // 15: Musical Instruments
+  [
+    { word: 'Guitar', vi: 'Đàn ghi-ta', qEn: 'Which wooden stringed instrument do you hold and strum?', qVi: 'Nhạc cụ bằng gỗ có 6 dây để bạn ôm và gảy nên giai điệu là gì?', color: '#EA580C', shape: 'star', opts: ['Guitar', 'Drum', 'Trumpet', 'Bell'] },
+    { word: 'Piano', vi: 'Đàn dương cầm (Piano)', qEn: 'Which large instrument has black and white keys that you press?', qVi: 'Nhạc cụ lớn có các phím đen và trắng để bạn nhấn ngón tay tạo nhạc?', color: '#1E293B', shape: 'square', opts: ['Piano', 'Flute', 'Violin', 'Maracas'] },
+    { word: 'Drum', vi: 'Cái trống', qEn: 'Which round percussion instrument do you beat with drumsticks?', qVi: 'Nhạc cụ hình trụ tròn nào bạn dùng dùi gõ vang tiếng "Tùng tùng"?', color: '#EF4444', shape: 'circle', opts: ['Drum', 'Harp', 'Saxophone', 'Clarinet'] },
+    { word: 'Violin', vi: 'Đàn vi-ô-lông', qEn: 'Which small stringed instrument rests on your shoulder and uses a bow?', qVi: 'Nhạc cụ dây nhỏ đặt trên vai và kéo bằng cây vĩ là đàn gì?', color: '#D97706', shape: 'heart', opts: ['Violin', 'Tuba', 'Cymbals', 'Xylophone'] },
+    { word: 'Trumpet', vi: 'Kèn đồng Trumpet', qEn: 'Which shiny brass horn do you blow into to make bright music?', qVi: 'Chiếc kèn đồng sáng bóng nào bạn thổi hơi vào để phát ra âm thanh vang dội?', color: '#FACC15', shape: 'triangle', opts: ['Trumpet', 'Cello', 'Tambourine', 'Banjo'] },
+    { word: 'Xylophone', vi: 'Đàn phiến gỗ màu sắc', qEn: 'Which colorful rainbow-bar instrument do kids tap with mallets?', qVi: 'Nhạc cụ gồm các thanh màu cầu vồng để bé gõ tạo nốt nhạc vui tai?', color: '#EC4899', shape: 'rainbow', opts: ['Xylophone', 'Accordion', 'Bagpipes', 'Gong'] },
+    { word: 'Microphone', vi: 'Micrô ca hát', qEn: 'What handheld device makes your singing voice loud on stage?', qVi: 'Thiết bị cầm tay nào giúp giọng hát của bé vang to trên sân khấu?', color: '#8B5CF6', shape: 'circle', opts: ['Microphone', 'Metronome', 'Music Stand', 'Headphones'] },
+    { word: 'Bell', vi: 'Chuông nhạc', qEn: 'What shiny golden instrument rings "Ding-dong" when shaken?', qVi: 'Nhạc cụ bằng vàng lấp lánh nào rung lên tiếng "Keng keng" khi lắc?', color: '#F59E0B', shape: 'triangle', opts: ['Bell', 'Keyboard', 'Bass', 'Oboe'] },
+    { word: 'Music Note', vi: 'Nốt nhạc', qEn: 'What symbol on sheet music tells musicians which sound to play?', qVi: 'Ký hiệu trên khuông nhạc cho nhạc công biết cao độ âm thanh là gì?', color: '#3B82F6', shape: 'star', opts: ['Music Note', 'Question Mark', 'Hashtag', 'Dollar Sign'] },
+    { word: 'Headphones', vi: 'Tai nghe nhạc', qEn: 'What do you wear over both ears to listen to songs privately?', qVi: 'Thiết bị nào chụp lên hai tai để bé thưởng thức âm nhạc thật rõ?', color: '#10B981', shape: 'rainbow', opts: ['Headphones', 'Sunglasses', 'Earmuffs', 'Helmet'] }
+  ],
+  // 16: Sports & Fitness
+  [
+    { word: 'Football', vi: 'Bóng đá', qEn: 'Which popular team sport uses a round ball kicked into a net?', qVi: 'Môn thể thao đồng đội nổi tiếng nào sút bóng tròn vào khung thành?', color: '#10B981', shape: 'circle', opts: ['Football', 'Tennis', 'Swimming', 'Chess'] },
+    { word: 'Basketball', vi: 'Bóng rổ', qEn: 'In which sport do players bounce an orange ball and shoot into a hoop?', qVi: 'Môn thể thao nào vận động viên nhồi quả bóng màu cam và ném vào rổ?', color: '#F97316', shape: 'circle', opts: ['Basketball', 'Golf', 'Badminton', 'Boxing'] },
+    { word: 'Swimming', vi: 'Bơi lội', qEn: 'Which water sport builds strong muscles and keeps you cool?', qVi: 'Môn thể thao dưới nước nào giúp cơ thể khỏe mạnh và sảng khoái?', color: '#0284C7', shape: 'fish', opts: ['Swimming', 'Skiing', 'Archery', 'Bowling'] },
+    { word: 'Cycling', vi: 'Đua xe đạp', qEn: 'Which sport involves riding fast on a two-wheeled bicycle?', qVi: 'Môn thể thao nào điều khiển chiếc xe đạp hai bánh băng băng về đích?', color: '#EAB308', shape: 'bicycle', opts: ['Cycling', 'Surfing', 'Skating', 'Karate'] },
+    { word: 'Trophy', vi: 'Cúp vô địch', qEn: 'What shiny golden cup does the champion team lift after winning?', qVi: 'Chiếc cúp vàng lấp lánh nào đội vô địch nâng cao khi chiến thắng?', color: '#FACC15', shape: 'crown', opts: ['Trophy', 'Whistle', 'Racket', 'Helmet'] },
+    { word: 'Tennis', vi: 'Quần vợt (Tennis)', qEn: 'Which sport uses a stringed racket to hit a fuzzy yellow ball over a net?', qVi: 'Môn thể thao nào dùng vợt lưới đánh quả bóng nỉ màu vàng qua lưới?', color: '#84CC16', shape: 'circle', opts: ['Tennis', 'Baseball', 'Judo', 'Rowing'] },
+    { word: 'Running', vi: 'Chạy điền kinh', qEn: 'Which track sport tests who can sprint fastest to the finish line?', qVi: 'Môn thể thao trên đường đua nào thử xem ai chạy nhanh nhất tới vạch đích?', color: '#EF4444', shape: 'star', opts: ['Running', 'Diving', 'Sailing', 'Yoga'] },
+    { word: 'Archery', vi: 'Bắn cung', qEn: 'Which sport uses a bow to shoot arrows at a colorful round target?', qVi: 'Môn thể thao nào dùng cung bắn mũi tên trúng tâm bia tròn nhiều màu?', color: '#8B5CF6', shape: 'circle', opts: ['Archery', 'Fencing', 'Hockey', 'Rugby'] },
+    { word: 'Gymnastics', vi: 'Thể dục dụng cụ', qEn: 'Which graceful sport includes flips, balance beams, and ribbons?', qVi: 'Môn thể thao uyển chuyển nào có nhào lộn, cầu thăng bằng và dải lụa?', color: '#EC4899', shape: 'rainbow', opts: ['Gymnastics', 'Weightlifting', 'Wrestling', 'Curling'] },
+    { word: 'Table Tennis', vi: 'Bóng bàn', qEn: 'Which fast indoor game uses small paddles and a tiny white ball?', qVi: 'Trò chơi trong nhà nhanh nhẹn nào dùng vợt nhỏ và quả bóng bàn trắng?', color: '#3B82F6', shape: 'count2', opts: ['Table Tennis', 'Volleyball', 'Cricket', 'Polo'] }
+  ],
+  // 17: Dinosaurs
+  [
+    { word: 'Tyrannosaurus Rex', vi: 'Khủng long bạo chúa T-Rex', qEn: 'Which giant meat-eating dinosaur had huge jaws and tiny front arms?', qVi: 'Loài khủng long ăn thịt khổng lồ nào có hàm răng lớn và hai tay trước tí hon?', color: '#16A34A', shape: 'dino', opts: ['Tyrannosaurus Rex', 'Triceratops', 'Stegosaurus', 'Pteranodon'] },
+    { word: 'Triceratops', vi: 'Khủng long ba sừng', qEn: 'Which plant-eating dinosaur had three horns on its face and a big frill?', qVi: 'Loài khủng long ăn cỏ nào có 3 chiếc sừng trên mặt và diềm cổ lớn?', color: '#EA580C', shape: 'dino', opts: ['Triceratops', 'Velociraptor', 'Brachiosaurus', 'Ankylosaurus'] },
+    { word: 'Brachiosaurus', vi: 'Khủng long cổ dài', qEn: 'Which gentle giant dinosaur had a super long neck to eat tall tree leaves?', qVi: 'Loài khủng long hiền lành khổng lồ nào có chiếc cổ siêu dài để ăn lá trên cao?', color: '#0284C7', shape: 'dino', opts: ['Brachiosaurus', 'Allosaurus', 'Spinosaurus', 'Dilophosaurus'] },
+    { word: 'Stegosaurus', vi: 'Khủng long vây lưng', qEn: 'Which dinosaur had two rows of kite-shaped plates along its back?', qVi: 'Loài khủng long nào có hai hàng tấm gai hình cánh diều dọc theo sống lưng?', color: '#8B5CF6', shape: 'dino', opts: ['Stegosaurus', 'Plesiosaurus', 'Diplodocus', 'Iguanodon'] },
+    { word: 'Pteranodon', vi: 'Thằn lằn bay', qEn: 'Which prehistoric flying reptile soared in the sky with wide leathery wings?', qVi: 'Loài bò sát bay thời tiền sử nào sải đôi cánh rộng lượn trên bầu trời?', color: '#F59E0B', shape: 'plane', opts: ['Pteranodon', 'Mammoth', 'Sabretooth', 'Dodo'] },
+    { word: 'Dinosaur Egg', vi: 'Trứng khủng long', qEn: 'What big speckled oval shell did baby dinosaurs hatch from?', qVi: 'Chiếc vỏ hình bầu dục lốm đốm lớn nào nơi các chú khủng long con nở ra?', color: '#10B981', shape: 'circle', opts: ['Dinosaur Egg', 'Meteor', 'Volcano', 'Fossil'] },
+    { word: 'Volcano', vi: 'Núi lửa thời tiền sử', qEn: 'What fiery mountain erupted with lava in the dinosaur world?', qVi: 'Ngọn núi rực lửa phun trào dung nham trong thế giới khủng long là gì?', color: '#EF4444', shape: 'triangle', opts: ['Volcano', 'Glacier', 'Waterfall', 'Oasis'] },
+    { word: 'Fossil Bone', vi: 'Hóa thạch xương khủng long', qEn: 'What ancient stone-hard bone do scientists dig up to study dinosaurs?', qVi: 'Mảnh xương cổ đại hóa đá nào các nhà khoa học khai quật để tìm hiểu khủng long?', color: '#64748B', shape: 'star', opts: ['Fossil Bone', 'Spaceship', 'Computer', 'Robot'] },
+    { word: 'Ankylosaurus', vi: 'Khủng long giáp đuôi chùy', qEn: 'Which armored dinosaur had a heavy club at the end of its tail?', qVi: 'Loài khủng long bọc giáp nào có chiếc chùy nặng ở cuối đuôi để tự vệ?', color: '#D97706', shape: 'turtle', opts: ['Ankylosaurus', 'Oviraptor', 'Compsognathus', 'Gallimimus'] },
+    { word: 'Plesiosaurus', vi: 'Thằn lằn cổ rắn dưới biển', qEn: 'Which long-necked sea reptile swam in ancient oceans with four flippers?', qVi: 'Loài bò sát biển cổ dài nào bơi dưới đại dương cổ đại bằng 4 mái chèo?', color: '#06B6D4', shape: 'whale', opts: ['Plesiosaurus', 'Tyrannosaurus', 'Triceratops', 'Stegosaurus'] }
+  ],
+  // 18: Festivals & Holidays
+  [
+    { word: 'Christmas Tree', vi: 'Cây thông Noel', qEn: 'What green evergreen tree is decorated with lights and a star in December?', qVi: 'Cây xanh nào được trang trí đèn lấp lánh và ngôi sao vào tháng 12?', color: '#16A34A', shape: 'tree', opts: ['Christmas Tree', 'Pumpkin', 'Mooncake', 'Fireworks'] },
+    { word: 'Birthday Cake', vi: 'Bánh kem sinh nhật', qEn: 'What sweet cake with glowing candles celebrates the day you were born?', qVi: 'Chiếc bánh ngọt cắm nến lung linh chúc mừng ngày bé chào đời là gì?', color: '#EC4899', shape: 'cake', opts: ['Birthday Cake', 'Dumpling', 'Turkey', 'Candy Cane'] },
+    { word: 'Fireworks', vi: 'Pháo hoa rực rỡ', qEn: 'What colorful bursts of light fill the night sky on New Year’s Eve?', qVi: 'Những chùm ánh sáng rực rỡ nở bung trên bầu trời đêm giao thừa là gì?', color: '#F59E0B', shape: 'star', opts: ['Fireworks', 'Snowflakes', 'Raindrops', 'Leaves'] },
+    { word: 'Gift Present', vi: 'Hộp quà lễ hội', qEn: 'What wrapped box with a bow brings joy during holidays?', qVi: 'Chiếc hộp gói giấy màu thắt nơ mang lại niềm vui trong ngày lễ là gì?', color: '#EF4444', shape: 'square', opts: ['Gift Present', 'Broomstick', 'Calendar', 'Eraser'] },
+    { word: 'Lantern', vi: 'Đèn lồng Trung Thu', qEn: 'What glowing paper lamp do children carry during the Mid-Autumn Festival?', qVi: 'Chiếc đèn giấy phát sáng nào các bé rước đèn vào đêm Rằm Trung Thu?', color: '#F97316', shape: 'circle', opts: ['Lantern', 'Snowman', 'Easter Egg', 'Stocking'] },
+    { word: 'Santa Claus', vi: 'Ông già Noel', qEn: 'Who wears a red suit, has a white beard, and delivers presents on a sleigh?', qVi: 'Ai mặc bộ đồ đỏ, râu trắng và cưỡi xe tuần lộc tặng quà cho các bé?', color: '#DC2626', shape: 'hat', opts: ['Santa Claus', 'Easter Bunny', 'Tooth Fairy', 'Pirate'] },
+    { word: 'Halloween Pumpkin', vi: 'Bí ngô Halloween', qEn: 'What carved orange vegetable glows with a candle in October?', qVi: 'Quả bí màu cam khắc mặt cười phát sáng vào tháng 10 là gì?', color: '#EA580C', shape: 'circle', opts: ['Halloween Pumpkin', 'Watermelon', 'Pineapple', 'Coconut'] },
+    { word: 'Lucky Red Envelope', vi: 'Bao lì xì Tết', qEn: 'What red and gold envelope holds lucky money for kids at Tet?', qVi: 'Chiếc phong bao màu đỏ vàng đựng tiền mừng tuổi cho bé dịp Tết là gì?', color: '#E11D48', shape: 'square', opts: ['Lucky Red Envelope', 'Postcard', 'Ticket', 'Menu'] },
+    { word: 'Party Balloons', vi: 'Bóng bay tiệc vui', qEn: 'What colorful floating balloons decorate a happy celebration?', qVi: 'Những quả bóng bay sặc sỡ nào trang trí cho bữa tiệc thêm vui nhộn?', color: '#3B82F6', shape: 'count4', opts: ['Party Balloons', 'Rocks', 'Bricks', 'Books'] },
+    { word: 'Full Moon', vi: 'Trăng rằm Trung Thu', qEn: 'What big round bright moon shines during the Autumn Moon Festival?', qVi: 'Vầng trăng tròn vành vạnh tỏa sáng vào đêm hội Trung Thu là gì?', color: '#FACC15', shape: 'circle', opts: ['Full Moon', 'Black Cloud', 'Thunder', 'Fog'] }
+  ],
+  // 19: City Places
+  [
+    { word: 'School', vi: 'Trường học', qEn: 'Where do children go every weekday to learn with teachers and friends?', qVi: 'Nơi các bạn nhỏ tới mỗi ngày trong tuần để học tập cùng thầy cô và bạn bè?', color: '#3B82F6', shape: 'house', opts: ['School', 'Airport', 'Hospital', 'Factory'] },
+    { word: 'Hospital', vi: 'Bệnh viện', qEn: 'Where do doctors and nurses take care of sick or injured people?', qVi: 'Nơi các bác sĩ và y tá chăm sóc, chữa bệnh cho mọi người là ở đâu?', color: '#EF4444', shape: 'heart', opts: ['Hospital', 'Bakery', 'Cinema', 'Stadium'] },
+    { word: 'Zoo', vi: 'Sở thú (Vườn bách thú)', qEn: 'Where can families visit lions, elephants, giraffes, and monkeys?', qVi: 'Nơi cả gia đình có thể đến tham quan sư tử, voi, hươu cao cổ và khỉ?', color: '#16A34A', shape: 'lion', opts: ['Zoo', 'Library', 'Bank', 'Post Office'] },
+    { word: 'Airport', vi: 'Sân bay', qEn: 'Where do big airplanes take off and land to carry travelers?', qVi: 'Nơi những chiếc máy bay lớn cất cánh và hạ cánh chở hành khách đi xa?', color: '#0284C7', shape: 'plane', opts: ['Airport', 'Harbor', 'Train Station', 'Subway'] },
+    { word: 'Library', vi: 'Thư viện sách', qEn: 'Which quiet building has thousands of books you can read and borrow?', qVi: 'Tòa nhà yên tĩnh nào có hàng nghìn cuốn sách để bé đọc và mượn về?', color: '#8B5CF6', shape: 'square', opts: ['Library', 'Supermarket', 'Fire Station', 'Aquarium'] },
+    { word: 'Park', vi: 'Công viên xanh', qEn: 'Where do kids play on swings, slides, and green grass outdoors?', qVi: 'Nơi các bé chơi xích đu, cầu trượt và chạy nhảy trên bãi cỏ xanh mát?', color: '#10B981', shape: 'tree', opts: ['Park', 'Museum', 'Theater', 'Pharmacy'] },
+    { word: 'Bakery', vi: 'Tiệm bánh ngọt', qEn: 'Which yummy shop smells of fresh bread, cupcakes, and cookies?', qVi: 'Cửa tiệm thơm lừng mùi bánh mì nóng hổi, bánh kem và bánh quy là ở đâu?', color: '#EC4899', shape: 'cake', opts: ['Bakery', 'Bookstore', 'Garage', 'Police Station'] },
+    { word: 'Aquarium', vi: 'Thủy cung', qEn: 'Where can you walk through glass tunnels to see sharks and sea turtles?', qVi: 'Nơi bé đi qua đường hầm kính ngắm cá mập và rùa biển bơi lội là ở đâu?', color: '#38BDF8', shape: 'fish', opts: ['Aquarium', 'Planetarium', 'Circus', 'Farm'] },
+    { word: 'Fire Station', vi: 'Trạm cứu hỏa', qEn: 'Where are shiny red fire trucks parked ready for emergencies?', qVi: 'Nơi những chiếc xe cứu hỏa màu đỏ sẵn sàng lên đường làm nhiệm vụ?', color: '#DC2626', shape: 'firetruck', opts: ['Fire Station', 'Bus Stop', 'Bridge', 'Hotel'] },
+    { word: 'Toy Store', vi: 'Cửa hàng đồ chơi', qEn: 'Which fun shop is filled with teddy bears, puzzles, and toy cars?', qVi: 'Cửa hàng vui nhộn nào tràn ngập gấu bông, xếp hình và ô tô đồ chơi?', color: '#F59E0B', shape: 'star', opts: ['Toy Store', 'Dentist Clinic', 'Hardware Store', 'Laundromat'] }
+  ]
+];
+
+const RIDDLE_LEVEL_PREFIXES = [
+  { en: 'Level 1 • Look & Guess: ', vi: 'Cấp độ 1 • Nhìn hình đoán chữ: ' },
+  { en: 'Level 2 • Picture Clue: ', vi: 'Cấp độ 2 • Gợi ý hình ảnh: ' },
+  { en: 'Level 3 • Brain Booster: ', vi: 'Cấp độ 3 • Thử thách trí tuệ: ' },
+  { en: 'Level 4 • Kids Challenge: ', vi: 'Cấp độ 4 • Thử thách nhí: ' },
+  { en: 'Level 5 • Super Star Quiz: ', vi: 'Cấp độ 5 • Đố vui siêu sao: ' },
+  { en: 'Level 6 • Magic Picture: ', vi: 'Cấp độ 6 • Bức tranh kỳ diệu: ' },
+  { en: 'Level 7 • English Explorer: ', vi: 'Cấp độ 7 • Nhà thám hiểm tiếng Anh: ' },
+  { en: 'Level 8 • Fun Riddle: ', vi: 'Cấp độ 8 • Câu đố vui nhộn: ' },
+  { en: 'Level 9 • Smart Kid Quiz: ', vi: 'Cấp độ 9 • Bé thông minh: ' },
+  { en: 'Level 10 • Champion Round: ', vi: 'Cấp độ 10 • Vòng vô địch: ' }
+];
+
+const RIDDLE_MISSION_SUFFIXES = [
+  { en: ' (Warm-up Round)', vi: ' (Vòng khởi động)' },
+  { en: ' (Quick Eyes)', vi: ' (Thử tài tinh mắt)' },
+  { en: ' (Word Hunter)', vi: ' (Thợ săn từ vựng)' },
+  { en: ' (TV Family Quiz)', vi: ' (Đố vui cùng gia đình)' },
+  { en: ' (Golden Star Mission)', vi: ' (Nhiệm vụ sao vàng)' },
+  { en: ' (Memory Master)', vi: ' (Siêu trí nhớ)' },
+  { en: ' (Speed Challenge)', vi: ' (Thử thách tốc độ)' },
+  { en: ' (Little Genius)', vi: ' (Thiên tài nhí)' },
+  { en: ' (Adventure Quest)', vi: ' (Hành trình khám phá)' },
+  { en: ' (Grand Finale)', vi: ' (Chinh phục đỉnh cao)' }
+];
+
+// Generate 20 themes x 1,000 questions = 20,000 illustrated riddles!
+const ALL_RIDDLES = [];
+for (let c = 0; c < RIDDLE_CATEGORIES.length; c++) {
+  for (let m = 0; m < 10; m++) {
+    for (let v = 0; v < 10; v++) {
+      for (let s = 0; s < 10; s++) {
+        const seed = RIDDLE_SEEDS[c][s];
+        const lvl = RIDDLE_LEVEL_PREFIXES[v];
+        const mis = RIDDLE_MISSION_SUFFIXES[m];
+        const catLocalNum = m * 100 + v * 10 + s + 1; // 1..1000 per theme
+        const id = c * 1000 + catLocalNum; // 1..20000
+        const rotatedOpts = [...seed.opts];
+        const shift = (m + v + s) % 4;
+        for (let k = 0; k < shift; k++) rotatedOpts.push(rotatedOpts.shift());
+        ALL_RIDDLES.push({
+          id,
+          catLocalNum,
+          catIndex: c,
+          catName: RIDDLE_CATEGORIES[c],
+          word: seed.word,
+          vi: seed.vi,
+          qEn: lvl.en + seed.qEn + mis.en,
+          qVi: lvl.vi + seed.qVi + mis.vi,
+          color: seed.color,
+          shape: seed.shape,
+          opts: rotatedOpts
+        });
+      }
+    }
+  }
+}
+
+let filteredRiddles = [...ALL_RIDDLES];
+let currentRiddlePos = 0;
+let solvedRiddles = new Set(JSON.parse(localStorage.getItem('wc_solved_riddles') || '[]'));
+
+function buildCartoonSVG(shape, color, id) {
+  const bgHue = (id * 37) % 360;
+  const sky = `hsl(${bgHue}, 85%, 92%)`;
+  const ground = `hsl(${(bgHue + 90) % 360}, 65%, 82%)`;
+
+  let art = '';
+  switch (shape) {
+    case 'lion':
+      art = `<circle cx="170" cy="120" r="68" fill="#D97706"/>
+             <circle cx="170" cy="120" r="50" fill="${color === '#334155' ? '#F8FAFC' : '#FBBF24'}"/>
+             <circle cx="152" cy="110" r="6" fill="#1E293B"/><circle cx="188" cy="110" r="6" fill="#1E293B"/>
+             <polygon points="170,120 162,130 178,130" fill="#78350F"/>
+             <path d="M155 138 Q170 150 185 138" stroke="#78350F" stroke-width="4" fill="none"/>`;
+      break;
+    case 'elephant':
+      art = `<circle cx="120" cy="115" r="34" fill="#94A3B8"/><circle cx="220" cy="115" r="34" fill="#94A3B8"/>
+             <circle cx="170" cy="115" r="46" fill="#CBD5E1"/>
+             <path d="M162 125 Q162 175 188 168" stroke="#94A3B8" stroke-width="16" stroke-linecap="round" fill="none"/>
+             <circle cx="154" cy="105" r="5" fill="#1E293B"/><circle cx="186" cy="105" r="5" fill="#1E293B"/>`;
+      break;
+    case 'rabbit':
+      art = `<ellipse cx="152" cy="65" rx="14" ry="42" fill="#F8FAFC" stroke="#F472B6" stroke-width="4"/>
+             <ellipse cx="188" cy="65" rx="14" ry="42" fill="#F8FAFC" stroke="#F472B6" stroke-width="4"/>
+             <circle cx="170" cy="128" r="44" fill="#FFFFFF"/>
+             <circle cx="155" cy="120" r="5" fill="#1E293B"/><circle cx="185" cy="120" r="5" fill="#1E293B"/>
+             <circle cx="170" cy="132" r="6" fill="#F472B6"/>`;
+      break;
+    case 'fish':
+    case 'whale':
+      art = `<ellipse cx="165" cy="120" rx="64" ry="38" fill="${color}"/>
+             <polygon points="222,120 262,90 262,150" fill="${color}"/>
+             <circle cx="132" cy="112" r="7" fill="#fff"/><circle cx="130" cy="112" r="3.5" fill="#1E293B"/>
+             <path d="M125 132 Q142 142 155 130" stroke="#fff" stroke-width="3" fill="none"/>`;
+      break;
+    case 'octopus':
+      art = `<circle cx="170" cy="98" r="42" fill="${color}"/>
+             <path d="M135 130 Q120 170 135 182 M155 135 Q150 175 160 185 M185 135 Q190 175 180 185 M205 130 Q220 170 205 182" stroke="${color}" stroke-width="10" stroke-linecap="round" fill="none"/>
+             <circle cx="155" cy="96" r="5" fill="#fff"/><circle cx="185" cy="96" r="5" fill="#fff"/>`;
+      break;
+    case 'crab':
+      art = `<ellipse cx="170" cy="130" rx="52" ry="34" fill="${color}"/>
+             <circle cx="115" cy="95" r="16" fill="${color}"/><circle cx="225" cy="95" r="16" fill="${color}"/>
+             <circle cx="154" cy="112" r="5" fill="#1E293B"/><circle cx="186" cy="112" r="5" fill="#1E293B"/>`;
+      break;
+    case 'planet':
+      art = `<circle cx="170" cy="120" r="56" fill="${color}"/>
+             <path d="M130 100 Q165 85 190 115 Q160 135 135 120 Z" fill="#22C55E"/>
+             <circle cx="195" cy="142" r="16" fill="#22C55E"/>`;
+      break;
+    case 'saturn':
+      art = `<circle cx="170" cy="120" r="44" fill="${color}"/>
+             <ellipse cx="170" cy="120" rx="88" ry="20" fill="none" stroke="#FDE047" stroke-width="8" transform="rotate(-18 170 120)"/>`;
+      break;
+    case 'dino':
+      art = `<ellipse cx="165" cy="132" rx="52" ry="34" fill="${color}"/>
+             <circle cx="212" cy="84" r="24" fill="${color}"/>
+             <rect x="195" y="88" width="22" height="38" fill="${color}"/>
+             <polygon points="116,132 76,120 118,148" fill="${color}"/>
+             <circle cx="218" cy="78" r="4" fill="#fff"/>`;
+      break;
+    case 'shirt':
+      art = `<polygon points="130,68 210,68 242,100 220,120 202,104 202,176 138,176 138,104 120,120 98,100" fill="${color}"/>`;
+      break;
+    case 'hat':
+      art = `<ellipse cx="170" cy="146" rx="85" ry="20" fill="${color}"/>
+             <path d="M122 146 Q122 82 170 82 Q218 82 218 146 Z" fill="${color}"/>`;
+      break;
+    case 'apple':
+      art = `<circle cx="170" cy="128" r="52" fill="#EF4444"/>
+             <path d="M170 76 Q175 52 192 50" stroke="#78350F" stroke-width="6" fill="none"/>
+             <ellipse cx="192" cy="64" rx="18" ry="9" fill="#22C55E" transform="rotate(-25 192 64)"/>
+             <ellipse cx="148" cy="110" rx="8" ry="16" fill="rgba(255,255,255,0.45)"/>`;
+      break;
+    case 'banana':
+      art = `<path d="M110 85 Q145 185 235 140 Q180 155 125 75 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>`;
+      break;
+    case 'watermelon':
+      art = `<path d="M95 110 A75 75 0 0 0 245 110 Z" fill="#16A34A"/>
+             <path d="M107 110 A63 63 0 0 0 233 110 Z" fill="#EF4444"/>
+             <circle cx="145" cy="130" r="3" fill="#1E293B"/><circle cx="170" cy="142" r="3" fill="#1E293B"/><circle cx="195" cy="130" r="3" fill="#1E293B"/>`;
+      break;
+    case 'cake':
+      art = `<rect x="112" y="112" width="116" height="58" rx="10" fill="${color}"/>
+             <rect x="112" y="112" width="116" height="16" rx="6" fill="#FFFFFF"/>
+             <rect x="166" y="82" width="8" height="30" fill="#FACC15"/>
+             <circle cx="170" cy="75" r="7" fill="#EF4444"/>`;
+      break;
+    case 'car':
+    case 'bus':
+    case 'firetruck':
+      art = `<rect x="95" y="105" width="150" height="45" rx="14" fill="${color}"/>
+             <rect x="120" y="75" width="95" height="36" rx="10" fill="${color}"/>
+             <rect x="130" y="82" width="32" height="22" rx="4" fill="#E0F2FE"/>
+             <rect x="172" y="82" width="34" height="22" rx="4" fill="#E0F2FE"/>
+             <circle cx="130" cy="152" r="18" fill="#1E293B"/><circle cx="130" cy="152" r="8" fill="#CBD5E1"/>
+             <circle cx="210" cy="152" r="18" fill="#1E293B"/><circle cx="210" cy="152" r="8" fill="#CBD5E1"/>`;
+      break;
+    case 'plane':
+    case 'rocket':
+      art = `<polygon points="170,40 202,110 138,110" fill="#EF4444"/>
+             <rect x="148" y="105" width="44" height="65" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="4"/>
+             <circle cx="170" cy="130" r="12" fill="#38BDF8"/>
+             <polygon points="148,145 122,175 148,170" fill="#F59E0B"/>
+             <polygon points="192,145 218,175 192,170" fill="#F59E0B"/>`;
+      break;
+    case 'sun':
+      art = `<circle cx="170" cy="118" r="46" fill="#FACC15" stroke="#F59E0B" stroke-width="5"/>
+             <circle cx="155" cy="110" r="5" fill="#1E293B"/><circle cx="185" cy="110" r="5" fill="#1E293B"/>
+             <path d="M154 128 Q170 142 186 128" stroke="#1E293B" stroke-width="4" fill="none"/>`;
+      break;
+    case 'moon':
+      art = `<path d="M190 65 A55 55 0 1 0 215 162 A42 42 0 1 1 190 65 Z" fill="#FACC15" stroke="#EAB308" stroke-width="3"/>`;
+      break;
+    case 'rainbow':
+      art = `<path d="M90 165 A80 80 0 0 1 250 165" stroke="#EF4444" stroke-width="10" fill="none"/>
+             <path d="M102 165 A68 68 0 0 1 238 165" stroke="#F59E0B" stroke-width="10" fill="none"/>
+             <path d="M114 165 A56 56 0 0 1 226 165" stroke="#10B981" stroke-width="10" fill="none"/>
+             <path d="M126 165 A44 44 0 0 1 214 165" stroke="#3B82F6" stroke-width="10" fill="none"/>`;
+      break;
+    case 'tree':
+      art = `<rect x="156" y="130" width="28" height="55" fill="#78350F"/>
+             <circle cx="170" cy="105" r="46" fill="#16A34A"/>
+             <circle cx="140" cy="118" r="32" fill="#22C55E"/>
+             <circle cx="200" cy="118" r="32" fill="#22C55E"/>`;
+      break;
+    case 'flower':
+      art = `<circle cx="170" cy="82" r="22" fill="${color}"/><circle cx="170" cy="142" r="22" fill="${color}"/>
+             <circle cx="140" cy="112" r="22" fill="${color}"/><circle cx="200" cy="112" r="22" fill="${color}"/>
+             <circle cx="170" cy="112" r="20" fill="#FACC15"/>`;
+      break;
+    case 'house':
+      art = `<polygon points="170,55 100,112 240,112" fill="#EF4444"/>
+             <rect x="115" y="112" width="110" height="72" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+             <rect x="156" y="142" width="28" height="42" fill="#92400E"/>
+             <rect x="126" y="126" width="22" height="22" fill="#38BDF8"/>`;
+      break;
+    case 'circle':
+      art = `<circle cx="170" cy="120" r="56" fill="${color}"/>`;
+      break;
+    case 'square':
+      art = `<rect x="115" y="65" width="110" height="110" rx="10" fill="${color}"/>`;
+      break;
+    case 'triangle':
+      art = `<polygon points="170,58 106,172 234,172" fill="${color}"/>`;
+      break;
+    case 'heart':
+      art = `<path d="M170 175 C170 175 102 130 102 90 C102 68 120 55 140 55 C154 55 165 64 170 75 C175 64 186 55 200 55 C220 55 238 68 238 90 C238 130 170 175 170 175 Z" fill="${color}"/>`;
+      break;
+    case 'star':
+    case 'crown':
+      art = `<polygon points="170,52 188,96 236,100 198,130 210,176 170,150 130,176 142,130 104,100 152,96" fill="${color}" stroke="#D97706" stroke-width="3"/>`;
+      break;
+    case 'count2':
+      art = `<circle cx="135" cy="120" r="32" fill="${color}"/><circle cx="205" cy="120" r="32" fill="${color}"/>`;
+      break;
+    case 'count3':
+      art = `<circle cx="115" cy="120" r="26" fill="${color}"/><circle cx="170" cy="120" r="26" fill="${color}"/><circle cx="225" cy="120" r="26" fill="${color}"/>`;
+      break;
+    case 'count4':
+      art = `<circle cx="135" cy="90" r="24" fill="#3B82F6"/><circle cx="205" cy="90" r="24" fill="#EF4444"/>
+             <circle cx="135" cy="148" r="24" fill="#10B981"/><circle cx="205" cy="148" r="24" fill="#F59E0B"/>`;
+      break;
+    case 'count5':
+      art = `<circle cx="105" cy="95" r="20" fill="${color}"/><circle cx="170" cy="95" r="20" fill="${color}"/><circle cx="235" cy="95" r="20" fill="${color}"/>
+             <circle cx="138" cy="148" r="20" fill="${color}"/><circle cx="202" cy="148" r="20" fill="${color}"/>`;
+      break;
+    case 'count6':
+      art = `<rect x="115" y="65" width="110" height="110" rx="18" fill="#fff" stroke="#8B5CF6" stroke-width="5"/>
+             <circle cx="145" cy="92" r="8" fill="#8B5CF6"/><circle cx="195" cy="92" r="8" fill="#8B5CF6"/>
+             <circle cx="145" cy="120" r="8" fill="#8B5CF6"/><circle cx="195" cy="120" r="8" fill="#8B5CF6"/>
+             <circle cx="145" cy="148" r="8" fill="#8B5CF6"/><circle cx="195" cy="148" r="8" fill="#8B5CF6"/>`;
+      break;
+    case 'count10':
+      art = `<text x="170" y="138" text-anchor="middle" font-size="68" font-weight="900" fill="#10B981">5 + 5</text>`;
+      break;
+    default:
+      art = `<circle cx="170" cy="118" r="54" fill="${color}"/>
+             <circle cx="152" cy="106" r="6" fill="#fff"/><circle cx="188" cy="106" r="6" fill="#fff"/>
+             <path d="M150 130 Q170 148 190 130" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+  }
+
+  return `<svg viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+    <rect width="340" height="230" rx="20" fill="${sky}"/>
+    <ellipse cx="170" cy="205" rx="150" ry="30" fill="${ground}"/>
+    <circle cx="46" cy="40" r="14" fill="rgba(255,255,255,0.7)"/>
+    <circle cx="294" cy="46" r="18" fill="rgba(255,255,255,0.7)"/>
+    ${art}
+  </svg>`;
+}
+
+let riddleAutoNextTimer = null;
+let riddleLocked = false;
+
+function renderRiddle() {
+  clearTimeout(riddleAutoNextTimer);
+  riddleLocked = false;
+  const r = filteredRiddles[currentRiddlePos];
+  if (!r) return;
+  const catVal = document.getElementById('riddle-cat-filter').value;
+  if (catVal === 'all') {
+    document.getElementById('riddle-number-badge').textContent = `Câu #${r.id.toLocaleString('vi-VN')} / 20.000 (Câu ${r.catLocalNum}/1.000 chủ đề)`;
+  } else {
+    document.getElementById('riddle-number-badge').textContent = `Câu ${r.catLocalNum} / 1.000`;
+  }
+  document.getElementById('riddle-cat-badge').textContent = `Chủ đề ${r.catIndex + 1}: ${r.catName}`;
+  document.getElementById('riddle-solved-count').textContent = solvedRiddles.size.toLocaleString('vi-VN');
+  document.getElementById('riddle-total-count').textContent = ALL_RIDDLES.length.toLocaleString('vi-VN');
+  document.getElementById('riddle-svg-box').innerHTML = buildCartoonSVG(r.shape, r.color, r.id);
+  document.getElementById('riddle-question-en').textContent = r.qEn;
+  document.getElementById('riddle-question-vi').textContent = r.qVi;
+  document.getElementById('riddle-feedback').textContent = '';
+
+  const box = document.getElementById('riddle-options-box');
+  box.innerHTML = '';
+  r.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-card';
+    btn.textContent = opt;
+    btn.onclick = () => checkRiddleAnswer(opt, btn);
+    box.appendChild(btn);
+  });
+}
+
+function checkRiddleAnswer(selected, btnEl) {
+  if (riddleLocked) return;
+  const r = filteredRiddles[currentRiddlePos];
+  const isCorrect = selected.toLowerCase() === r.word.toLowerCase();
+  const fb = document.getElementById('riddle-feedback');
+
+  if (isCorrect) {
+    riddleLocked = true;
+    if (btnEl) btnEl.classList.add('correct');
+    fb.style.color = '#059669';
+    fb.textContent = `🎉 Chính xác! "${r.word}" (${r.vi}) — Đang chuyển sang câu tiếp theo...`;
+    speakText(`Great job! ${r.word}!`);
+    if (!solvedRiddles.has(r.id)) {
+      solvedRiddles.add(r.id);
+      localStorage.setItem('wc_solved_riddles', JSON.stringify([...solvedRiddles]));
+      document.getElementById('riddle-solved-count').textContent = solvedRiddles.size.toLocaleString('vi-VN');
+      addStars(10, 'BÉ GIỎI QUÁ! 🌟', `Đúng câu #${r.catLocalNum}: ${r.word} (${r.vi}) +10 Sao!`);
+    } else {
+      triggerCelebration('CHÍNH XÁC! 🎉', `${r.word} — ${r.vi}`);
+    }
+    clearTimeout(riddleAutoNextTimer);
+    riddleAutoNextTimer = setTimeout(() => {
+      riddleLocked = false;
+      nextRiddle();
+    }, 2000);
+  } else {
+    if (btnEl) btnEl.classList.add('wrong');
+    playTone('wrong');
+    fb.style.color = '#DC2626';
+    fb.textContent = `❌ Chưa đúng rồi, bé thử chọn lại nhé!`;
+    speakText('Try again!');
+  }
+}
+
+function filterRiddles() {
+  const val = document.getElementById('riddle-cat-filter').value;
+  if (val === 'all') {
+    filteredRiddles = [...ALL_RIDDLES];
+  } else {
+    const catIdx = parseInt(val, 10);
+    filteredRiddles = ALL_RIDDLES.filter(r => r.catIndex === catIdx);
+  }
+  currentRiddlePos = 0;
+  renderRiddle();
+}
+
+function jumpToRiddle() {
+  const num = parseInt(document.getElementById('riddle-jump').value, 10);
+  if (!num || num < 1 || num > filteredRiddles.length) return;
+  currentRiddlePos = num - 1;
+  renderRiddle();
+}
+
+function nextRiddle() {
+  currentRiddlePos = (currentRiddlePos + 1) % filteredRiddles.length;
+  renderRiddle();
+}
+
+function prevRiddle() {
+  currentRiddlePos = (currentRiddlePos - 1 + filteredRiddles.length) % filteredRiddles.length;
+  renderRiddle();
+}
+
+function speakCurrentRiddle() {
+  const r = filteredRiddles[currentRiddlePos];
+  if (r) speakText(r.qEn);
+}
+
+function startRiddleVoice() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const fb = document.getElementById('riddle-feedback');
+  if (!SpeechRec) {
+    fb.style.color = '#D97706';
+    fb.textContent = 'Trình duyệt chưa hỗ trợ Micro, bé hãy bấm chọn đáp án nhé!';
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'en-US';
+  fb.style.color = '#7B61FF';
+  fb.textContent = '🎤 Đang nghe bé nói đáp án tiếng Anh...';
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript.trim();
+    const r = filteredRiddles[currentRiddlePos];
+    if (spoken.toLowerCase().includes(r.word.toLowerCase())) {
+      checkRiddleAnswer(r.word, null);
+    } else {
+      fb.style.color = '#DC2626';
+      fb.textContent = `Bé vừa nói "${spoken}". Thử lại hoặc chọn thẻ bên trên nhé!`;
+    }
+  };
+  rec.onerror = () => {
+    fb.textContent = 'Không nghe rõ, bé bấm nút Micro thử lại nhé!';
+  };
+  rec.start();
+}
+
+/* ==================== WORD CHAIN GAME ==================== */
+let wcState = {
+  mode: 'ai',
+  turn: 1, // 1 or 2
+  p1Lives: 3,
+  p2Lives: 3,
+  p1Score: 0,
+  p2Score: 0,
+  usedWords: new Set(),
+  chain: [],
+  requiredLetter: '',
+  secondsLeft: 180,
+  timerInterval: null,
+  active: true,
+  wheelAngle: 0
+};
+
+let spokenStats = JSON.parse(localStorage.getItem('wc_spoken_stats') || '[]');
+
+function syncPlayerNames() {
+  const p1 = document.getElementById('p1-name-input').value.trim() || 'Người 1';
+  const p2 = document.getElementById('p2-name-input').value.trim() || 'Người 2';
+  document.getElementById('p1-display-name').textContent = p1;
+  document.getElementById('p2-display-name').textContent = p2;
+  document.getElementById('wheel-p1-name').textContent = p1;
+  document.getElementById('wheel-p2-name').textContent = p2;
+}
+
+function updateWCMode() {
+  const mode = document.getElementById('wc-mode').value;
+  wcState.mode = mode;
+  document.getElementById('ai-level-wrap').style.display = mode === 'ai' ? 'block' : 'none';
+  document.getElementById('p2-name-input').value = mode === 'ai' ? 'Robot AI' : 'Bé Thứ 2';
+  syncPlayerNames();
+  startNewWordChain();
+}
+
+function spinFirstPlayer() {
+  const wheel = document.getElementById('spin-wheel');
+  const extraSpin = 1440 + Math.floor(Math.random() * 360);
+  wcState.wheelAngle += extraSpin;
+  wheel.style.transform = `rotate(${wcState.wheelAngle}deg)`;
+  playTone('tick');
+
+  const p1 = document.getElementById('p1-display-name').textContent;
+  const p2 = document.getElementById('p2-display-name').textContent;
+
+  setTimeout(() => {
+    const norm = wcState.wheelAngle % 360;
+    const starter = norm < 180 ? 1 : 2;
+    wcState.turn = starter;
+    updateTurnUI();
+    const starterName = starter === 1 ? p1 : p2;
+    document.getElementById('spin-result-text').textContent = `🎉 ${starterName} được quyền nói trước!`;
+    speakText(`${starterName} goes first!`);
+    if (starter === 2 && wcState.mode === 'ai') {
+      setTimeout(aiPlayTurn, 900);
+    }
+  }, 3250);
+}
+
+function startNewWordChain() {
+  clearInterval(wcState.timerInterval);
+  wcState.mode = document.getElementById('wc-mode').value;
+  wcState.turn = 1;
+  wcState.p1Lives = 3;
+  wcState.p2Lives = 3;
+  wcState.p1Score = 0;
+  wcState.p2Score = 0;
+  wcState.usedWords.clear();
+  wcState.chain = [];
+  wcState.requiredLetter = '';
+  wcState.secondsLeft = 180;
+  wcState.active = true;
+
+  syncPlayerNames();
+  updateTurnUI();
+  renderChainHistory();
+  document.getElementById('wc-status-msg').style.color = '#2563EB';
+  document.getElementById('wc-status-msg').textContent = 'Ván mới đã sẵn sàng! Hãy nhập hoặc nói từ tiếng Anh đầu tiên.';
+  startTurnTimer();
+}
+
+function startTurnTimer() {
+  clearInterval(wcState.timerInterval);
+  wcState.secondsLeft = 180;
+  renderTimer();
+  wcState.timerInterval = setInterval(() => {
+    if (!wcState.active) return;
+    wcState.secondsLeft--;
+    renderTimer();
+    if (wcState.secondsLeft <= 0) {
+      handleMistake('⏰ Hết 3 phút rồi!');
+    }
+  }, 1000);
+}
+
+function renderTimer() {
+  const m = String(Math.floor(wcState.secondsLeft / 60)).padStart(2, '0');
+  const s = String(wcState.secondsLeft % 60).padStart(2, '0');
+  const el = document.getElementById('wc-timer');
+  el.textContent = `${m}:${s}`;
+  el.style.color = wcState.secondsLeft <= 20 ? '#EF4444' : '#FFD166';
+}
+
+function updateTurnUI() {
+  document.getElementById('p1-hearts').textContent = '❤️'.repeat(wcState.p1Lives) + '🖤'.repeat(3 - wcState.p1Lives);
+  document.getElementById('p2-hearts').textContent = '❤️'.repeat(wcState.p2Lives) + '🖤'.repeat(3 - wcState.p2Lives);
+  document.getElementById('p1-score').textContent = wcState.p1Score;
+  document.getElementById('p2-score').textContent = wcState.p2Score;
+  document.getElementById('p1-card').classList.toggle('turn', wcState.turn === 1);
+  document.getElementById('p2-card').classList.toggle('turn', wcState.turn === 2);
+  document.getElementById('wc-required-letter').textContent = wcState.requiredLetter ? wcState.requiredLetter.toUpperCase() : 'BẤT KỲ';
+}
+
+function handleMistake(reason) {
+  playTone('wrong');
+  const msgEl = document.getElementById('wc-status-msg');
+  msgEl.style.color = '#DC2626';
+
+  if (wcState.turn === 1) {
+    wcState.p1Lives--;
+  } else {
+    wcState.p2Lives--;
+  }
+  updateTurnUI();
+
+  const p1Name = document.getElementById('p1-display-name').textContent;
+  const p2Name = document.getElementById('p2-display-name').textContent;
+
+  if (wcState.p1Lives <= 0) {
+    wcState.active = false;
+    clearInterval(wcState.timerInterval);
+    msgEl.textContent = `${reason} ${p1Name} đã sai 3 câu! 🏆 ${p2Name} CHIẾN THẮNG!`;
+    speakText(`${p2Name} wins!`);
+    return;
+  }
+  if (wcState.p2Lives <= 0) {
+    wcState.active = false;
+    clearInterval(wcState.timerInterval);
+    msgEl.textContent = `${reason} ${p2Name} đã sai 3 câu! 🏆 ${p1Name} CHIẾN THẮNG!`;
+    addStars(20, 'CHIẾN THẮNG NỐI TỪ! 🏆', `${p1Name} thắng trận đấu +20 Sao!`);
+    return;
+  }
+
+  msgEl.textContent = `${reason} Bị trừ 1 mạng ❤️! Mời nhập lại từ bắt đầu bằng chữ "${wcState.requiredLetter.toUpperCase() || 'BẤT KỲ'}".`;
+  startTurnTimer();
+}
+
+async function submitWordChain(forcedWord) {
+  if (!wcState.active) return;
+  const input = document.getElementById('wc-word-input');
+  const raw = (forcedWord !== undefined ? forcedWord : input.value).trim().toLowerCase();
+  if (!raw) return;
+  input.value = '';
+
+  const word = raw.replace(/[^a-z]/g, '');
+  if (word.length < 2) {
+    handleMistake('❌ Từ phải có ít nhất 2 chữ cái!');
+    return;
+  }
+  if (wcState.requiredLetter && word[0] !== wcState.requiredLetter) {
+    handleMistake(`❌ Từ "${word}" không bắt đầu bằng chữ "${wcState.requiredLetter.toUpperCase()}"!`);
+    return;
+  }
+  if (wcState.usedWords.has(word)) {
+    handleMistake(`❌ Từ "${word}" đã được dùng trước đó rồi!`);
+    return;
+  }
+
+  const msgEl = document.getElementById('wc-status-msg');
+  msgEl.style.color = '#7B61FF';
+  msgEl.textContent = `🔍 Đang kiểm tra từ điển & dịch nghĩa "${word}"...`;
+
+  const info = await lookupWordInfo(word);
+  if (!info.valid) {
+    handleMistake(`❌ "${word}" không có trong từ điển tiếng Anh!`);
+    return;
+  }
+
+  // Valid word!
+  wcState.usedWords.add(word);
+  const playerNum = wcState.turn;
+  const playerName = playerNum === 1
+    ? document.getElementById('p1-display-name').textContent
+    : document.getElementById('p2-display-name').textContent;
+
+  if (playerNum === 1) wcState.p1Score++;
+  else wcState.p2Score++;
+
+  const entry = {
+    playerNum,
+    playerName,
+    word,
+    ipa: info.ipa,
+    vi: info.vi,
+    time: new Date().toLocaleTimeString('vi-VN')
+  };
+  wcState.chain.unshift(entry);
+  spokenStats.unshift(entry);
+  if (spokenStats.length > 500) spokenStats.pop();
+  localStorage.setItem('wc_spoken_stats', JSON.stringify(spokenStats));
+
+  wcState.requiredLetter = word[word.length - 1];
+  speakText(word);
+
+  if (playerNum === 1 && wcState.p1Score % 5 === 0) {
+    addStars(5, 'COMBO 5 TỪ LIÊN TIẾP! 🔥', `Từ "${word}" (${info.vi}) +5 Sao!`);
+  } else {
+    playTone('win');
+  }
+
+  wcState.turn = wcState.turn === 1 ? 2 : 1;
+  updateTurnUI();
+  renderChainHistory();
+  startTurnTimer();
+
+  const nextName = wcState.turn === 1
+    ? document.getElementById('p1-display-name').textContent
+    : document.getElementById('p2-display-name').textContent;
+
+  msgEl.style.color = '#059669';
+  msgEl.textContent = `✅ "${word}" (${info.vi}) hợp lệ! Tới lượt ${nextName} nối chữ "${wcState.requiredLetter.toUpperCase()}".`;
+
+  if (wcState.turn === 2 && wcState.mode === 'ai' && wcState.active) {
+    setTimeout(aiPlayTurn, 1000);
+  }
+}
+
+function aiPlayTurn() {
+  if (!wcState.active || wcState.turn !== 2) return;
+  const req = wcState.requiredLetter;
+  const level = document.getElementById('wc-ai-level').value;
+  const allWords = Object.keys(DICT_DB).filter(w => !wcState.usedWords.has(w) && (!req || w[0] === req));
+
+  let candidates = allWords;
+  if (level === 'easy') {
+    const shortW = allWords.filter(w => w.length <= 5);
+    if (shortW.length) candidates = shortW;
+  } else if (level === 'hard') {
+    const longW = allWords.filter(w => w.length >= 6);
+    if (longW.length) candidates = longW;
+  }
+
+  if (candidates.length === 0) {
+    handleMistake('🤖 Robot AI bí từ rồi!');
+    return;
+  }
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  submitWordChain(pick);
+}
+
+function renderChainHistory() {
+  const box = document.getElementById('wc-history-list');
+  if (wcState.chain.length === 0) {
+    box.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">Chưa có từ nào trong chuỗi. Bắt đầu ngay nhé!</div>';
+    return;
+  }
+  box.innerHTML = wcState.chain.map((item, idx) => `
+    <div class="chain-item">
+      <div>
+        <span class="badge ${item.playerNum === 1 ? 'badge-blue' : 'badge-amber'}">${item.playerName}</span>
+        <strong style="font-size:1.15rem; margin-left:6px; color:var(--primary);">${item.word.toUpperCase()}</strong>
+        <span style="color:var(--text-muted); font-size:0.9rem;">${item.ipa}</span>
+        <div style="font-weight:700; color:#059669; margin-top:2px;">🇻🇳 Nghĩa: ${item.vi}</div>
+      </div>
+      <button class="btn btn-outline" style="padding:6px 12px;" onclick="speakText('${item.word}')">🔊</button>
+    </div>
+  `).join('');
+}
+
+function startWordChainVoice() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const msgEl = document.getElementById('wc-status-msg');
+  if (!SpeechRec) {
+    msgEl.style.color = '#D97706';
+    msgEl.textContent = 'Trình duyệt chưa hỗ trợ nhận diện giọng nói, bạn hãy gõ từ vào ô nhé!';
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'en-US';
+  msgEl.style.color = '#7B61FF';
+  msgEl.textContent = '🎤 Đang nghe... Hãy đọc to 1 từ tiếng Anh!';
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript.trim().split(/\s+/)[0];
+    document.getElementById('wc-word-input').value = spoken;
+    submitWordChain(spoken);
+  };
+  rec.onerror = () => {
+    msgEl.textContent = 'Không nghe rõ từ, hãy bấm Mic và nói lại nhé!';
+  };
+  rec.start();
+}
+
+/* ==================== STATS TABLE ==================== */
+function renderStatsTable() {
+  const filter = document.getElementById('stats-player-filter').value;
+  const list = filter === 'all' ? spokenStats : spokenStats.filter(x => String(x.playerNum) === filter);
+
+  document.getElementById('stat-total-words').textContent = spokenStats.length;
+  document.getElementById('stat-riddles-done').textContent = `${solvedRiddles.size.toLocaleString('vi-VN')} / 20.000`;
+  const longest = spokenStats.reduce((best, cur) => cur.word.length > best.length ? cur.word : best, '');
+  document.getElementById('stat-longest-word').textContent = longest ? `${longest.toUpperCase()} (${longest.length} chữ)` : '—';
+
+  const tbody = document.getElementById('stats-table-body');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có từ vựng nào được ghi nhận.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map((item, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><span class="badge ${item.playerNum === 1 ? 'badge-blue' : 'badge-amber'}">${item.playerName}</span></td>
+      <td><strong style="color:var(--primary);">${item.word}</strong></td>
+      <td style="font-family:monospace;">${item.ipa}</td>
+      <td style="font-weight:700; color:#059669;">${item.vi}</td>
+      <td><button class="btn btn-outline" style="padding:4px 10px;" onclick="speakText('${item.word}')">🔊</button></td>
+    </tr>
+  `).join('');
+}
+
+function clearWordStats() {
+  spokenStats = [];
+  localStorage.removeItem('wc_spoken_stats');
+  renderStatsTable();
+}
+
+/* ==================== LEARN: ALPHABET & 44 IPA ==================== */
+const ALPHABET_DATA = [
+  ['A','/eɪ/','Apple'],['B','/biː/','Ball'],['C','/siː/','Cat'],['D','/diː/','Dog'],['E','/iː/','Elephant'],
+  ['F','/ef/','Fish'],['G','/dʒiː/','Giraffe'],['H','/eɪtʃ/','House'],['I','/aɪ/','Ice'],['J','/dʒeɪ/','Juice'],
+  ['K','/keɪ/','Kite'],['L','/el/','Lion'],['M','/em/','Moon'],['N','/en/','Nest'],['O','/əʊ/','Orange'],
+  ['P','/piː/','Panda'],['Q','/kjuː/','Queen'],['R','/ɑːr/','Rabbit'],['S','/es/','Sun'],['T','/tiː/','Tiger'],
+  ['U','/juː/','Umbrella'],['V','/viː/','Violin'],['W','/ˈdʌb.əl.juː/','Whale'],['X','/eks/','Xylophone'],
+  ['Y','/waɪ/','Yellow'],['Z','/ziː/','Zebra']
+];
+
+const IPA_44_DATA = [
+  // 20 Vowels
+  ['/iː/','see (nhìn)','Nguyên âm dài'], ['/ɪ/','sit (ngồi)','Nguyên âm ngắn'], ['/ʊ/','good (tốt)','Nguyên âm ngắn'], ['/uː/','food (thức ăn)','Nguyên âm dài'],
+  ['/e/','bed (giường)','Nguyên âm ngắn'], ['/ə/','teacher (giáo viên)','Âm ơ ngắn'], ['/ɜː/','bird (con chim)','Âm ơ dài'], ['/ɔː/','door (cánh cửa)','Nguyên âm dài'],
+  ['/æ/','cat (con mèo)','Âm a bẹt'], ['/ʌ/','sun (mặt trời)','Nguyên âm ngắn'], ['/ɑː/','car (ô tô)','Nguyên âm dài'], ['/ɒ/','hot (nóng)','Nguyên âm ngắn'],
+  ['/ɪə/','ear (cái tai)','Nguyên âm đôi'], ['/eɪ/','day (ngày)','Nguyên âm đôi'], ['/ʊə/','tour (chuyến đi)','Nguyên âm đôi'], ['/ɔɪ/','boy (cậu bé)','Nguyên âm đôi'],
+  ['/əʊ/','go (đi)','Nguyên âm đôi'], ['/eə/','hair (mái tóc)','Nguyên âm đôi'], ['/aɪ/','my (của tôi)','Nguyên âm đôi'], ['/aʊ/','cow (con bò)','Nguyên âm đôi'],
+  // 24 Consonants
+  ['/p/','pen (bút mực)','Phụ âm vô thanh'], ['/b/','book (sách)','Phụ âm hữu thanh'], ['/t/','tea (trà)','Phụ âm vô thanh'], ['/d/','dog (chó)','Phụ âm hữu thanh'],
+  ['/tʃ/','chair (ghế)','Phụ âm vô thanh'], ['/dʒ/','jump (nhảy)','Phụ âm hữu thanh'], ['/k/','kite (diều)','Phụ âm vô thanh'], ['/ɡ/','green (xanh)','Phụ âm hữu thanh'],
+  ['/f/','fish (cá)','Phụ âm vô thanh'], ['/v/','van (xe tải)','Phụ âm hữu thanh'], ['/θ/','think (nghĩ)','Phụ âm vô thanh'], ['/ð/','mother (mẹ)','Phụ âm hữu thanh'],
+  ['/s/','sun (mặt trời)','Phụ âm vô thanh'], ['/z/','zoo (sở thú)','Phụ âm hữu thanh'], ['/ʃ/','ship (tàu)','Phụ âm vô thanh'], ['/ʒ/','vision (tầm nhìn)','Phụ âm hữu thanh'],
+  ['/m/','moon (trăng)','Âm mũi'], ['/n/','nose (mũi)','Âm mũi'], ['/ŋ/','sing (hát)','Âm mũi'], ['/h/','hat (mũ)','Phụ âm'],
+  ['/l/','lion (sư tử)','Phụ âm'], ['/r/','red (đỏ)','Phụ âm'], ['/w/','water (nước)','Bán nguyên âm'], ['/j/','yellow (vàng)','Bán nguyên âm']
+];
+
+function initAlphabetAndIPA() {
+  const aGrid = document.getElementById('alphabet-grid');
+  aGrid.innerHTML = ALPHABET_DATA.map(([letter, ipa, word]) => `
+    <div class="alpha-card" onclick="speakText('${letter}. ${word}')">
+      <div class="alpha-big">${letter} ${letter.toLowerCase()}</div>
+      <div style="font-family:monospace; color:var(--purple); font-weight:700;">${ipa}</div>
+      <div style="font-weight:800; margin-top:4px;">${word} 🔊</div>
+    </div>
+  `).join('');
+
+  const iGrid = document.getElementById('ipa-grid');
+  iGrid.innerHTML = IPA_44_DATA.map(([sym, ex, type]) => {
+    const cleanWord = ex.split(' ')[0];
+    return `
+      <div class="ipa-card" onclick="speakText('${cleanWord}')">
+        <div style="font-size:1.5rem; font-weight:900; color:var(--blue);">${sym}</div>
+        <div style="font-weight:800; margin:4px 0;">${ex}</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">${type} 🔊</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ==================== LEARN: 12 TENSES & SENTENCE STRUCTURES ==================== */
+const TENSES_12 = [
+  {
+    id: 0, name: '1. Hiện tại đơn (Present Simple)',
+    pos: 'S + V(s/es) + O', neg: 'S + do/does + not + V', ques: 'Do/Does + S + V?',
+    sign: 'every day, always, usually, often, sometimes',
+    exEn: 'She reads English books every evening.', exVi: 'Cô ấy đọc sách tiếng Anh mỗi tối.'
+  },
+  {
+    id: 1, name: '2. Hiện tại tiếp diễn (Present Continuous)',
+    pos: 'S + am/is/are + V-ing', neg: 'S + am/is/are + not + V-ing', ques: 'Am/Is/Are + S + V-ing?',
+    sign: 'now, right now, at the moment, Look!, Listen!',
+    exEn: 'The children are playing word games now.', exVi: 'Các bạn nhỏ đang chơi trò nối từ ngay bây giờ.'
+  },
+  {
+    id: 2, name: '3. Hiện tại hoàn thành (Present Perfect)',
+    pos: 'S + have/has + V3/ed', neg: 'S + have/has + not + V3/ed', ques: 'Have/Has + S + V3/ed?',
+    sign: 'already, just, yet, ever, never, since, for',
+    exEn: 'We have learned fifty new words today.', exVi: 'Hôm nay chúng tôi đã học được 50 từ mới.'
+  },
+  {
+    id: 3, name: '4. Hiện tại hoàn thành tiếp diễn (Present Perfect Continuous)',
+    pos: 'S + have/has + been + V-ing', neg: 'S + have/has + not + been + V-ing', ques: 'Have/Has + S + been + V-ing?',
+    sign: 'for, since, all day, all morning',
+    exEn: 'He has been studying English for two hours.', exVi: 'Cậu ấy đã học tiếng Anh liên tục suốt 2 tiếng rồi.'
+  },
+  {
+    id: 4, name: '5. Quá khứ đơn (Past Simple)',
+    pos: 'S + V2/ed', neg: 'S + did + not + V', ques: 'Did + S + V?',
+    sign: 'yesterday, last night/week, ago, in 2020',
+    exEn: 'They visited the zoo yesterday.', exVi: 'Họ đã đi thăm sở thú ngày hôm qua.'
+  },
+  {
+    id: 5, name: '6. Quá khứ tiếp diễn (Past Continuous)',
+    pos: 'S + was/were + V-ing', neg: 'S + was/were + not + V-ing', ques: 'Was/Were + S + V-ing?',
+    sign: 'at 8 PM yesterday, while, when',
+    exEn: 'I was drawing a lion when you called.', exVi: 'Tôi đang vẽ một chú sư tử thì bạn gọi đến.'
+  },
+  {
+    id: 6, name: '7. Quá khứ hoàn thành (Past Perfect)',
+    pos: 'S + had + V3/ed', neg: 'S + had + not + V3/ed', ques: 'Had + S + V3/ed?',
+    sign: 'before, after, by the time',
+    exEn: 'She had finished her homework before dinner.', exVi: 'Cô ấy đã làm xong bài tập trước bữa tối.'
+  },
+  {
+    id: 7, name: '8. Quá khứ hoàn thành tiếp diễn (Past Perfect Continuous)',
+    pos: 'S + had + been + V-ing', neg: 'S + had + not + been + V-ing', ques: 'Had + S + been + V-ing?',
+    sign: 'for, since, before (một hành động quá khứ)',
+    exEn: 'They had been running for 30 minutes before it rained.', exVi: 'Họ đã chạy suốt 30 phút trước khi trời đổ mưa.'
+  },
+  {
+    id: 8, name: '9. Tương lai đơn (Future Simple)',
+    pos: 'S + will + V', neg: 'S + will + not + V', ques: 'Will + S + V?',
+    sign: 'tomorrow, next week, soon, I think, promise',
+    exEn: 'We will win the game tomorrow.', exVi: 'Ngày mai chúng ta sẽ chiến thắng trò chơi.'
+  },
+  {
+    id: 9, name: '10. Tương lai gần (Near Future - Be going to)',
+    pos: 'S + am/is/are + going to + V', neg: 'S + am/is/are + not + going to + V', ques: 'Am/Is/Are + S + going to + V?',
+    sign: 'tonight, this weekend (có kế hoạch/dấu hiệu)',
+    exEn: 'Look at the dark clouds! It is going to rain.', exVi: 'Nhìn mây đen kìa! Trời sắp mưa rồi.'
+  },
+  {
+    id: 10, name: '11. Tương lai tiếp diễn (Future Continuous)',
+    pos: 'S + will + be + V-ing', neg: 'S + will + not + be + V-ing', ques: 'Will + S + be + V-ing?',
+    sign: 'at this time tomorrow, at 9 AM next Sunday',
+    exEn: 'At 8 PM tonight, we will be watching cartoons.', exVi: 'Vào 8 giờ tối nay, chúng tôi sẽ đang xem hoạt hình.'
+  },
+  {
+    id: 11, name: '12. Tương lai hoàn thành (Future Perfect)',
+    pos: 'S + will + have + V3/ed', neg: 'S + will + not + have + V3/ed', ques: 'Will + S + have + V3/ed?',
+    sign: 'by next month, by the end of, before + mốc tương lai',
+    exEn: 'By next year, I will have learned 1,000 English words.', exVi: 'Trước năm sau, tôi sẽ học xong 1.000 từ tiếng Anh.'
+  }
+];
+
+const SENTENCE_STRUCTURES = [
+  { title: 'Câu Điều Kiện Loại 1 (Có thật ở hiện tại/tương lai)', form: 'If + S + V(hiện tại đơn), S + will + V', ex: 'If you study hard, you will get high scores.' },
+  { title: 'Câu Bị Động (Passive Voice)', form: 'S + be + V3/ed + (by O)', ex: 'English is spoken all over the world.' },
+  { title: 'So Sánh Hơn (Comparative)', form: 'S1 + be + adj-er / more adj + than + S2', ex: 'An elephant is bigger than a rabbit.' },
+  { title: 'So Sánh Nhất (Superlative)', form: 'S + be + the + adj-est / most adj', ex: 'The lion is the strongest animal here.' },
+  { title: 'Câu Đề Nghị / Rủ Rê (Suggestions)', form: "Let's + V / Why don't we + V? / How about + V-ing?", ex: "Let's play the picture quiz together!" },
+  { title: 'Câu Cảm Thán (Exclamations)', form: 'What + (a/an) + adj + N! / How + adj + S + be!', ex: 'What a clever student you are!' }
+];
+
+function initTensesAndStructures() {
+  document.getElementById('tenses-grid').innerHTML = TENSES_12.map(t => `
+    <div class="tense-card">
+      <h3 style="color:var(--primary); margin-bottom:8px;">${t.name}</h3>
+      <div class="formula-pill"><strong>(+)</strong> ${t.pos}</div>
+      <div class="formula-pill"><strong>(-)</strong> ${t.neg}</div>
+      <div class="formula-pill"><strong>(?)</strong> ${t.ques}</div>
+      <div style="font-size:0.88rem; margin:8px 0; color:var(--purple); font-weight:700;">🔑 Dấu hiệu: ${t.sign}</div>
+      <div style="background:var(--bg-card); padding:10px; border-radius:12px; margin-top:8px;">
+        <div style="font-weight:800;">"${t.exEn}" <button class="btn btn-outline" style="padding:2px 8px;" onclick="speakText('${t.exEn}')">🔊</button></div>
+        <div style="color:var(--text-muted); font-size:0.9rem;">${t.exVi}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('structures-grid').innerHTML = SENTENCE_STRUCTURES.map(s => `
+    <div class="tense-card">
+      <h3 style="color:var(--blue); margin-bottom:8px;">${s.title}</h3>
+      <div class="formula-pill">${s.form}</div>
+      <div style="margin-top:8px; font-weight:800;">Ví dụ: "${s.ex}" <button class="btn btn-outline" style="padding:2px 8px;" onclick="speakText('${s.ex.replace(/'/g, "\\'")}')">🔊</button></div>
+    </div>
+  `).join('');
+}
+
+/* ==================== 1,200 PRACTICE EXERCISES (100 PER TENSE) ==================== */
+const SUBJECTS_POOL = [
+  { s: 'She', sing: true }, { s: 'He', sing: true }, { s: 'Tom', sing: true }, { s: 'My sister', sing: true }, { s: 'The cat', sing: true },
+  { s: 'They', sing: false }, { s: 'We', sing: false }, { s: 'I', sing: false }, { s: 'The students', sing: false }, { s: 'You', sing: false }
+];
+
+const VERBS_POOL = [
+  { base: 'play', s3: 'plays', ing: 'playing', v2: 'played', v3: 'played', obj: 'football in the park' },
+  { base: 'read', s3: 'reads', ing: 'reading', v2: 'read', v3: 'read', obj: 'English storybooks' },
+  { base: 'write', s3: 'writes', ing: 'writing', v2: 'wrote', v3: 'written', obj: 'new vocabulary words' },
+  { base: 'watch', s3: 'watches', ing: 'watching', v2: 'watched', v3: 'watched', obj: 'cartoons on TV' },
+  { base: 'eat', s3: 'eats', ing: 'eating', v2: 'ate', v3: 'eaten', obj: 'sweet red apples' },
+  { base: 'drink', s3: 'drinks', ing: 'drinking', v2: 'drank', v3: 'drunk', obj: 'fresh orange juice' },
+  { base: 'visit', s3: 'visits', ing: 'visiting', v2: 'visited', v3: 'visited', obj: 'the big zoo' },
+  { base: 'clean', s3: 'cleans', ing: 'cleaning', v2: 'cleaned', v3: 'cleaned', obj: 'the classroom' },
+  { base: 'study', s3: 'studies', ing: 'studying', v2: 'studied', v3: 'studied', obj: 'English grammar' },
+  { base: 'sing', s3: 'sings', ing: 'singing', v2: 'sang', v3: 'sung', obj: 'happy songs' }
+];
+
+function generate100QuestionsForTense(tenseIdx) {
+  const questions = [];
+  for (let i = 0; i < 100; i++) {
+    const subj = SUBJECTS_POOL[i % 10];
+    const verb = VERBS_POOL[Math.floor(i / 10) % 10];
+    const formType = i % 3; // 0: (+), 1: (-), 2: (?)
+    let prompt = '', correct = '', distractors = [], fullSentence = '', explain = '', typeLabel = '';
+
+    if (tenseIdx === 0) { // Present Simple
+      if (formType === 0) {
+        typeLabel = 'Khẳng định (+)';
+        prompt = `${subj.s} ______ ${verb.obj} every day.`;
+        correct = subj.sing ? verb.s3 : verb.base;
+        distractors = [subj.sing ? verb.base : verb.s3, verb.ing, `will ${verb.base}`];
+        fullSentence = `${subj.s} ${correct} ${verb.obj} every day.`;
+        explain = `Dấu hiệu "every day" -> Hiện tại đơn. Chủ ngữ "${subj.s}" chia động từ là "${correct}".`;
+      } else if (formType === 1) {
+        typeLabel = 'Phủ định (-)';
+        prompt = `${subj.s} ______ ${verb.base} ${verb.obj} on Sundays.`;
+        correct = subj.sing ? `doesn't` : `don't`;
+        distractors = [subj.sing ? `don't` : `doesn't`, `didn't`, `isn't`];
+        fullSentence = `${subj.s} ${correct} ${verb.base} ${verb.obj} on Sundays.`;
+        explain = `Phủ định thì Hiện tại đơn với chủ ngữ "${subj.s}" dùng trợ động từ "${correct}" + V nguyên mẫu.`;
+      } else {
+        typeLabel = 'Nghi vấn (?)';
+        prompt = `______ ${subj.s.toLowerCase()} often ${verb.base} ${verb.obj}?`;
+        correct = subj.sing ? 'Does' : 'Do';
+        distractors = [subj.sing ? 'Do' : 'Does', 'Did', 'Is'];
+        fullSentence = `${correct} ${subj.s.toLowerCase()} often ${verb.base} ${verb.obj}?`;
+        explain = `Câu hỏi thì Hiện tại đơn với "${subj.s}" đảo "${correct}" lên đầu câu.`;
+      }
+    } else if (tenseIdx === 1) { // Present Continuous
+      const be = subj.s === 'I' ? 'am' : (subj.sing ? 'is' : 'are');
+      typeLabel = formType === 0 ? 'Khẳng định (+)' : (formType === 1 ? 'Phủ định (-)' : 'Nghi vấn (?)');
+      if (formType === 0) {
+        prompt = `Look! ${subj.s} ______ ${verb.obj} right now.`;
+        correct = `${be} ${verb.ing}`;
+        distractors = [verb.base, verb.v2, `will ${verb.base}`];
+        fullSentence = `Look! ${subj.s} ${correct} right now.`;
+      } else if (formType === 1) {
+        prompt = `${subj.s} ______ ${verb.obj} at the moment.`;
+        correct = `${be} not ${verb.ing}`;
+        distractors = [`don't ${verb.base}`, `didn't ${verb.base}`, `won't ${verb.base}`];
+        fullSentence = `${subj.s} ${correct} at the moment.`;
+      } else {
+        const capBe = be[0].toUpperCase() + be.slice(1);
+        prompt = `______ ${subj.s.toLowerCase()} ${verb.ing} ${verb.obj} now?`;
+        correct = capBe;
+        distractors = ['Do', 'Does', 'Did'];
+        fullSentence = `${capBe} ${subj.s.toLowerCase()} ${verb.ing} ${verb.obj} now?`;
+      }
+      explain = `Dấu hiệu "Look! / right now / at the moment" -> Hiện tại tiếp diễn (am/is/are + V-ing).`;
+    } else if (tenseIdx === 2) { // Present Perfect
+      const aux = subj.sing ? 'has' : 'have';
+      typeLabel = formType === 0 ? 'Khẳng định (+)' : (formType === 1 ? 'Phủ định (-)' : 'Nghi vấn (?)');
+      if (formType === 0) {
+        prompt = `${subj.s} ______ already ${verb.v3} ${verb.obj}.`;
+        correct = aux;
+        distractors = [subj.sing ? 'have' : 'has', 'did', 'was'];
+        fullSentence = `${subj.s} ${aux} already ${verb.v3} ${verb.obj}.`;
+      } else if (formType === 1) {
+        prompt = `${subj.s} ______ ${verb.v3} ${verb.obj} yet.`;
+        correct = `${aux}n't`;
+        distractors = [`didn't`, `don't`, `won't`];
+        fullSentence = `${subj.s} ${correct} ${verb.v3} ${verb.obj} yet.`;
+      } else {
+        const capAux = aux[0].toUpperCase() + aux.slice(1);
+        prompt = `______ ${subj.s.toLowerCase()} ever ${verb.v3} ${verb.obj}?`;
+        correct = capAux;
+        distractors = ['Did', 'Do', 'Will'];
+        fullSentence = `${capAux} ${subj.s.toLowerCase()} ever ${verb.v3} ${verb.obj}?`;
+      }
+      explain = `Dấu hiệu "already / yet / ever" -> Hiện tại hoàn thành (have/has + V3/ed).`;
+    } else if (tenseIdx === 3) { // Present Perfect Continuous
+      const aux = subj.sing ? 'has' : 'have';
+      typeLabel = 'Thì HTHT Tiếp Diễn';
+      prompt = `${subj.s} ______ ${verb.obj} for two hours.`;
+      correct = `${aux} been ${verb.ing}`;
+      distractors = [`${aux} ${verb.base}`, `is ${verb.ing}`, `was ${verb.ing}`];
+      fullSentence = `${subj.s} ${correct} for two hours.`;
+      explain = `Nhấn mạnh tính liên tục "for two hours" -> Hiện tại hoàn thành tiếp diễn (have/has been + V-ing).`;
+    } else if (tenseIdx === 4) { // Past Simple
+      typeLabel = formType === 0 ? 'Khẳng định (+)' : (formType === 1 ? 'Phủ định (-)' : 'Nghi vấn (?)');
+      if (formType === 0) {
+        prompt = `${subj.s} ______ ${verb.obj} yesterday.`;
+        correct = verb.v2;
+        distractors = [verb.s3, verb.ing, `will ${verb.base}`];
+        fullSentence = `${subj.s} ${verb.v2} ${verb.obj} yesterday.`;
+      } else if (formType === 1) {
+        prompt = `${subj.s} ______ ${verb.base} ${verb.obj} last night.`;
+        correct = `didn't`;
+        distractors = [`doesn't`, `don't`, `hasn't`];
+        fullSentence = `${subj.s} didn't ${verb.base} ${verb.obj} last night.`;
+      } else {
+        prompt = `______ ${subj.s.toLowerCase()} ${verb.base} ${verb.obj} two days ago?`;
+        correct = 'Did';
+        distractors = ['Do', 'Does', 'Have'];
+        fullSentence = `Did ${subj.s.toLowerCase()} ${verb.base} ${verb.obj} two days ago?`;
+      }
+      explain = `Dấu hiệu "yesterday / last night / ago" -> Quá khứ đơn (V2/ed hoặc trợ động từ did).`;
+    } else if (tenseIdx === 5) { // Past Continuous
+      const wasWere = (subj.sing || subj.s === 'I') ? 'was' : 'were';
+      typeLabel = 'Thì Quá Khứ Tiếp Diễn';
+      prompt = `At 8 PM yesterday, ${subj.s.toLowerCase()} ______ ${verb.obj}.`;
+      correct = `${wasWere} ${verb.ing}`;
+      distractors = [verb.v2, `is ${verb.ing}`, `will be ${verb.ing}`];
+      fullSentence = `At 8 PM yesterday, ${subj.s.toLowerCase()} ${correct} ${verb.obj}.`;
+      explain = `Thời điểm xác định trong quá khứ "At 8 PM yesterday" -> Quá khứ tiếp diễn (was/were + V-ing).`;
+    } else if (tenseIdx === 6) { // Past Perfect
+      typeLabel = 'Thì Quá Khứ Hoàn Thành';
+      prompt = `${subj.s} ______ ${verb.obj} before Mom came home.`;
+      correct = `had ${verb.v3}`;
+      distractors = [`has ${verb.v3}`, verb.v2, `will have ${verb.v3}`];
+      fullSentence = `${subj.s} ${correct} ${verb.obj} before Mom came home.`;
+      explain = `Hành động xảy ra trước một hành động quá khứ khác ("before Mom came home") -> Quá khứ hoàn thành (had + V3/ed).`;
+    } else if (tenseIdx === 7) { // Past Perfect Continuous
+      typeLabel = 'Thì QKHT Tiếp Diễn';
+      prompt = `${subj.s} ______ ${verb.obj} for an hour before dinner.`;
+      correct = `had been ${verb.ing}`;
+      distractors = [`have been ${verb.ing}`, `was ${verb.ing}`, `had ${verb.base}`];
+      fullSentence = `${subj.s} ${correct} ${verb.obj} for an hour before dinner.`;
+      explain = `Hành động kéo dài liên tục trước một mốc quá khứ -> Quá khứ hoàn thành tiếp diễn (had been + V-ing).`;
+    } else if (tenseIdx === 8) { // Future Simple
+      typeLabel = formType === 1 ? 'Phủ định (-)' : 'Khẳng định / Nghi vấn';
+      if (formType === 1) {
+        prompt = `${subj.s} ______ ${verb.base} ${verb.obj} tomorrow.`;
+        correct = `won't`;
+        distractors = [`didn't`, `doesn't`, `isn't`];
+        fullSentence = `${subj.s} won't ${verb.base} ${verb.obj} tomorrow.`;
+      } else {
+        prompt = `I think ${subj.s.toLowerCase()} ______ ${verb.obj} tomorrow.`;
+        correct = `will ${verb.base}`;
+        distractors = [verb.v2, verb.s3, `was ${verb.ing}`];
+        fullSentence = `I think ${subj.s.toLowerCase()} ${correct} ${verb.obj} tomorrow.`;
+      }
+      explain = `Dấu hiệu "tomorrow / I think" -> Tương lai đơn (will + V nguyên mẫu).`;
+    } else if (tenseIdx === 9) { // Near Future
+      const be = subj.s === 'I' ? 'am' : (subj.sing ? 'is' : 'are');
+      typeLabel = 'Tương Lai Gần (Be going to)';
+      prompt = `${subj.s} ______ ${verb.obj} this weekend as planned.`;
+      correct = `${be} going to ${verb.base}`;
+      distractors = [verb.v2, `had ${verb.v3}`, `was ${verb.ing}`];
+      fullSentence = `${subj.s} ${correct} ${verb.obj} this weekend as planned.`;
+      explain = `Kế hoạch dự định trước ("as planned / this weekend") -> Tương lai gần (am/is/are + going to + V).`;
+    } else if (tenseIdx === 10) { // Future Continuous
+      typeLabel = 'Thì Tương Lai Tiếp Diễn';
+      prompt = `At this time tomorrow, ${subj.s.toLowerCase()} ______ ${verb.obj}.`;
+      correct = `will be ${verb.ing}`;
+      distractors = [`will ${verb.base}`, `was ${verb.ing}`, `has ${verb.v3}`];
+      fullSentence = `At this time tomorrow, ${subj.s.toLowerCase()} ${correct} ${verb.obj}.`;
+      explain = `Dấu hiệu "At this time tomorrow" -> Tương lai tiếp diễn (will be + V-ing).`;
+    } else { // Future Perfect
+      typeLabel = 'Thì Tương Lai Hoàn Thành';
+      prompt = `By next month, ${subj.s.toLowerCase()} ______ ${verb.obj}.`;
+      correct = `will have ${verb.v3}`;
+      distractors = [`will ${verb.base}`, `had ${verb.v3}`, `is ${verb.ing}`];
+      fullSentence = `By next month, ${subj.s.toLowerCase()} ${correct} ${verb.obj}.`;
+      explain = `Dấu hiệu "By next month" (trước một mốc tương lai) -> Tương lai hoàn thành (will have + V3/ed).`;
+    }
+
+    const opts = [correct, ...distractors];
+    const rot = i % 4;
+    for (let r = 0; r < rot; r++) opts.push(opts.shift());
+
+    questions.push({
+      num: i + 1,
+      typeLabel,
+      prompt,
+      correct,
+      opts,
+      fullSentence,
+      explain
+    });
+  }
+  return questions;
+}
+
+const ALL_TENSE_EXERCISES = TENSES_12.map((_, idx) => generate100QuestionsForTense(idx));
+let currentExTense = 0;
+let currentExIdx = 0;
+let solvedExercises = JSON.parse(localStorage.getItem('wc_solved_exercises') || '{}');
+
+function initExercisesUI() {
+  const sel = document.getElementById('ex-tense-select');
+  sel.innerHTML = TENSES_12.map((t, idx) => `<option value="${idx}">${t.name} (100 câu)</option>`).join('');
+  renderExerciseNav();
+  renderExerciseQuestion();
+}
+
+function selectExerciseTense() {
+  currentExTense = parseInt(document.getElementById('ex-tense-select').value, 10);
+  currentExIdx = 0;
+  renderExerciseNav();
+  renderExerciseQuestion();
+}
+
+function renderExerciseNav() {
+  const nav = document.getElementById('ex-question-nav');
+  const solvedSet = new Set(solvedExercises[currentExTense] || []);
+  document.getElementById('ex-correct-count').textContent = solvedSet.size;
+
+  nav.innerHTML = Array.from({ length: 100 }, (_, idx) => {
+    const isCur = idx === currentExIdx;
+    const isDone = solvedSet.has(idx);
+    const bg = isCur ? '#3B82F6' : (isDone ? '#10B981' : '#FFFFFF');
+    const col = (isCur || isDone) ? '#FFFFFF' : '#1E293B';
+    return `<button onclick="jumpToExercise(${idx})" style="width:36px; height:32px; border-radius:8px; border:1px solid #CBD5E1; background:${bg}; color:${col}; font-weight:800; cursor:pointer;">${idx + 1}</button>`;
+  }).join('');
+}
+
+function renderExerciseQuestion() {
+  const q = ALL_TENSE_EXERCISES[currentExTense][currentExIdx];
+  document.getElementById('ex-q-badge').textContent = `Câu ${q.num} / 100`;
+  document.getElementById('ex-q-type').textContent = `Dạng: ${q.typeLabel}`;
+  document.getElementById('ex-q-text').textContent = q.prompt;
+  document.getElementById('ex-q-hint').textContent = `Thì đang luyện: ${TENSES_12[currentExTense].name}`;
+  document.getElementById('ex-explanation-box').style.display = 'none';
+
+  const box = document.getElementById('ex-options-box');
+  box.innerHTML = '';
+  q.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-card';
+    btn.textContent = opt;
+    btn.onclick = () => checkExerciseAnswer(opt, btn);
+    box.appendChild(btn);
+  });
+}
+
+function checkExerciseAnswer(selected, btnEl) {
+  const q = ALL_TENSE_EXERCISES[currentExTense][currentExIdx];
+  const expBox = document.getElementById('ex-explanation-box');
+  expBox.style.display = 'block';
+
+  if (selected === q.correct) {
+    btnEl.classList.add('correct');
+    expBox.style.background = '#ECFDF5';
+    expBox.style.borderColor = '#10B981';
+    expBox.style.color = '#065F46';
+    expBox.innerHTML = `✅ Chính xác! Câu hoàn chỉnh: <em>"${q.fullSentence}"</em><br/>💡 Giải thích: ${q.explain}`;
+    speakText(q.fullSentence);
+
+    const arr = new Set(solvedExercises[currentExTense] || []);
+    if (!arr.has(currentExIdx)) {
+      arr.add(currentExIdx);
+      solvedExercises[currentExTense] = [...arr];
+      localStorage.setItem('wc_solved_exercises', JSON.stringify(solvedExercises));
+      renderExerciseNav();
+      addStars(2, 'CHÍNH XÁC! ✍️', `Hoàn thành câu ${q.num}/100 (+2 Sao)`);
+    } else {
+      playTone('win');
+    }
+  } else {
+    btnEl.classList.add('wrong');
+    playTone('wrong');
+    expBox.style.background = '#FEF2F2';
+    expBox.style.borderColor = '#EF4444';
+    expBox.style.color = '#991B1B';
+    expBox.innerHTML = `❌ Chưa đúng! Đáp án đúng là <strong>"${q.correct}"</strong>.<br/>💡 Giải thích: ${q.explain}`;
+  }
+}
+
+function jumpToExercise(idx) {
+  currentExIdx = idx;
+  renderExerciseNav();
+  renderExerciseQuestion();
+}
+
+function nextExercise() {
+  currentExIdx = (currentExIdx + 1) % 100;
+  renderExerciseNav();
+  renderExerciseQuestion();
+}
+
+function prevExercise() {
+  currentExIdx = (currentExIdx - 1 + 100) % 100;
+  renderExerciseNav();
+  renderExerciseQuestion();
+}
+
+function speakExerciseSentence() {
+  const q = ALL_TENSE_EXERCISES[currentExTense][currentExIdx];
+  speakText(q.fullSentence);
+}
+
+/* ==================== BOOTSTRAP ==================== */
+renderRiddle();
+initAlphabetAndIPA();
+initTensesAndStructures();
+initExercisesUI();
+startNewWordChain();
+</script>
+</body>
+</html>
+index.html
