@@ -670,6 +670,107 @@
   .badge-blue { background: #DBEAFE; color: #1E40AF; }
   .badge-green { background: #D1FAE5; color: #065F46; }
   .badge-amber { background: #FEF3C7; color: #92400E; }
+
+  /* Multi-user Auth, Admin Control & Per-game Leaderboards */
+  .user-chip {
+    background: rgba(255, 255, 255, 0.94);
+    color: #1E293B;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: calc(0.88rem * var(--font-scale));
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 10050;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-card {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-radius: 24px;
+    border: 3px solid var(--border);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+  }
+  .modal-card.wide {
+    max-width: 860px;
+  }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--bg-soft);
+    padding: 6px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .auth-tab-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: calc(0.95rem * var(--font-scale));
+  }
+  .auth-tab-btn.active {
+    background: var(--blue);
+    color: #fff;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .form-field label {
+    font-weight: 800;
+    font-size: calc(0.92rem * var(--font-scale));
+  }
+  .leaderboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 900px) {
+    .leaderboard-grid { grid-template-columns: 1fr; }
+  }
+  .rank-1 { background: #FEF3C7; color: #92400E; }
+  .rank-2 { background: #E2E8F0; color: #1E293B; }
+  .rank-3 { background: #FFEDD5; color: #9A3412; }
+  .rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.88rem;
+  }
+
 </style>
 </head>
 <body>
@@ -691,6 +792,9 @@
       </div>
     </div>
     <div class="header-controls">
+      <div id="user-session-chip" class="user-chip">👤 <span id="header-username">Khách</span></div>
+      <button id="btn-auth-modal" class="pill-btn" onclick="openAuthModal('login')">🔐 Đăng Nhập / Đăng Ký</button>
+      <button id="btn-admin-modal" class="pill-btn" onclick="openAdminModal()">🛡️ Quản Trị Người Dùng</button>
       <button id="btn-tv" class="pill-btn" onclick="toggleTVMode()">📺 Chế Độ Tivi</button>
       <button id="btn-eye" class="pill-btn" onclick="toggleEyeCare()">🌿 Dịu Mắt</button>
       <button id="btn-sound" class="pill-btn active" onclick="toggleSound()">🔊 Âm Thanh: BẬT</button>
@@ -902,7 +1006,7 @@
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:20px;">
         <div style="background:var(--bg-soft); padding:16px; border-radius:16px; border:2px solid var(--border);">
           <div style="color:var(--text-muted); font-weight:700;">Tổng số từ đã nói</div>
           <div style="font-size:1.8rem; font-weight:900; color:var(--primary);" id="stat-total-words">0</div>
@@ -914,6 +1018,46 @@
         <div style="background:var(--bg-soft); padding:16px; border-radius:16px; border:2px solid var(--border);">
           <div style="color:var(--text-muted); font-weight:700;">Câu đố hình ảnh đã giải</div>
           <div style="font-size:1.8rem; font-weight:900; color:var(--green);" id="stat-riddles-done">0 / 20.000</div>
+        </div>
+        <div style="background:var(--bg-soft); padding:16px; border-radius:16px; border:2px solid var(--border);">
+          <div style="color:var(--text-muted); font-weight:700;">Tài khoản đã đăng ký</div>
+          <div style="font-size:1.8rem; font-weight:900; color:var(--blue);" id="stat-registered-users">0</div>
+        </div>
+      </div>
+
+      <div class="leaderboard-grid">
+        <div style="background:var(--bg-soft); padding:16px; border-radius:18px; border:2px solid var(--border);">
+          <h3 style="margin-bottom:10px; color:var(--primary);">🏆 Bảng Xếp Hạng — Đố Vui Hình Ảnh</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Người Chơi</th>
+                  <th>Điểm Sao</th>
+                  <th>Câu Đã Giải</th>
+                </tr>
+              </thead>
+              <tbody id="riddle-leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-soft); padding:16px; border-radius:18px; border:2px solid var(--border);">
+          <h3 style="margin-bottom:10px; color:var(--blue);">🥇 Bảng Xếp Hạng — Nối Từ Tiếng Anh</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Người Chơi</th>
+                  <th>Điểm Nối Từ</th>
+                  <th>Từ Đã Nói</th>
+                </tr>
+              </thead>
+              <tbody id="wordchain-leaderboard-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1882,6 +2026,7 @@ function checkRiddleAnswer(selected, btnEl) {
       solvedRiddles.add(r.id);
       localStorage.setItem('wc_solved_riddles', JSON.stringify([...solvedRiddles]));
       document.getElementById('riddle-solved-count').textContent = solvedRiddles.size.toLocaleString('vi-VN');
+      syncUserScoresToAccount(10, 1, 0, 0);
       addStars(10, 'BÉ GIỎI QUÁ! 🌟', `Đúng câu #${r.catLocalNum}: ${r.word} (${r.vi}) +10 Sao!`);
     } else {
       triggerCelebration('CHÍNH XÁC! 🎉', `${r.word} — ${r.vi}`);
@@ -2149,8 +2294,12 @@ async function submitWordChain(forcedWord) {
     ? document.getElementById('p1-display-name').textContent
     : document.getElementById('p2-display-name').textContent;
 
-  if (playerNum === 1) wcState.p1Score++;
-  else wcState.p2Score++;
+  if (playerNum === 1) {
+    wcState.p1Score++;
+    syncUserScoresToAccount(0, 0, 10, 1);
+  } else {
+    wcState.p2Score++;
+  }
 
   const entry = {
     playerNum,
@@ -2752,13 +2901,484 @@ function speakExerciseSentence() {
   speakText(q.fullSentence);
 }
 
+
+/* ==================== MULTI-USER AUTH, ADMIN CONTROL & PER-GAME RANKINGS ==================== */
+const USERS_STORAGE_KEY = 'wc_registered_users_v1';
+const CURRENT_USER_KEY = 'wc_current_username_v1';
+const ADMIN_PIN_KEY = 'wc_admin_pin_v1';
+
+if (!localStorage.getItem(ADMIN_PIN_KEY)) {
+  localStorage.setItem(ADMIN_PIN_KEY, '1234');
+}
+
+function hashPassword(pwd) {
+  let h = 2166136261;
+  for (let i = 0; i < pwd.length; i++) {
+    h ^= pwd.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'h_' + (h >>> 0).toString(16);
+}
+
+function getRegisteredUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveRegisteredUsers(list) {
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(list));
+}
+
+function getCurrentUsername() {
+  return localStorage.getItem(CURRENT_USER_KEY) || '';
+}
+
+function findCurrentUserRecord() {
+  const uname = getCurrentUsername();
+  if (!uname) return null;
+  return getRegisteredUsers().find(u => u.username.toLowerCase() === uname.toLowerCase()) || null;
+}
+
+function syncUserScoresToAccount(riddlePtsDelta = 0, riddleSolvedCountDelta = 0, wordChainPtsDelta = 0, wordChainWordsDelta = 0) {
+  const uname = getCurrentUsername();
+  if (!uname) return;
+  const users = getRegisteredUsers();
+  const idx = users.findIndex(u => u.username.toLowerCase() === uname.toLowerCase());
+  if (idx === -1) return;
+  users[idx].riddleScore = Math.max(0, (users[idx].riddleScore || 0) + riddlePtsDelta);
+  users[idx].riddleSolved = Math.max(0, (users[idx].riddleSolved || 0) + riddleSolvedCountDelta);
+  users[idx].wordChainScore = Math.max(0, (users[idx].wordChainScore || 0) + wordChainPtsDelta);
+  users[idx].wordChainWords = Math.max(0, (users[idx].wordChainWords || 0) + wordChainWordsDelta);
+  users[idx].stars = (users[idx].riddleScore || 0) + (users[idx].wordChainScore || 0);
+  saveRegisteredUsers(users);
+}
+
+function refreshAuthHeaderUI() {
+  const rec = findCurrentUserRecord();
+  const nameEl = document.getElementById('header-username');
+  const statusEl = document.getElementById('auth-active-status');
+  const logoutBtn = document.getElementById('btn-logout-user');
+  const p1Input = document.getElementById('p1-name-input');
+
+  if (rec) {
+    nameEl.textContent = rec.username;
+    if (statusEl) statusEl.textContent = `${rec.username} (Đố vui: ${rec.riddleScore || 0}đ • Nối từ: ${rec.wordChainScore || 0}đ)`;
+    if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+    if (p1Input && (p1Input.value === 'Bé Yêu' || !p1Input.dataset.customEdited)) {
+      p1Input.value = rec.username;
+      syncPlayerNames();
+    }
+  } else {
+    nameEl.textContent = 'Khách';
+    if (statusEl) statusEl.textContent = 'Khách (chưa đăng nhập)';
+    if (logoutBtn) logoutBtn.style.display = 'none';
+  }
+  renderLeaderboards();
+}
+
+function openAuthModal(defaultTab = 'login') {
+  switchAuthTab(defaultTab);
+  refreshAuthHeaderUI();
+  document.getElementById('auth-modal').classList.add('open');
+}
+
+function closeAuthModal() {
+  document.getElementById('auth-modal').classList.remove('open');
+}
+
+function switchAuthTab(tab) {
+  const loginForm = document.getElementById('auth-login-form');
+  const regForm = document.getElementById('auth-register-form');
+  const tLogin = document.getElementById('tab-login-btn');
+  const tReg = document.getElementById('tab-register-btn');
+  document.getElementById('login-msg').textContent = '';
+  document.getElementById('register-msg').textContent = '';
+
+  if (tab === 'login') {
+    loginForm.style.display = 'block';
+    regForm.style.display = 'none';
+    tLogin.classList.add('active');
+    tReg.classList.remove('active');
+  } else {
+    loginForm.style.display = 'none';
+    regForm.style.display = 'block';
+    tLogin.classList.remove('active');
+    tReg.classList.add('active');
+  }
+}
+
+function handleRegisterSubmit(e) {
+  e.preventDefault();
+  const username = document.getElementById('reg-username').value.trim();
+  const pwd = document.getElementById('reg-password').value;
+  const pwd2 = document.getElementById('reg-password-confirm').value;
+  const msgEl = document.getElementById('register-msg');
+
+  if (username.length < 2) {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = 'Tên đăng ký phải có ít nhất 2 ký tự!';
+    return;
+  }
+  if (pwd.length < 4) {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = 'Mật khẩu phải có ít nhất 4 ký tự!';
+    return;
+  }
+  if (pwd !== pwd2) {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = 'Mật khẩu nhập lại chưa khớp!';
+    return;
+  }
+
+  const users = getRegisteredUsers();
+  if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = `Tên "${username}" đã được đăng ký. Vui lòng chọn tên khác!`;
+    return;
+  }
+
+  const newUser = {
+    id: 'u_' + Date.now(),
+    username,
+    passwordHash: hashPassword(pwd),
+    createdAt: new Date().toLocaleString('vi-VN'),
+    createdDateKey: new Date().toISOString().slice(0, 10),
+    riddleScore: 0,
+    riddleSolved: 0,
+    wordChainScore: 0,
+    wordChainWords: 0,
+    stars: 0
+  };
+
+  users.push(newUser);
+  saveRegisteredUsers(users);
+  localStorage.setItem(CURRENT_USER_KEY, username);
+
+  document.getElementById('auth-register-form').reset();
+  msgEl.style.color = '#059669';
+  msgEl.textContent = `🎉 Đăng ký thành công tài khoản "${username}"!`;
+  refreshAuthHeaderUI();
+  setTimeout(() => closeAuthModal(), 650);
+}
+
+function handleLoginSubmit(e) {
+  e.preventDefault();
+  const username = document.getElementById('login-username').value.trim();
+  const pwd = document.getElementById('login-password').value;
+  const msgEl = document.getElementById('login-msg');
+
+  const users = getRegisteredUsers();
+  const found = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+  if (!found || found.passwordHash !== hashPassword(pwd)) {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = 'Sai tên đăng nhập hoặc mật khẩu!';
+    return;
+  }
+
+  localStorage.setItem(CURRENT_USER_KEY, found.username);
+  document.getElementById('auth-login-form').reset();
+  msgEl.style.color = '#059669';
+  msgEl.textContent = `✅ Chào mừng "${found.username}" quay trở lại!`;
+  refreshAuthHeaderUI();
+  setTimeout(() => closeAuthModal(), 550);
+}
+
+function logoutUser() {
+  localStorage.removeItem(CURRENT_USER_KEY);
+  refreshAuthHeaderUI();
+}
+
+let adminUnlocked = false;
+
+function openAdminModal() {
+  document.getElementById('admin-modal').classList.add('open');
+  if (adminUnlocked) {
+    renderAdminDashboard();
+  }
+}
+
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('open');
+}
+
+function unlockAdminPanel() {
+  const pin = document.getElementById('admin-pin-input').value.trim();
+  const savedPin = localStorage.getItem(ADMIN_PIN_KEY) || '1234';
+  const msgEl = document.getElementById('admin-lock-msg');
+
+  if (pin === savedPin) {
+    adminUnlocked = true;
+    msgEl.textContent = '';
+    document.getElementById('admin-lock-box').style.display = 'none';
+    document.getElementById('admin-dashboard-content').style.display = 'block';
+    renderAdminDashboard();
+  } else {
+    msgEl.style.color = '#DC2626';
+    msgEl.textContent = 'Mã PIN quản trị không đúng!';
+  }
+}
+
+function changeAdminPin() {
+  const currentPin = localStorage.getItem(ADMIN_PIN_KEY) || '1234';
+  const entered = prompt('Nhập mã PIN hiện tại:');
+  if (entered === null) return;
+  if (entered !== currentPin) {
+    alert('Mã PIN hiện tại không đúng!');
+    return;
+  }
+  const nextPin = prompt('Nhập mã PIN quản trị mới (tối thiểu 4 ký tự):');
+  if (!nextPin || nextPin.trim().length < 4) {
+    alert('Mã PIN mới phải có ít nhất 4 ký tự!');
+    return;
+  }
+  localStorage.setItem(ADMIN_PIN_KEY, nextPin.trim());
+  alert('Đã cập nhật mã PIN quản trị thành công!');
+}
+
+function renderAdminDashboard() {
+  const users = getRegisteredUsers();
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayCount = users.filter(u => u.createdDateKey === todayKey).length;
+  const totalRiddlePts = users.reduce((sum, u) => sum + (u.riddleScore || 0), 0);
+  const totalChainWords = users.reduce((sum, u) => sum + (u.wordChainWords || 0), 0);
+
+  document.getElementById('admin-total-users').textContent = users.length;
+  document.getElementById('admin-today-users').textContent = todayCount;
+  document.getElementById('admin-total-riddle-pts').textContent = totalRiddlePts;
+  document.getElementById('admin-total-chain-words').textContent = totalChainWords;
+
+  const tbody = document.getElementById('admin-users-tbody');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Chưa có người dùng nào đăng ký tài khoản.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = users.map((u, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${u.username}</strong></td>
+      <td>${u.createdAt || '—'}</td>
+      <td><span class="badge badge-amber">${u.riddleScore || 0} điểm</span></td>
+      <td><span class="badge badge-blue">${u.wordChainScore || 0} điểm</span></td>
+      <td><strong>⭐ ${u.stars || 0}</strong></td>
+      <td>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="deleteRegisteredUser('${u.id}')">Xóa</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function deleteRegisteredUser(userId) {
+  if (!confirm('Xóa tài khoản người dùng này?')) return;
+  const users = getRegisteredUsers().filter(u => u.id !== userId);
+  saveRegisteredUsers(users);
+  if (findCurrentUserRecord() === null) {
+    localStorage.removeItem(CURRENT_USER_KEY);
+  }
+  refreshAuthHeaderUI();
+  renderAdminDashboard();
+}
+
+function resetAllUserScores() {
+  if (!confirm('Đặt lại toàn bộ điểm số xếp hạng của tất cả người dùng về 0?')) return;
+  const users = getRegisteredUsers().map(u => ({
+    ...u,
+    riddleScore: 0,
+    riddleSolved: 0,
+    wordChainScore: 0,
+    wordChainWords: 0,
+    stars: 0
+  }));
+  saveRegisteredUsers(users);
+  refreshAuthHeaderUI();
+  renderAdminDashboard();
+}
+
+function exportUsersJson() {
+  const users = getRegisteredUsers().map(({ passwordHash, ...safe }) => safe);
+  const blob = new Blob([JSON.stringify(users, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'registered-users-leaderboard.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderLeaderboards() {
+  const users = getRegisteredUsers();
+  const regCountEl = document.getElementById('stat-registered-users');
+  if (regCountEl) regCountEl.textContent = users.length;
+
+  const riddleBody = document.getElementById('riddle-leaderboard-body');
+  const chainBody = document.getElementById('wordchain-leaderboard-body');
+  if (!riddleBody || !chainBody) return;
+
+  if (users.length === 0) {
+    const emptyRow = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Chưa có người chơi đăng ký để xếp hạng.</td></tr>';
+    riddleBody.innerHTML = emptyRow;
+    chainBody.innerHTML = emptyRow;
+    return;
+  }
+
+  const byRiddle = [...users].sort((a, b) => (b.riddleScore || 0) - (a.riddleScore || 0) || (b.riddleSolved || 0) - (a.riddleSolved || 0));
+  riddleBody.innerHTML = byRiddle.map((u, i) => {
+    const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+    return `
+      <tr>
+        <td><span class="rank-pill ${rankClass}" style="background:${rankClass ? '' : 'var(--bg-card)'};">#${i + 1}</span></td>
+        <td><strong>${u.username}</strong></td>
+        <td><span class="badge badge-amber">⭐ ${u.riddleScore || 0}</span></td>
+        <td>${u.riddleSolved || 0} câu</td>
+      </tr>
+    `;
+  }).join('');
+
+  const byChain = [...users].sort((a, b) => (b.wordChainScore || 0) - (a.wordChainScore || 0) || (b.wordChainWords || 0) - (a.wordChainWords || 0));
+  chainBody.innerHTML = byChain.map((u, i) => {
+    const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' : ''));
+    return `
+      <tr>
+        <td><span class="rank-pill ${rankClass}" style="background:${rankClass ? '' : 'var(--bg-card)'};">#${i + 1}</span></td>
+        <td><strong>${u.username}</strong></td>
+        <td><span class="badge badge-blue">🔗 ${u.wordChainScore || 0}</span></td>
+        <td>${u.wordChainWords || 0} từ</td>
+      </tr>
+    `;
+  }).join('');
+}
+
 /* ==================== BOOTSTRAP ==================== */
 renderRiddle();
 initAlphabetAndIPA();
 initTensesAndStructures();
 initExercisesUI();
 startNewWordChain();
+refreshAuthHeaderUI();
 </script>
+
+<!-- Auth Modal (Register & Login) -->
+<div id="auth-modal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 style="font-size:1.35rem; font-weight:900;">🔐 Tài Khoản Người Chơi</h2>
+      <button class="btn btn-outline" style="padding:6px 12px;" onclick="closeAuthModal()">✖</button>
+    </div>
+
+    <div id="current-user-banner" style="background:var(--bg-soft); padding:12px 14px; border-radius:14px; border:2px solid var(--border); margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div>
+        <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Đang hoạt động:</div>
+        <div style="font-weight:900; color:var(--blue);" id="auth-active-status">Khách (chưa đăng nhập)</div>
+      </div>
+      <button id="btn-logout-user" class="btn btn-outline" style="padding:6px 12px; display:none;" onclick="logoutUser()">Đăng xuất</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tab-login-btn" class="auth-tab-btn active" onclick="switchAuthTab('login')">Đăng Nhập</button>
+      <button id="tab-register-btn" class="auth-tab-btn" onclick="switchAuthTab('register')">Đăng Ký Mới</button>
+    </div>
+
+    <form id="auth-login-form" onsubmit="handleLoginSubmit(event)">
+      <div class="form-field">
+        <label for="login-username">Tên đăng nhập</label>
+        <input type="text" id="login-username" required placeholder="Nhập tên đăng nhập..." />
+      </div>
+      <div class="form-field">
+        <label for="login-password">Mật khẩu</label>
+        <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." />
+      </div>
+      <div id="login-msg" style="font-weight:800; margin-bottom:12px; color:#DC2626;"></div>
+      <button type="submit" class="btn btn-blue" style="width:100%;">🚀 Đăng Nhập Ngay</button>
+    </form>
+
+    <form id="auth-register-form" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+      <div class="form-field">
+        <label for="reg-username">Tên đăng ký (từ 2 - 24 ký tự)</label>
+        <input type="text" id="reg-username" required minlength="2" maxlength="24" placeholder="Ví dụ: Minh Anh, bé An..." />
+      </div>
+      <div class="form-field">
+        <label for="reg-password">Mật khẩu (tối thiểu 4 ký tự)</label>
+        <input type="password" id="reg-password" required minlength="4" placeholder="Tạo mật khẩu..." />
+      </div>
+      <div class="form-field">
+        <label for="reg-password-confirm">Nhập lại mật khẩu</label>
+        <input type="password" id="reg-password-confirm" required minlength="4" placeholder="Nhập lại mật khẩu..." />
+      </div>
+      <div id="register-msg" style="font-weight:800; margin-bottom:12px; color:#DC2626;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">✨ Tạo Tài Khoản</button>
+    </form>
+  </div>
+</div>
+
+<!-- Personal Admin Control Modal -->
+<div id="admin-modal" class="modal-backdrop" onclick="if(event.target===this) closeAdminModal()">
+  <div class="modal-card wide">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+      <h2 style="font-size:1.35rem; font-weight:900;">🛡️ Trung Tâm Kiểm Soát Cá Nhân (Quản Lý Người Đăng Ký &amp; Điểm Số)</h2>
+      <button class="btn btn-outline" style="padding:6px 12px;" onclick="closeAdminModal()">✖ Đóng</button>
+    </div>
+
+    <div id="admin-lock-box" style="background:var(--bg-soft); padding:18px; border-radius:16px; border:2px solid var(--border); margin-bottom:16px;">
+      <div style="font-weight:800; margin-bottom:8px;">🔒 Nhập mã PIN quản trị cá nhân của bạn để mở khóa toàn bộ bảng kiểm soát:</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input type="password" id="admin-pin-input" placeholder="Mã PIN (mặc định: 1234)" style="max-width:220px;" />
+        <button class="btn btn-purple" onclick="unlockAdminPanel()">🔓 Mở Khóa Kiểm Soát</button>
+        <button class="btn btn-outline" onclick="changeAdminPin()">🔑 Đổi Mã PIN</button>
+        <span id="admin-lock-msg" style="font-weight:800; color:#DC2626;"></span>
+      </div>
+    </div>
+
+    <div id="admin-dashboard-content" style="display:none;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:18px;">
+        <div style="background:var(--bg-soft); padding:14px; border-radius:14px; border:2px solid var(--border);">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Tổng số người đăng ký</div>
+          <div style="font-size:1.7rem; font-weight:900; color:var(--blue);" id="admin-total-users">0</div>
+        </div>
+        <div style="background:var(--bg-soft); padding:14px; border-radius:14px; border:2px solid var(--border);">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Đăng ký hôm nay</div>
+          <div style="font-size:1.7rem; font-weight:900; color:var(--green);" id="admin-today-users">0</div>
+        </div>
+        <div style="background:var(--bg-soft); padding:14px; border-radius:14px; border:2px solid var(--border);">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Tổng điểm đố vui</div>
+          <div style="font-size:1.7rem; font-weight:900; color:var(--primary);" id="admin-total-riddle-pts">0</div>
+        </div>
+        <div style="background:var(--bg-soft); padding:14px; border-radius:14px; border:2px solid var(--border);">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Tổng từ nối thành công</div>
+          <div style="font-size:1.7rem; font-weight:900; color:var(--purple);" id="admin-total-chain-words">0</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h3 style="font-size:1.08rem; font-weight:900;">📋 Danh Sách Người Dùng Đăng Ký &amp; Xếp Hạng</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" style="padding:8px 14px;" onclick="exportUsersJson()">📥 Xuất JSON</button>
+          <button class="btn btn-primary" style="padding:8px 14px;" onclick="resetAllUserScores()">🔄 Đặt Lại Điểm Số</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tên Người Dùng</th>
+              <th>Ngày Đăng Ký</th>
+              <th>Điểm Đố Vui</th>
+              <th>Điểm Nối Từ</th>
+              <th>Tổng Sao</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
 index.html
