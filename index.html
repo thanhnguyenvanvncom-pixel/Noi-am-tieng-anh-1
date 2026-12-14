@@ -18,6 +18,7 @@
     --purple: #7B61FF;
     --blue: #3B82F6;
     --green: #10B981;
+    --red: #EF4444;
     --text-main: #1E293B;
     --text-muted: #64748B;
     --border: #E2E8F0;
@@ -39,7 +40,7 @@
     --border: #E6D8BD;
   }
 
-  *, *::before, *::after {
+  * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -153,6 +154,7 @@
     padding: 20px;
   }
 
+  /* Two Main Sections Switcher */
   .main-sections {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -193,6 +195,7 @@
     border-color: #93C5FD;
   }
 
+  /* Sub Navigation */
   .sub-nav {
     display: flex;
     flex-wrap: wrap;
@@ -299,6 +302,7 @@
     border-color: var(--secondary);
   }
 
+  /* Picture Quiz Styles */
   .quiz-layout {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -344,10 +348,6 @@
     margin-top: 16px;
   }
 
-  @media (max-width: 600px) {
-    .riddle-options { grid-template-columns: 1fr; }
-  }
-
   .option-card {
     background: var(--bg-soft);
     border: 3px solid var(--border);
@@ -381,6 +381,45 @@
     animation: shake 0.4s ease;
   }
 
+  .quiz-score-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--bg-soft);
+    border: 2px solid var(--border);
+  }
+
+  .quiz-stat-box {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+
+  .wrong-history-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #FEF2F2;
+    border: 2px solid #FECACA;
+    color: #7F1D1D;
+  }
+
+  .wrong-item-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid #FCA5A5;
+    border-radius: 10px;
+    padding: 4px 10px;
+    margin: 4px 6px 0 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
   @keyframes bouncePop {
     0% { transform: scale(1); }
     40% { transform: scale(1.08); }
@@ -394,6 +433,7 @@
     75% { transform: translateX(8px); }
   }
 
+  /* Celebration Overlay */
   #celebration-layer {
     position: fixed;
     inset: 0;
@@ -434,6 +474,7 @@
     100% { opacity: 0; transform: translateY(-420px) scale(1.4) rotate(360deg); }
   }
 
+  /* Word Chain Styles */
   .wc-grid {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
@@ -480,7 +521,6 @@
     height: 54px;
     border-radius: 50%;
     background: #fff;
-    color: #1E293B;
     font-weight: 900;
     display: flex;
     align-items: center;
@@ -520,10 +560,6 @@
     border-color: var(--primary);
     background: #FFF1F2;
     box-shadow: 0 6px 18px rgba(255, 107, 107, 0.2);
-  }
-
-  body.eye-care .player-box.turn {
-    background: #FDECEC;
   }
 
   .timer-box {
@@ -575,6 +611,7 @@
     border-left: 5px solid var(--secondary);
   }
 
+  /* IPA & Alphabet */
   .alpha-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
@@ -624,6 +661,7 @@
     transform: translateY(-2px);
   }
 
+  /* Tenses */
   .tense-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -647,6 +685,7 @@
     border-left: 4px solid var(--blue);
   }
 
+  /* Stats table */
   table {
     width: 100%;
     border-collapse: collapse;
@@ -670,33 +709,8 @@
   }
   .badge-blue { background: #DBEAFE; color: #1E40AF; }
   .badge-green { background: #D1FAE5; color: #065F46; }
+  .badge-red { background: #FEE2E2; color: #991B1B; }
   .badge-amber { background: #FEF3C7; color: #92400E; }
-
-  .q-pill {
-    padding: 4px 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text-main);
-    font-weight: 700;
-    font-size: 0.82rem;
-    cursor: pointer;
-  }
-  .q-pill.current {
-    background: var(--blue);
-    color: #fff;
-    border-color: var(--blue);
-  }
-  .q-pill.done-ok {
-    background: #10B981;
-    color: #fff;
-    border-color: #059669;
-  }
-  .q-pill.done-err {
-    background: #EF4444;
-    color: #fff;
-    border-color: #B91C1C;
-  }
 </style>
 </head>
 <body>
@@ -727,6 +741,7 @@
 </header>
 
 <div class="container">
+  <!-- 2 Main Sections -->
   <div class="main-sections">
     <button id="sec-game-btn" class="section-tab active-game" onclick="switchMainSection('game')">
       🎮 PHẦN 1: TRÒ CHƠI VUI NHỘN
@@ -736,19 +751,22 @@
     </button>
   </div>
 
+  <!-- GAME SUB-NAV -->
   <div id="nav-game" class="sub-nav">
-    <button class="sub-btn active" onclick="switchSubTab('game', 'picture-quiz', this)">🖼️ Đố Vui Hình Ảnh (20.000 Câu)</button>
+    <button class="sub-btn active" onclick="switchSubTab('game', 'picture-quiz', this)">🖼️ Đố Vui Hình Ảnh (1.000 Câu)</button>
     <button class="sub-btn" onclick="switchSubTab('game', 'word-chain', this)">🔗 Nối Từ Tiếng Anh</button>
     <button class="sub-btn" onclick="switchSubTab('game', 'stats', this)">📊 Thống Kê &amp; Dịch Nghĩa</button>
   </div>
 
+  <!-- LEARN SUB-NAV -->
   <div id="nav-learn" class="sub-nav" style="display:none;">
     <button class="sub-btn active" onclick="switchSubTab('learn', 'alphabet-ipa', this)">🔤 Bảng Chữ Cái &amp; 44 Âm IPA</button>
     <button class="sub-btn" onclick="switchSubTab('learn', 'tenses', this)">📐 12 Thì &amp; Cấu Trúc Câu</button>
     <button class="sub-btn" onclick="switchSubTab('learn', 'exercises', this)">✍️ Bài Tập Thực Hành (100 Câu / Thì)</button>
   </div>
 
-  <!-- 1. Picture Quiz -->
+  <!-- ==================== GAME SECTION ==================== -->
+  <!-- 1. Picture Quiz (20,000 Questions - 20 Themes x 1,000 Questions) -->
   <div id="panel-picture-quiz" class="panel active">
     <div class="card">
       <div class="card-title">
@@ -779,6 +797,7 @@
           </select>
           <input type="number" id="riddle-jump" min="1" max="1000" placeholder="Câu trong chủ đề (1-1000)" style="width:210px;" />
           <button class="btn btn-outline" onclick="jumpToRiddle()">Đi tới</button>
+          <button class="btn btn-outline" onclick="resetRiddleStats()">🔄 Đặt lại Đúng/Sai</button>
         </div>
       </div>
 
@@ -786,7 +805,8 @@
         <div>
           <span class="badge badge-blue" id="riddle-number-badge">Câu 1 / 1.000</span>
           <span class="badge badge-amber" id="riddle-cat-badge">Chủ đề: Động Vật</span>
-          <span class="badge badge-green">Đã giải đúng: <span id="riddle-solved-count">0</span> / <span id="riddle-total-count">20.000</span></span>
+          <span class="badge badge-green">Đúng: <span id="riddle-solved-count">0</span> / <span id="riddle-total-count">20.000</span></span>
+          <span class="badge badge-red">Sai: <span id="riddle-wrong-count">0</span></span>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-outline" onclick="prevRiddle()">⬅️ Câu trước</button>
@@ -796,7 +816,9 @@
       </div>
 
       <div class="quiz-layout">
-        <div class="picture-stage" id="riddle-svg-box"></div>
+        <div class="picture-stage" id="riddle-svg-box">
+          <!-- Dynamic SVG Illustration -->
+        </div>
         <div>
           <div style="background:var(--bg-soft); padding:18px; border-radius:18px; border:2px solid var(--border);">
             <div style="font-size:0.9rem; font-weight:800; color:var(--purple); margin-bottom:6px;">💡 CÂU ĐỐ TIẾNG ANH:</div>
@@ -812,18 +834,40 @@
           </div>
         </div>
       </div>
+
+      <!-- Tổng kết số câu đúng & sai của bé -->
+      <div class="quiz-score-summary" id="riddle-summary-box">
+        <div class="quiz-stat-box">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">✅ Số câu bé trả lời ĐÚNG</div>
+          <div style="font-size:1.7rem; font-weight:900; color:#059669;" id="summary-right-count">0</div>
+        </div>
+        <div class="quiz-stat-box">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">❌ Số câu bé trả lời SAI</div>
+          <div style="font-size:1.7rem; font-weight:900; color:#DC2626;" id="summary-wrong-count">0</div>
+        </div>
+        <div class="quiz-stat-box">
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">📈 Tổng lượt đã trả lời / Tỷ lệ đúng</div>
+          <div style="font-size:1.5rem; font-weight:900; color:var(--blue);" id="summary-accuracy-text">0 lượt (0%)</div>
+        </div>
+      </div>
+
+      <div class="wrong-history-box" id="riddle-wrong-history">
+        <div style="font-weight:800; margin-bottom:4px;">📋 Danh sách câu bé trả lời sai (bấm để ôn lại câu đó):</div>
+        <div id="riddle-wrong-list" style="font-size:0.92rem; color:#991B1B;">Chưa có câu trả lời sai nào.</div>
+      </div>
     </div>
   </div>
 
   <!-- 2. Word Chain Game -->
   <div id="panel-word-chain" class="panel">
     <div class="wc-grid">
+      <!-- Left: Spin Wheel & Settings -->
       <div class="card">
         <div class="card-title">🎡 Vòng Quay Chọn Người Nói Trước</div>
         <div class="wheel-wrap">
           <div class="wheel-pointer"></div>
           <div id="spin-wheel" class="spin-wheel">
-            <div class="wheel-label-1" id="wheel-p1-name">Bé Yêu</div>
+            <div class="wheel-label-1" id="wheel-p1-name">Người 1</div>
             <div class="wheel-label-2" id="wheel-p2-name">Robot AI</div>
             <div class="wheel-center">QUAY</div>
           </div>
@@ -859,6 +903,7 @@
         </div>
       </div>
 
+      <!-- Right: Active Gameplay -->
       <div class="card">
         <div class="card-title">
           <span>🔗 Sàn Đấu Nối Từ Tiếng Anh</span>
@@ -931,8 +976,8 @@
           <div style="font-size:1.5rem; font-weight:900; color:var(--purple);" id="stat-longest-word">—</div>
         </div>
         <div style="background:var(--bg-soft); padding:16px; border-radius:16px; border:2px solid var(--border);">
-          <div style="color:var(--text-muted); font-weight:700;">Câu đố hình ảnh đã giải</div>
-          <div style="font-size:1.8rem; font-weight:900; color:var(--green);" id="stat-riddles-done">0 / 20.000</div>
+          <div style="color:var(--text-muted); font-weight:700;">Đố vui hình ảnh (Đúng / Sai)</div>
+          <div style="font-size:1.5rem; font-weight:900; color:var(--green);" id="stat-riddles-done">0 đúng • 0 sai</div>
         </div>
       </div>
 
@@ -956,7 +1001,8 @@
     </div>
   </div>
 
-  <!-- LEARN: Alphabet & IPA -->
+  <!-- ==================== LEARN SECTION ==================== -->
+  <!-- 1. Alphabet & 44 IPA -->
   <div id="panel-alphabet-ipa" class="panel">
     <div class="card">
       <div class="card-title">🔤 Bảng Chữ Cái Tiếng Anh A – Z (Bấm để nghe phát âm)</div>
@@ -969,7 +1015,7 @@
     </div>
   </div>
 
-  <!-- LEARN: 12 Tenses & Structures -->
+  <!-- 2. 12 Tenses & Sentence Structures -->
   <div id="panel-tenses" class="panel">
     <div class="card">
       <div class="card-title">📐 12 Thì Tiếng Anh &amp; Cấu Trúc Các Loại Câu Cơ Bản</div>
@@ -982,7 +1028,7 @@
     </div>
   </div>
 
-  <!-- LEARN: Practice Exercises -->
+  <!-- 3. Practice Exercises (100 Questions per Tense = 1,200 Questions) -->
   <div id="panel-exercises" class="panel">
     <div class="card">
       <div class="card-title">
@@ -993,7 +1039,9 @@
         </div>
       </div>
 
-      <div id="ex-question-nav" style="display:flex; flex-wrap:wrap; gap:6px; max-height:115px; overflow-y:auto; padding:10px; background:var(--bg-soft); border-radius:14px; margin-bottom:18px; border:2px solid var(--border);"></div>
+      <div id="ex-question-nav" style="display:flex; flex-wrap:wrap; gap:6px; max-height:115px; overflow-y:auto; padding:10px; background:var(--bg-soft); border-radius:14px; margin-bottom:18px; border:2px solid var(--border);">
+        <!-- 100 numbered pills -->
+      </div>
 
       <div style="background:var(--bg-soft); padding:20px; border-radius:18px; border:2px solid var(--border);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1022,79 +1070,13 @@
 /* ==================== GLOBAL STATE & AUDIO ==================== */
 let soundEnabled = true;
 let totalStars = parseInt(localStorage.getItem('wc_stars') || '0', 10);
-let solvedRiddles = JSON.parse(localStorage.getItem('wc_solved_riddles') || '[]');
-let wordStats = JSON.parse(localStorage.getItem('wc_word_stats') || '[]');
-let exerciseResults = JSON.parse(localStorage.getItem('wc_ex_results') || '{}');
+document.getElementById('total-stars').textContent = totalStars;
 
-function saveProgress() {
+function addStars(amount, titleText, subText) {
+  totalStars += amount;
   localStorage.setItem('wc_stars', String(totalStars));
-  localStorage.setItem('wc_solved_riddles', JSON.stringify(solvedRiddles));
-  localStorage.setItem('wc_word_stats', JSON.stringify(wordStats));
-  localStorage.setItem('wc_ex_results', JSON.stringify(exerciseResults));
-  document.getElementById('total-stars').textContent = totalStars.toLocaleString('vi-VN');
-  document.getElementById('riddle-solved-count').textContent = solvedRiddles.length.toLocaleString('vi-VN');
-  document.getElementById('stat-riddles-done').textContent = `${solvedRiddles.length.toLocaleString('vi-VN')} / 20.000`;
-}
-
-function speakText(text, lang = 'en-US') {
-  if (!soundEnabled || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
-  utter.rate = 0.92;
-  window.speechSynthesis.speak(utter);
-}
-
-function playTone(type = 'win') {
-  if (!soundEnabled) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    if (type === 'win') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.18);
-      gain.gain.setValueAtTime(0.18, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.35);
-    } else {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(220, ctx.currentTime);
-      osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
-      gain.gain.setValueAtTime(0.14, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.28);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.28);
-    }
-  } catch (e) {}
-}
-
-function showCelebration(title = 'AWESOME! TUYỆT VỜI!', sub = '+10 SAO ⭐ Bé giỏi quá!') {
-  playTone('win');
-  const banner = document.getElementById('celebration-banner');
-  document.getElementById('cel-title').textContent = title;
-  document.getElementById('cel-sub').textContent = sub;
-  banner.classList.add('show');
-
-  const layer = document.getElementById('celebration-layer');
-  const emojis = ['⭐', '🌟', '🎉', '🎈', '🏆', '🦄', '🍭'];
-  for (let i = 0; i < 18; i++) {
-    const el = document.createElement('div');
-    el.className = 'floating-particle';
-    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    el.style.left = (10 + Math.random() * 80) + '%';
-    el.style.bottom = '10px';
-    el.style.animationDelay = (Math.random() * 0.35) + 's';
-    layer.appendChild(el);
-    setTimeout(() => el.remove(), 2200);
-  }
-
-  setTimeout(() => banner.classList.remove('show'), 1600);
+  document.getElementById('total-stars').textContent = totalStars;
+  triggerCelebration(titleText || 'AWESOME! TUYỆT VỜI!', subText || `+${amount} SAO ⭐ Bé giỏi quá!`);
 }
 
 function toggleTVMode() {
@@ -1114,941 +1096,120 @@ function toggleSound() {
   btn.classList.toggle('active', soundEnabled);
 }
 
-/* ==================== NAVIGATION ==================== */
-let currentMainSection = 'game';
-let currentGameTab = 'picture-quiz';
-let currentLearnTab = 'alphabet-ipa';
+function speakText(text, lang = 'en-US', rate = 0.92) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
 
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+        gain.gain.setValueAtTime(0.18, now + i * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.1);
+        osc.stop(now + i * 0.1 + 0.36);
+      });
+    } else if (type === 'wrong') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.linearRampToValueAtTime(130, now + 0.28);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.31);
+    } else if (type === 'tick') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(750, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+    }
+  } catch (e) {}
+}
+
+function triggerCelebration(title, sub) {
+  playTone('win');
+  const layer = document.getElementById('celebration-layer');
+  const banner = document.getElementById('celebration-banner');
+  document.getElementById('cel-title').textContent = title;
+  document.getElementById('cel-sub').textContent = sub;
+  banner.classList.add('show');
+
+  const icons = ['⭐', '🎉', '🎈', '🌟', '🏆', '✨', '🎊', '🦋'];
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-particle';
+    el.textContent = icons[i % icons.length];
+    el.style.left = Math.random() * 94 + 'vw';
+    el.style.top = (55 + Math.random() * 35) + 'vh';
+    el.style.animationDelay = (Math.random() * 0.35) + 's';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+  setTimeout(() => banner.classList.remove('show'), 1800);
+}
+
+/* ==================== NAVIGATION ==================== */
 function switchMainSection(sec) {
-  currentMainSection = sec;
   const gameBtn = document.getElementById('sec-game-btn');
   const learnBtn = document.getElementById('sec-learn-btn');
-  gameBtn.className = 'section-tab' + (sec === 'game' ? ' active-game' : '');
-  learnBtn.className = 'section-tab' + (sec === 'learn' ? ' active-learn' : '');
-
-  document.getElementById('nav-game').style.display = sec === 'game' ? 'flex' : 'none';
-  document.getElementById('nav-learn').style.display = sec === 'learn' ? 'flex' : 'none';
+  const navGame = document.getElementById('nav-game');
+  const navLearn = document.getElementById('nav-learn');
 
   if (sec === 'game') {
-    activatePanel('panel-' + currentGameTab);
+    gameBtn.className = 'section-tab active-game';
+    learnBtn.className = 'section-tab';
+    navGame.style.display = 'flex';
+    navLearn.style.display = 'none';
+    const firstGameBtn = navGame.querySelector('.sub-btn');
+    switchSubTab('game', 'picture-quiz', firstGameBtn);
   } else {
-    activatePanel('panel-' + currentLearnTab);
+    gameBtn.className = 'section-tab';
+    learnBtn.className = 'section-tab active-learn';
+    navGame.style.display = 'none';
+    navLearn.style.display = 'flex';
+    const firstLearnBtn = navLearn.querySelector('.sub-btn');
+    switchSubTab('learn', 'alphabet-ipa', firstLearnBtn);
   }
 }
 
-function switchSubTab(sec, tabId, btnEl) {
-  const nav = document.getElementById('nav-' + sec);
+function switchSubTab(section, panelId, btnEl) {
+  const nav = document.getElementById('nav-' + section);
   nav.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
-  if (sec === 'game') currentGameTab = tabId;
-  else currentLearnTab = tabId;
-  activatePanel('panel-' + tabId);
-  if (tabId === 'stats') renderStatsTable();
-}
-
-function activatePanel(panelId) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById(panelId);
-  if (target) target.classList.add('active');
+  document.getElementById('panel-' + panelId).classList.add('active');
+  if (panelId === 'stats') renderStatsTable();
 }
 
-/* ==================== DICTIONARY & IPA HELPER ==================== */
-const VN_DICT = {
+/* ==================== DICTIONARY & VIETNAMESE TRANSLATION ==================== */
+const DICT_DB = {
   apple: { ipa: '/ˈæp.əl/', vi: 'quả táo' },
-  ant: { ipa: '/ænt/', vi: 'con kiến' },
-  tiger: { ipa: '/ˈtaɪ.ɡər/', vi: 'con hổ' },
-  rabbit: { ipa: '/ˈræb.ɪt/', vi: 'con thỏ' },
-  elephant: { ipa: '/ˈel.ɪ.fənt/', vi: 'con voi' },
-  lion: { ipa: '/ˈlaɪ.ən/', vi: 'con sư tử' },
-  dog: { ipa: '/dɒɡ/', vi: 'con chó' },
-  cat: { ipa: '/kæt/', vi: 'con mèo' },
-  banana: { ipa: '/bəˈnɑː.nə/', vi: 'quả chuối' },
-  orange: { ipa: '/ˈɒr.ɪndʒ/', vi: 'quả cam / màu cam' },
-  rocket: { ipa: '/ˈrɒk.ɪt/', vi: 'tên lửa' },
-  train: { ipa: '/treɪn/', vi: 'tàu hỏa' },
-  sun: { ipa: '/sʌn/', vi: 'mặt trời' },
-  star: { ipa: '/stɑːr/', vi: 'ngôi sao' },
-  book: { ipa: '/bʊk/', vi: 'quyển sách' },
-  key: { ipa: '/kiː/', vi: 'chìa khóa' },
-  yellow: { ipa: '/ˈjel.əʊ/', vi: 'màu vàng' },
-  whale: { ipa: '/weɪl/', vi: 'cá voi' },
-  planet: { ipa: '/ˈplæn.ɪt/', vi: 'hành tinh' },
-  school: { ipa: '/skuːl/', vi: 'trường học' },
-  hat: { ipa: '/hæt/', vi: 'cái mũ' },
-  house: { ipa: '/haʊs/', vi: 'ngôi nhà' },
-  guitar: { ipa: '/ɡɪˈtɑːr/', vi: 'đàn ghi-ta' },
-  ball: { ipa: '/bɔːl/', vi: 'quả bóng' },
-  dinosaur: { ipa: '/ˈdaɪ.nə.sɔːr/', vi: 'khủng long' },
-  gift: { ipa: '/ɡɪft/', vi: 'món quà' },
-  park: { ipa: '/pɑːk/', vi: 'công viên' },
-  tree: { ipa: '/triː/', vi: 'cái cây' },
-  bird: { ipa: '/bɜːd/', vi: 'con chim' },
-  fish: { ipa: '/fɪʃ/', vi: 'con cá' },
-  moon: { ipa: '/muːn/', vi: 'mặt trăng' },
-  water: { ipa: '/ˈwɔː.tər/', vi: 'nước' },
-  happy: { ipa: '/ˈhæp.i/', vi: 'vui vẻ' },
-  play: { ipa: '/pleɪ/', vi: 'chơi đùa' },
-  read: { ipa: '/riːd/', vi: 'đọc' },
-  sing: { ipa: '/sɪŋ/', vi: 'hát' },
-  jump: { ipa: '/dʒʌmp/', vi: 'nhảy' },
-  run: { ipa: '/rʌn/', vi: 'chạy' },
-  flower: { ipa: '/ˈflaʊ.ər/', vi: 'bông hoa' },
-  cloud: { ipa: '/klaʊd/', vi: 'đám mây' }
-};
-
-function lookupWordInfo(word) {
-  const w = word.toLowerCase().trim();
-  if (VN_DICT[w]) return VN_DICT[w];
-  return {
-    ipa: `/${w.split('').join('·')}/`,
-    vi: `từ tiếng Anh "${word}" (bé bấm 🔊 để nghe đọc chuẩn)`
-  };
-}
-
-/* ==================== 1. PICTURE QUIZ (20 TOPICS x 1,000 = 20,000) ==================== */
-const RIDDLE_TOPICS = [
-  { name: '1. Động Vật Hoang Dã & Thú Cưng', emoji: '🦁', color: '#F59E0B', items: [
-    ['Tiger', 'Con hổ', '🐯'], ['Rabbit', 'Con thỏ', '🐰'], ['Elephant', 'Con voi', '🐘'],
-    ['Lion', 'Con sư tử', '🦁'], ['Panda', 'Gấu trúc', '🐼'], ['Monkey', 'Con khỉ', '🐵']
-  ]},
-  { name: '2. Trái Cây & Đồ Ăn Ngon', emoji: '🍎', color: '#EF4444', items: [
-    ['Apple', 'Quả táo', '🍎'], ['Banana', 'Quả chuối', '🍌'], ['Strawberry', 'Quả dâu tây', '🍓'],
-    ['Pizza', 'Bánh pizza', '🍕'], ['Ice cream', 'Kem lạnh', '🍦'], ['Cookie', 'Bánh quy', '🍪']
-  ]},
-  { name: '3. Phương Tiện Giao Thông', emoji: '🚀', color: '#3B82F6', items: [
-    ['Rocket', 'Tên lửa', '🚀'], ['Train', 'Tàu hỏa', '🚂'], ['Airplane', 'Máy bay', '✈️'],
-    ['Bicycle', 'Xe đạp', '🚲'], ['Bus', 'Xe buýt', '🚌'], ['Boat', 'Thuyền', '⛵']
-  ]},
-  { name: '4. Thiên Nhiên & Thời Tiết', emoji: '☀️', color: '#FBBF24', items: [
-    ['Sun', 'Mặt trời', '☀️'], ['Rainbow', 'Cầu vồng', '🌈'], ['Tree', 'Cái cây', '🌳'],
-    ['Flower', 'Bông hoa', '🌸'], ['Cloud', 'Đám mây', '☁️'], ['Mountain', 'Ngọn núi', '⛰️']
-  ]},
-  { name: '5. Đồ Vật Quen Thuộc', emoji: '🎒', color: '#8B5CF6', items: [
-    ['Backpack', 'Cặp sách', '🎒'], ['Key', 'Chìa khóa', '🔑'], ['Clock', 'Đồng hồ', '⏰'],
-    ['Umbrella', 'Cái ô / dù', '☂️'], ['Camera', 'Máy ảnh', '📷'], ['Lamp', 'Đèn bàn', '💡']
-  ]},
-  { name: '6. Màu Sắc & Hình Khối', emoji: '🎨', color: '#EC4899', items: [
-    ['Star', 'Hình ngôi sao', '⭐'], ['Heart', 'Hình trái tim', '❤️'], ['Circle', 'Hình tròn', '🔴'],
-    ['Triangle', 'Hình tam giác', '🔺'], ['Diamond', 'Hình kim cương', '💎'], ['Rainbow', 'Cầu vồng rực rỡ', '🌈']
-  ]},
-  { name: '7. Đếm Số & Toán Vui', emoji: '🔢', color: '#10B981', items: [
-    ['One', 'Số 1', '1️⃣'], ['Two', 'Số 2', '2️⃣'], ['Three', 'Số 3', '3️⃣'],
-    ['Five', 'Số 5', '5️⃣'], ['Eight', 'Số 8', '8️⃣'], ['Ten', 'Số 10', '🔟']
-  ]},
-  { name: '8. Nghề Nghiệp Mơ Ước', emoji: '👩‍⚕️', color: '#06B6D4', items: [
-    ['Doctor', 'Bác sĩ', '👩‍⚕️'], ['Teacher', 'Thầy cô giáo', '👩‍🏫'], ['Astronaut', 'Phi hành gia', '👩‍🚀'],
-    ['Chef', 'Đầu bếp', '👨‍🍳'], ['Firefighter', 'Lính cứu hỏa', '👨‍🚒'], ['Artist', 'Họa sĩ', '🧑‍🎨']
-  ]},
-  { name: '9. Cơ Thể & Cảm Xúc', emoji: '😊', color: '#F97316', items: [
-    ['Happy', 'Vui vẻ', '😄'], ['Eye', 'Đôi mắt', '👀'], ['Ear', 'Đôi tai', '👂'],
-    ['Hand', 'Bàn tay', '✋'], ['Smile', 'Nụ cười', '😁'], ['Sleepy', 'Buồn ngủ', '😴']
-  ]},
-  { name: '10. Hành Động Hằng Ngày', emoji: '⚽', color: '#14B8A6', items: [
-    ['Jump', 'Nhảy lên', '🦘'], ['Run', 'Chạy bộ', '🏃'], ['Sing', 'Ca hát', '🎤'],
-    ['Read', 'Đọc sách', '📖'], ['Paint', 'Vẽ tranh', '🖌️'], ['Dance', 'Nhảy múa', '💃']
-  ]},
-  { name: '11. Sinh Vật Đại Dương', emoji: '🐠', color: '#0284C7', items: [
-    ['Whale', 'Cá voi', '🐋'], ['Dolphin', 'Cá heo', '🐬'], ['Octopus', 'Bạch tuộc', '🐙'],
-    ['Crab', 'Con cua', '🦀'], ['Turtle', 'Rùa biển', '🐢'], ['Fish', 'Cá nhiệt đới', '🐠']
-  ]},
-  { name: '12. Vũ Trụ & Hành Tinh', emoji: '🪐', color: '#6366F1', items: [
-    ['Planet', 'Hành tinh có vành đai', '🪐'], ['Moon', 'Mặt trăng', '🌙'], ['Earth', 'Trái Đất', '🌍'],
-    ['UFO', 'Đĩa bay', '🛸'], ['Comet', 'Sao chổi', '☄️'], ['Galaxy', 'Dải ngân hà', '🌌']
-  ]},
-  { name: '13. Trường Học & Dụng Cụ Học Tập', emoji: '🏫', color: '#2563EB', items: [
-    ['Book', 'Quyển sách', '📚'], ['Pencil', 'Bút chì', '✏️'], ['Ruler', 'Thước kẻ', '📏'],
-    ['Globe', 'Quả địa cầu', '🌐'], ['School', 'Ngôi trường', '🏫'], ['Award', 'Giấy khen', '🏅']
-  ]},
-  { name: '14. Quần Áo & Phụ Kiện', emoji: '👕', color: '#D946EF', items: [
-    ['Hat', 'Chiếc mũ', '👒'], ['Crown', 'Vương miện', '👑'], ['Glasses', 'Kính mắt', '👓'],
-    ['Sneaker', 'Giày thể thao', '👟'], ['Shirt', 'Áo thun', '👕'], ['Gloves', 'Găng tay', '🧤']
-  ]},
-  { name: '15. Ngôi Nhà & Đồ Nội Thất', emoji: '🏠', color: '#EA580C', items: [
-    ['House', 'Ngôi nhà', '🏡'], ['Bed', 'Chiếc giường', '🛏️'], ['Chair', 'Chiếc ghế', '🪑'],
-    ['Door', 'Cánh cửa', '🚪'], ['Sofa', 'Ghế sofa', '🛋️'], ['Bath', 'Bồn tắm', '🛁']
-  ]},
-  { name: '16. Nhạc Cụ & Âm Nhạc', emoji: '🎻', color: '#9333EA', items: [
-    ['Guitar', 'Đàn ghi-ta', '🎸'], ['Drum', 'Cái trống', '🥁'], ['Trumpet', 'Kèn trumpet', '🎺'],
-    ['Violin', 'Đàn violin', '🎻'], ['Piano', 'Đàn piano', '🎹'], ['Music', 'Nốt nhạc vui', '🎵']
-  ]},
-  { name: '17. Thể Thao & Vận Động', emoji: '🏀', color: '#16A34A', items: [
-    ['Basketball', 'Bóng rổ', '🏀'], ['Soccer', 'Bóng đá', '⚽'], ['Tennis', 'Quần vợt', '🎾'],
-    ['Trophy', 'Cúp vô địch', '🏆'], ['Medal', 'Huy chương', '🥇'], ['Swim', 'Bơi lội', '🏊']
-  ]},
-  { name: '18. Thế Giới Khủng Long', emoji: '🦖', color: '#65A30D', items: [
-    ['T-Rex', 'Khủng long bạo chúa', '🦖'], ['Dino', 'Khủng long cổ dài', '🦕'], ['Egg', 'Trứng khủng long', '🥚'],
-    ['Volcano', 'Núi lửa', '🌋'], ['Jungle', 'Rừng rậm', '🌴'], ['Bone', 'Hóa thạch', '🦴']
-  ]},
-  { name: '19. Lễ Hội & Ngày Tết', emoji: '🎄', color: '#DC2626', items: [
-    ['Gift', 'Hộp quà', '🎁'], ['Cake', 'Bánh sinh nhật', '🎂'], ['Balloon', 'Bóng bay', '🎈'],
-    ['Fireworks', 'Pháo hoa', '🎆'], ['Lantern', 'Đèn lồng', '🏮'], ['Party', 'Tiệc vui', '🥳']
-  ]},
-  { name: '20. Địa Điểm Trong Thành Phố', emoji: '🏙️', color: '#0D9488', items: [
-    ['Castle', 'Lâu đài', '🏰'], ['Hospital', 'Bệnh viện', '🏥'], ['Park', 'Công viên', '🏞️'],
-    ['Bridge', 'Cây cầu', '🌉'], ['Tower', 'Tháp cao', '🗼'], ['City', 'Thành phố', '🏙️']
-  ]}
-];
-
-let filteredRiddleList = [];
-let currentRiddleIdx = 0;
-let currentRiddleObj = null;
-
-function buildRiddlePool(catFilter = 'all') {
-  const pool = [];
-  const topicIndices = catFilter === 'all'
-    ? RIDDLE_TOPICS.map((_, i) => i)
-    : [parseInt(catFilter, 10)];
-
-  for (const tIdx of topicIndices) {
-    const topic = RIDDLE_TOPICS[tIdx];
-    for (let num = 1; num <= 1000; num++) {
-      const base = topic.items[(num - 1) % topic.items.length];
-      const distractors = topic.items
-        .filter(x => x[0] !== base[0])
-        .sort(() => 0.5 - Math.random())
-        .slice(0, 3)
-        .map(x => x[0]);
-
-      pool.push({
-        id: `t${tIdx}_q${num}`,
-        topicIndex: tIdx,
-        topicName: topic.name,
-        topicColor: topic.color,
-        numInTopic: num,
-        answer: base[0],
-        meaningVi: base[1],
-        emoji: base[2],
-        options: [base[0], ...distractors].sort(() => 0.5 - Math.random()),
-        questionEn: `What is "${base[1]}" in English? (Clue #${num})`,
-        questionVi: `Hình vẽ dễ thương này là gì trong tiếng Anh? (${base[1]})`
-      });
-    }
-  }
-  return pool;
-}
-
-function renderCartoonSVG(riddle) {
-  const bg = riddle.topicColor;
-  return `
-    <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-          <stop offset="100%" stop-color="${bg}" stop-opacity="0.22"/>
-        </linearGradient>
-      </defs>
-      <rect x="10" y="10" width="300" height="200" rx="28" fill="url(#skyGrad)" stroke="${bg}" stroke-width="4"/>
-      <circle cx="55" cy="48" r="18" fill="#FFD166" opacity="0.8"/>
-      <circle cx="268" cy="52" r="22" fill="#4ECDC4" opacity="0.35"/>
-      <ellipse cx="160" cy="176" rx="82" ry="18" fill="${bg}" opacity="0.22"/>
-      <circle cx="160" cy="112" r="56" fill="#FFFFFF" stroke="${bg}" stroke-width="5"/>
-      <text x="160" y="132" text-anchor="middle" font-size="64">${riddle.emoji}</text>
-      <rect x="85" y="182" width="150" height="22" rx="11" fill="${bg}"/>
-      <text x="160" y="197" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">#${riddle.numInTopic} • ${riddle.answer.toUpperCase()}</text>
-    </svg>
-  `;
-}
-
-function renderRiddle() {
-  if (!filteredRiddleList.length) return;
-  if (currentRiddleIdx < 0) currentRiddleIdx = filteredRiddleList.length - 1;
-  if (currentRiddleIdx >= filteredRiddleList.length) currentRiddleIdx = 0;
-
-  const r = filteredRiddleList[currentRiddleIdx];
-  currentRiddleObj = r;
-
-  document.getElementById('riddle-number-badge').textContent = `Câu ${r.numInTopic} / 1.000`;
-  document.getElementById('riddle-cat-badge').textContent = `Chủ đề: ${r.topicName}`;
-  document.getElementById('riddle-svg-box').innerHTML = renderCartoonSVG(r);
-  document.getElementById('riddle-question-en').textContent = r.questionEn;
-  document.getElementById('riddle-question-vi').textContent = r.questionVi;
-  document.getElementById('riddle-feedback').textContent = '';
-
-  const optBox = document.getElementById('riddle-options-box');
-  optBox.innerHTML = '';
-  r.options.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.className = 'option-card';
-    btn.textContent = opt;
-    btn.onclick = () => checkRiddleAnswer(opt, btn);
-    optBox.appendChild(btn);
-  });
-}
-
-function checkRiddleAnswer(selected, btnEl) {
-  if (!currentRiddleObj) return;
-  const allBtns = document.querySelectorAll('#riddle-options-box .option-card');
-  const fb = document.getElementById('riddle-feedback');
-
-  if (selected.toLowerCase() === currentRiddleObj.answer.toLowerCase()) {
-    btnEl.classList.add('correct');
-    allBtns.forEach(b => (b.disabled = true));
-    const firstTime = !solvedRiddles.includes(currentRiddleObj.id);
-    if (firstTime) {
-      solvedRiddles.push(currentRiddleObj.id);
-      totalStars += 10;
-      saveProgress();
-    }
-    fb.style.color = '#059669';
-    fb.textContent = `🎉 Chính xác! "${currentRiddleObj.answer}" (${currentRiddleObj.meaningVi}) ${firstTime ? '+10 ⭐' : ''}`;
-    speakText(currentRiddleObj.answer);
-    showCelebration('SUPER! ĐÚNG RỒI!', `${currentRiddleObj.answer} — ${currentRiddleObj.meaningVi}`);
-  } else {
-    btnEl.classList.add('wrong');
-    playTone('err');
-    fb.style.color = '#DC2626';
-    fb.textContent = '😅 Chưa đúng rồi, bé thử chọn lại hoặc bấm 🎤 nói nhé!';
-  }
-}
-
-function filterRiddles() {
-  const val = document.getElementById('riddle-cat-filter').value;
-  filteredRiddleList = buildRiddlePool(val);
-  currentRiddleIdx = 0;
-  renderRiddle();
-}
-
-function jumpToRiddle() {
-  const num = parseInt(document.getElementById('riddle-jump').value, 10);
-  if (!num || num < 1) return;
-  const targetIdx = filteredRiddleList.findIndex(item => item.numInTopic === num);
-  if (targetIdx !== -1) {
-    currentRiddleIdx = targetIdx;
-    renderRiddle();
-  } else {
-    currentRiddleIdx = Math.min(num - 1, filteredRiddleList.length - 1);
-    renderRiddle();
-  }
-}
-
-function prevRiddle() {
-  currentRiddleIdx--;
-  renderRiddle();
-}
-
-function nextRiddle() {
-  currentRiddleIdx++;
-  renderRiddle();
-}
-
-function speakCurrentRiddle() {
-  if (!currentRiddleObj) return;
-  speakText(`${currentRiddleObj.questionEn} ${currentRiddleObj.answer}`);
-}
-
-function startRiddleVoice() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const fb = document.getElementById('riddle-feedback');
-  if (!SpeechRec) {
-    fb.style.color = '#DC2626';
-    fb.textContent = 'Trình duyệt chưa hỗ trợ nhận diện giọng nói, bé hãy bấm chọn đáp án nhé!';
-    return;
-  }
-  const rec = new SpeechRec();
-  rec.lang = 'en-US';
-  fb.style.color = '#7B61FF';
-  fb.textContent = '🎤 Đang nghe bé trả lời...';
-  rec.onresult = (e) => {
-    const spoken = e.results[0][0].transcript.trim();
-    fb.textContent = `Bé vừa nói: "${spoken}"`;
-    const matchBtn = Array.from(document.querySelectorAll('#riddle-options-box .option-card'))
-      .find(b => b.textContent.toLowerCase() === spoken.toLowerCase());
-    if (matchBtn) {
-      checkRiddleAnswer(matchBtn.textContent, matchBtn);
-    } else if (spoken.toLowerCase().includes(currentRiddleObj.answer.toLowerCase())) {
-      const correctBtn = Array.from(document.querySelectorAll('#riddle-options-box .option-card'))
-        .find(b => b.textContent.toLowerCase() === currentRiddleObj.answer.toLowerCase());
-      if (correctBtn) checkRiddleAnswer(correctBtn.textContent, correctBtn);
-    } else {
-      playTone('err');
-      fb.style.color = '#DC2626';
-      fb.textContent = `Bé nói "${spoken}" — Đáp án đúng là "${currentRiddleObj.answer}". Thử lại nhé!`;
-    }
-  };
-  rec.onerror = () => {
-    fb.style.color = '#DC2626';
-    fb.textContent = 'Không nghe rõ giọng nói, bé thử lại nhé!';
-  };
-  rec.start();
-}
-
-/* ==================== 2. WORD CHAIN GAME ==================== */
-const AI_WORDS = {
-  easy: ['ant', 'bat', 'cat', 'dog', 'egg', 'fox', 'hat', 'ice', 'jam', 'key', 'map', 'net', 'owl', 'pen', 'rat', 'sun', 'toy', 'van', 'yak', 'zoo'],
-  medium: ['apple', 'banana', 'camera', 'dolphin', 'elephant', 'flower', 'guitar', 'house', 'island', 'jungle', 'kitten', 'lemon', 'monkey', 'orange', 'panda', 'rocket', 'school', 'tiger', 'umbrella', 'whale'],
-  hard: ['astronaut', 'butterfly', 'chameleon', 'dinosaur', 'environment', 'fireworks', 'helicopter', 'imagination', 'kaleidoscope', 'lighthouse', 'mountain', 'notebook', 'octopus', 'pineapple', 'question', 'rainbow', 'strawberry', 'telescope', 'universe', 'watermelon']
-};
-
-let wcActiveTurn = 1; // 1 or 2
-let wcRequiredLetter = '';
-let wcUsedWords = new Set();
-let wcMistakes = { 1: 0, 2: 0 };
-let wcScores = { 1: 0, 2: 0 };
-let wcTimeLeft = 180; // 3 minutes = 180 seconds
-let wcTimerInterval = null;
-let wcWheelAngle = 0;
-
-function syncPlayerNames() {
-  const p1 = document.getElementById('p1-name-input').value.trim() || 'Người 1';
-  const p2 = document.getElementById('p2-name-input').value.trim() || 'Người 2';
-  document.getElementById('p1-display-name').textContent = p1;
-  document.getElementById('p2-display-name').textContent = p2;
-  document.getElementById('wheel-p1-name').textContent = p1;
-  document.getElementById('wheel-p2-name').textContent = p2;
-}
-
-function updateWCMode() {
-  const mode = document.getElementById('wc-mode').value;
-  document.getElementById('ai-level-wrap').style.display = mode === 'ai' ? 'block' : 'none';
-  const p2Input = document.getElementById('p2-name-input');
-  if (mode === 'ai' && (p2Input.value === 'Người chơi 2' || p2Input.value === 'Bé Hai')) {
-    p2Input.value = 'Robot AI';
-  } else if (mode === 'pvp' && p2Input.value === 'Robot AI') {
-    p2Input.value = 'Người chơi 2';
-  }
-  syncPlayerNames();
-}
-
-function spinFirstPlayer() {
-  const winner = Math.random() < 0.5 ? 1 : 2;
-  const extraSpin = 720 + (winner === 1 ? 45 : 225) + Math.floor(Math.random() * 50);
-  wcWheelAngle += extraSpin;
-  const wheel = document.getElementById('spin-wheel');
-  wheel.style.transform = `rotate(${wcWheelAngle}deg)`;
-
-  const pName = winner === 1
-    ? document.getElementById('p1-display-name').textContent
-    : document.getElementById('p2-display-name').textContent;
-
-  setTimeout(() => {
-    wcActiveTurn = winner;
-    updateTurnUI();
-    document.getElementById('spin-result-text').textContent = `🎉 "${pName}" được chọn đi trước!`;
-    speakText(`${pName} goes first!`);
-    if (winner === 2 && document.getElementById('wc-mode').value === 'ai') {
-      setTimeout(triggerAITurn, 900);
-    }
-  }, 3250);
-}
-
-function updateTurnUI() {
-  document.getElementById('p1-card').classList.toggle('turn', wcActiveTurn === 1);
-  document.getElementById('p2-card').classList.toggle('turn', wcActiveTurn === 2);
-
-  const h1 = '❤️'.repeat(Math.max(0, 3 - wcMistakes[1])) + '🖤'.repeat(Math.min(3, wcMistakes[1]));
-  const h2 = '❤️'.repeat(Math.max(0, 3 - wcMistakes[2])) + '🖤'.repeat(Math.min(3, wcMistakes[2]));
-  document.getElementById('p1-hearts').textContent = h1;
-  document.getElementById('p2-hearts').textContent = h2;
-
-  document.getElementById('p1-score').textContent = wcScores[1];
-  document.getElementById('p2-score').textContent = wcScores[2];
-
-  document.getElementById('wc-required-letter').textContent = wcRequiredLetter ? wcRequiredLetter.toUpperCase() : 'BẤT KỲ';
-}
-
-function resetTurnTimer() {
-  clearInterval(wcTimerInterval);
-  wcTimeLeft = 180;
-  renderTimerText();
-  wcTimerInterval = setInterval(() => {
-    wcTimeLeft--;
-    renderTimerText();
-    if (wcTimeLeft <= 0) {
-      clearInterval(wcTimerInterval);
-      handleMistake(wcActiveTurn, 'Hết giờ 3 phút!');
-    }
-  }, 1000);
-}
-
-function renderTimerText() {
-  const m = String(Math.floor(wcTimeLeft / 60)).padStart(2, '0');
-  const s = String(wcTimeLeft % 60).padStart(2, '0');
-  document.getElementById('wc-timer').textContent = `${m}:${s}`;
-}
-
-function startNewWordChain() {
-  syncPlayerNames();
-  wcUsedWords = new Set();
-  wcMistakes = { 1: 0, 2: 0 };
-  wcScores = { 1: 0, 2: 0 };
-  wcRequiredLetter = '';
-  wcActiveTurn = 1;
-  document.getElementById('wc-history-list').innerHTML = '';
-  document.getElementById('wc-status-msg').style.color = 'var(--blue)';
-  document.getElementById('wc-status-msg').textContent = 'Ván mới bắt đầu! Hãy nhập hoặc nói từ tiếng Anh đầu tiên.';
-  updateTurnUI();
-  resetTurnTimer();
-}
-
-function handleMistake(playerNum, reason) {
-  playTone('err');
-  wcMistakes[playerNum]++;
-  const pName = playerNum === 1
-    ? document.getElementById('p1-display-name').textContent
-    : document.getElementById('p2-display-name').textContent;
-
-  const statusEl = document.getElementById('wc-status-msg');
-  statusEl.style.color = '#DC2626';
-
-  if (wcMistakes[playerNum] >= 3) {
-    clearInterval(wcTimerInterval);
-    updateTurnUI();
-    const winnerName = playerNum === 1
-      ? document.getElementById('p2-display-name').textContent
-      : document.getElementById('p1-display-name').textContent;
-    statusEl.textContent = `🏁 ${pName} đã mắc 3 lỗi (${reason}) và bị loại! ${winnerName} chiến thắng!`;
-    showCelebration('GAME OVER! KẾT THÚC VÁN', `${winnerName} giành chiến thắng!`);
-    return;
-  }
-
-  statusEl.textContent = `⚠️ ${pName} mắc lỗi (${reason}) — còn ${3 - wcMistakes[playerNum]} mạng!`;
-  wcActiveTurn = playerNum === 1 ? 2 : 1;
-  updateTurnUI();
-  resetTurnTimer();
-
-  if (wcActiveTurn === 2 && document.getElementById('wc-mode').value === 'ai') {
-    setTimeout(triggerAITurn, 900);
-  }
-}
-
-function acceptWord(playerNum, rawWord) {
-  const word = rawWord.toLowerCase().replace(/[^a-z-]/g, '').trim();
-  if (!word || word.length < 2) {
-    handleMistake(playerNum, 'Từ quá ngắn hoặc không hợp lệ');
-    return;
-  }
-  if (wcUsedWords.has(word)) {
-    handleMistake(playerNum, `Từ "${word}" đã được dùng`);
-    return;
-  }
-  if (wcRequiredLetter && word[0] !== wcRequiredLetter) {
-    handleMistake(playerNum, `Phải bắt đầu bằng chữ "${wcRequiredLetter.toUpperCase()}"`);
-    return;
-  }
-
-  wcUsedWords.add(word);
-  wcScores[playerNum]++;
-  totalStars += 5;
-
-  const info = lookupWordInfo(word);
-  const pName = playerNum === 1
-    ? document.getElementById('p1-display-name').textContent
-    : document.getElementById('p2-display-name').textContent;
-
-  wordStats.unshift({
-    playerSlot: playerNum,
-    playerName: pName,
-    word: word,
-    ipa: info.ipa,
-    vi: info.vi
-  });
-  saveProgress();
-
-  const lastChar = word.replace(/[^a-z]/g, '').slice(-1);
-  wcRequiredLetter = lastChar || '';
-
-  const hist = document.getElementById('wc-history-list');
-  if (hist.querySelector('div[style*="padding:20px"]')) hist.innerHTML = '';
-  const item = document.createElement('div');
-  item.className = 'chain-item';
-  item.innerHTML = `
-    <div>
-      <strong>${pName}</strong>: <span style="font-size:1.15rem; color:var(--primary); font-weight:900;">${word}</span>
-      <span style="color:var(--text-muted); font-size:0.88rem;">${info.ipa} — ${info.vi}</span>
-    </div>
-    <span class="badge badge-blue">Tiếp: ${wcRequiredLetter.toUpperCase()}</span>
-  `;
-  hist.prepend(item);
-
-  playTone('win');
-  speakText(word);
-
-  const statusEl = document.getElementById('wc-status-msg');
-  statusEl.style.color = '#059669';
-  statusEl.textContent = `✅ "${word}" hợp lệ (+5 ⭐)! Lượt tiếp theo bắt đầu bằng chữ "${wcRequiredLetter.toUpperCase()}".`;
-
-  wcActiveTurn = playerNum === 1 ? 2 : 1;
-  updateTurnUI();
-  resetTurnTimer();
-
-  if (wcActiveTurn === 2 && document.getElementById('wc-mode').value === 'ai') {
-    setTimeout(triggerAITurn, 1000);
-  }
-}
-
-function submitWordChain() {
-  const input = document.getElementById('wc-word-input');
-  const val = input.value.trim();
-  input.value = '';
-  if (!val) return;
-  acceptWord(wcActiveTurn, val);
-}
-
-function triggerAITurn() {
-  if (wcActiveTurn !== 2 || document.getElementById('wc-mode').value !== 'ai') return;
-  const level = document.getElementById('wc-ai-level').value;
-  const bank = AI_WORDS[level] || AI_WORDS.medium;
-
-  const candidates = bank.filter(w => {
-    const lw = w.toLowerCase();
-    if (wcUsedWords.has(lw)) return false;
-    if (wcRequiredLetter && lw[0] !== wcRequiredLetter) return false;
-    return true;
-  });
-
-  if (candidates.length > 0) {
-    const pick = candidates[Math.floor(Math.random() * candidates.length)];
-    acceptWord(2, pick);
-  } else {
-    handleMistake(2, 'Robot hết từ phù hợp');
-  }
-}
-
-function startWordChainVoice() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const statusEl = document.getElementById('wc-status-msg');
-  if (!SpeechRec) {
-    statusEl.style.color = '#DC2626';
-    statusEl.textContent = 'Trình duyệt chưa hỗ trợ Mic, hãy gõ từ vào ô bên cạnh nhé!';
-    return;
-  }
-  const rec = new SpeechRec();
-  rec.lang = 'en-US';
-  statusEl.style.color = '#7B61FF';
-  statusEl.textContent = '🎤 Đang nghe từ tiếng Anh của bạn...';
-  rec.onresult = (e) => {
-    const spoken = e.results[0][0].transcript.trim().split(/\s+/)[0];
-    document.getElementById('wc-word-input').value = spoken;
-    acceptWord(wcActiveTurn, spoken);
-  };
-  rec.onerror = () => {
-    statusEl.style.color = '#DC2626';
-    statusEl.textContent = 'Không nhận diện được giọng nói, thử lại nhé!';
-  };
-  rec.start();
-}
-
-/* ==================== 3. VOCABULARY STATS ==================== */
-function renderStatsTable() {
-  const filterVal = document.getElementById('stats-player-filter').value;
-  const rows = filterVal === 'all'
-    ? wordStats
-    : wordStats.filter(item => String(item.playerSlot) === filterVal);
-
-  document.getElementById('stat-total-words').textContent = wordStats.length.toLocaleString('vi-VN');
-  let longest = '—';
-  if (wordStats.length) {
-    longest = wordStats.reduce((a, b) => (b.word.length > a.length ? b.word : a), '');
-  }
-  document.getElementById('stat-longest-word').textContent = longest;
-
-  const tbody = document.getElementById('stats-table-body');
-  if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Chưa có dữ liệu từ vựng phù hợp.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = rows.map((r, idx) => `
-    <tr>
-      <td>${idx + 1}</td>
-      <td><strong>${r.playerName}</strong></td>
-      <td style="font-weight:800; color:var(--primary);">${r.word}</td>
-      <td><code>${r.ipa}</code></td>
-      <td>${r.vi}</td>
-      <td><button class="btn btn-outline" style="padding:6px 10px;" onclick="speakText('${r.word.replace(/'/g, "\\'")}')">🔊</button></td>
-    </tr>
-  `).join('');
-}
-
-function clearWordStats() {
-  wordStats = [];
-  saveProgress();
-  renderStatsTable();
-}
-
-/* ==================== 4. ALPHABET & 44 IPA ==================== */
-const ALPHABET = [
-  ['A', '/eɪ/', 'Apple'], ['B', '/biː/', 'Ball'], ['C', '/siː/', 'Cat'], ['D', '/diː/', 'Dog'],
-  ['E', '/iː/', 'Elephant'], ['F', '/ef/', 'Fish'], ['G', '/dʒiː/', 'Goat'], ['H', '/eɪtʃ/', 'Hat'],
-  ['I', '/aɪ/', 'Ice'], ['J', '/dʒeɪ/', 'Jump'], ['K', '/keɪ/', 'Key'], ['L', '/el/', 'Lion'],
-  ['M', '/em/', 'Moon'], ['N', '/en/', 'Nest'], ['O', '/əʊ/', 'Orange'], ['P', '/piː/', 'Panda'],
-  ['Q', '/kjuː/', 'Queen'], ['R', '/ɑːr/', 'Rabbit'], ['S', '/es/', 'Sun'], ['T', '/tiː/', 'Tiger'],
-  ['U', '/juː/', 'Umbrella'], ['V', '/viː/', 'Violin'], ['W', '/ˈdʌb.əl.juː/', 'Whale'],
-  ['X', '/eks/', 'Xylophone'], ['Y', '/waɪ/', 'Yo-yo'], ['Z', '/zed/', 'Zebra']
-];
-
-const IPA_44 = [
-  ['/iː/', 'see'], ['/ɪ/', 'sit'], ['/ʊ/', 'book'], ['/uː/', 'moon'],
-  ['/e/', 'bed'], ['/ə/', 'ago'], ['/ɜː/', 'bird'], ['/ɔː/', 'door'],
-  ['/æ/', 'cat'], ['/ʌ/', 'cup'], ['/ɑː/', 'car'], ['/ɒ/', 'hot'],
-  ['/ɪə/', 'ear'], ['/eɪ/', 'day'], ['/ʊə/', 'tour'], ['/ɔɪ/', 'boy'],
-  ['/əʊ/', 'go'], ['/eə/', 'hair'], ['/aɪ/', 'fly'], ['/aʊ/', 'cow'],
-  ['/p/', 'pen'], ['/b/', 'bag'], ['/t/', 'tea'], ['/d/', 'day'],
-  ['/tʃ/', 'chair'], ['/dʒ/', 'jump'], ['/k/', 'key'], ['/ɡ/', 'go'],
-  ['/f/', 'fish'], ['/v/', 'van'], ['/θ/', 'think'], ['/ð/', 'this'],
-  ['/s/', 'sun'], ['/z/', 'zoo'], ['/ʃ/', 'shoe'], ['/ʒ/', 'vision'],
-  ['/m/', 'man'], ['/n/', 'no'], ['/ŋ/', 'sing'], ['/h/', 'hat'],
-  ['/l/', 'leg'], ['/r/', 'red'], ['/w/', 'wet'], ['/j/', 'yes']
-];
-
-function renderAlphabetAndIPA() {
-  const alphaGrid = document.getElementById('alphabet-grid');
-  alphaGrid.innerHTML = ALPHABET.map(([ch, ph, ex]) => `
-    <div class="alpha-card" onclick="speakText('${ch}. ${ex}')">
-      <div class="alpha-big">${ch}</div>
-      <div style="font-size:0.85rem; color:var(--text-muted);">${ph}</div>
-      <div style="font-weight:700; margin-top:4px;">${ex}</div>
-    </div>
-  `).join('');
-
-  const ipaGrid = document.getElementById('ipa-grid');
-  ipaGrid.innerHTML = IPA_44.map(([sym, ex]) => `
-    <div class="ipa-card" onclick="speakText('${ex}')">
-      <div style="font-size:1.35rem; font-weight:900; color:var(--purple);">${sym}</div>
-      <div style="font-weight:700; margin-top:4px;">VD: "${ex}" 🔊</div>
-    </div>
-  `).join('');
-}
-
-/* ==================== 5. 12 TENSES & STRUCTURES ==================== */
-const TENSES_12 = [
-  { name: '1. Present Simple (Hiện tại đơn)', pos: 'S + V(s/es)', neg: "S + do/does + not + V", q: 'Do/Does + S + V?', ex: 'She plays piano every day.' },
-  { name: '2. Present Continuous (Hiện tại tiếp diễn)', pos: 'S + am/is/are + V-ing', neg: 'S + am/is/are + not + V-ing', q: 'Am/Is/Are + S + V-ing?', ex: 'They are reading books now.' },
-  { name: '3. Present Perfect (Hiện tại hoàn thành)', pos: 'S + have/has + V3/ed', neg: 'S + have/has + not + V3/ed', q: 'Have/Has + S + V3/ed?', ex: 'I have finished my homework.' },
-  { name: '4. Present Perfect Continuous (HTHT tiếp diễn)', pos: 'S + have/has + been + V-ing', neg: 'S + have/has + not + been + V-ing', q: 'Have/Has + S + been + V-ing?', ex: 'He has been studying for two hours.' },
-  { name: '5. Past Simple (Quá khứ đơn)', pos: 'S + V2/ed', neg: "S + did + not + V", q: 'Did + S + V?', ex: 'We visited the zoo yesterday.' },
-  { name: '6. Past Continuous (Quá khứ tiếp diễn)', pos: 'S + was/were + V-ing', neg: 'S + was/were + not + V-ing', q: 'Was/Were + S + V-ing?', ex: 'She was painting at 5 PM.' },
-  { name: '7. Past Perfect (Quá khứ hoàn thành)', pos: 'S + had + V3/ed', neg: 'S + had + not + V3/ed', q: 'Had + S + V3/ed?', ex: 'They had left before it rained.' },
-  { name: '8. Past Perfect Continuous (QKHT tiếp diễn)', pos: 'S + had + been + V-ing', neg: 'S + had + not + been + V-ing', q: 'Had + S + been + V-ing?', ex: 'I had been waiting for an hour.' },
-  { name: '9. Future Simple (Tương lai đơn)', pos: 'S + will + V', neg: "S + will + not + V", q: 'Will + S + V?', ex: 'I will help you tomorrow.' },
-  { name: '10. Future Continuous (Tương lai tiếp diễn)', pos: 'S + will + be + V-ing', neg: 'S + will + not + be + V-ing', q: 'Will + S + be + V-ing?', ex: 'We will be flying at 9 AM tomorrow.' },
-  { name: '11. Future Perfect (Tương lai hoàn thành)', pos: 'S + will + have + V3/ed', neg: 'S + will + not + have + V3/ed', q: 'Will + S + have + V3/ed?', ex: 'She will have graduated by June.' },
-  { name: '12. Future Perfect Continuous (TLHT tiếp diễn)', pos: 'S + will + have + been + V-ing', neg: 'S + will + not + have + been + V-ing', q: 'Will + S + have + been + V-ing?', ex: 'By 2027, he will have been teaching for 5 years.' }
-];
-
-const SENTENCE_STRUCTURES = [
-  { title: 'Câu Khẳng Định (Affirmative)', formula: 'S + V + O', ex: 'Cats like fish.' },
-  { title: 'Câu Phủ Định (Negative)', formula: 'S + aux + not + V', ex: 'He does not eat spicy food.' },
-  { title: 'Câu Nghi Vấn Yes/No', formula: 'Aux + S + V ...?', ex: 'Can you ride a bike?' },
-  { title: 'Câu Hỏi Wh-Question', formula: 'Wh-word + Aux + S + V ...?', ex: 'Where do you live?' },
-  { title: 'Câu Mệnh Lệnh (Imperative)', formula: '(Don’t) + V_inf + ...', ex: 'Please open the window!' },
-  { title: 'Câu Cảm Thán (Exclamation)', formula: 'What + (a/an) + adj + N!', ex: 'What a cute puppy!' }
-];
-
-function renderTensesAndStructures() {
-  document.getElementById('tenses-grid').innerHTML = TENSES_12.map(t => `
-    <div class="tense-card">
-      <h4 style="color:var(--blue); margin-bottom:8px;">${t.name}</h4>
-      <div class="formula-pill"><strong>(+)</strong> ${t.pos}</div>
-      <div class="formula-pill"><strong>(-)</strong> ${t.neg}</div>
-      <div class="formula-pill"><strong>(?)</strong> ${t.q}</div>
-      <p style="margin-top:8px; font-weight:700; cursor:pointer;" onclick="speakText('${t.ex.replace(/'/g, "\\'")}')">
-        🔊 VD: "${t.ex}"
-      </p>
-    </div>
-  `).join('');
-
-  document.getElementById('structures-grid').innerHTML = SENTENCE_STRUCTURES.map(s => `
-    <div class="tense-card">
-      <h4 style="color:var(--purple); margin-bottom:8px;">${s.title}</h4>
-      <div class="formula-pill">${s.formula}</div>
-      <p style="margin-top:8px; font-weight:700; cursor:pointer;" onclick="speakText('${s.ex.replace(/'/g, "\\'")}')">
-        🔊 VD: "${s.ex}"
-      </p>
-    </div>
-  `).join('');
-}
-
-/* ==================== 6. PRACTICE EXERCISES (12 x 100 = 1,200) ==================== */
-let currentTenseIdx = 0;
-let currentExIdx = 0; // 0..99
-
-function initExercisesUI() {
-  const sel = document.getElementById('ex-tense-select');
-  sel.innerHTML = TENSES_12.map((t, i) => `<option value="${i}">${t.name}</option>`).join('');
-  selectExerciseTense();
-}
-
-function getExerciseItem(tIdx, qIdx) {
-  const tense = TENSES_12[tIdx];
-  const types = ['Khẳng định (+)', 'Phủ định (-)', 'Nghi vấn (?)', 'Thực hành ngữ cảnh'];
-  const qType = types[qIdx % types.length];
-
-  const subjects = [
-    { s: 'I', v3: 'play', v3s: 'play', ved: 'played', ving: 'playing', aux: 'do', be: 'am', was: 'was', have: 'have' },
-    { s: 'She', v3: 'read', v3s: 'reads', ved: 'read', ving: 'reading', aux: 'does', be: 'is', was: 'was', have: 'has' },
-    { s: 'They', v3: 'visit', v3s: 'visit', ved: 'visited', ving: 'visiting', aux: 'do', be: 'are', was: 'were', have: 'have' },
-    { s: 'Tom', v3: 'draw', v3s: 'draws', ved: 'drew', ving: 'drawing', aux: 'does', be: 'is', was: 'was', have: 'has' }
-  ];
-  const sub = subjects[qIdx % subjects.length];
-  const objs = ['new books', 'the park', 'cute pictures', 'English songs'];
-  const obj = objs[(qIdx + tIdx) % objs.length];
-
-  let correct = '';
-  let distractors = [];
-  let prompt = '';
-  let fullSentence = '';
-
-  switch (tIdx) {
-    case 0: // Present Simple
-      correct = (sub.s === 'I' || sub.s === 'They') ? sub.v3 : sub.v3s;
-      distractors = [sub.v3, sub.v3s, sub.ving, sub.ved].filter(x => x !== correct).slice(0, 3);
-      prompt = `${sub.s} ______ ${obj} every day. (Câu #${qIdx + 1})`;
-      fullSentence = `${sub.s} ${correct} ${obj} every day.`;
-      break;
-    case 1: // Present Continuous
-      correct = `${sub.be} ${sub.ving}`;
-      distractors = [`${sub.be} ${sub.v3}`, `${sub.was} ${sub.ving}`, sub.v3s];
-      prompt = `Look! ${sub.s} ______ ${obj} right now. (Câu #${qIdx + 1})`;
-      fullSentence = `Look! ${sub.s} ${correct} ${obj} right now.`;
-      break;
-    case 2: // Present Perfect
-      correct = `${sub.have} ${sub.ved}`;
-      distractors = [`${sub.be} ${sub.ving}`, sub.ved, `had ${sub.ved}`];
-      prompt = `${sub.s} ______ ${obj} already. (Câu #${qIdx + 1})`;
-      fullSentence = `${sub.s} ${correct} ${obj} already.`;
-      break;
-    case 4: // Past Simple
-      correct = sub.ved;
-      distractors = [sub.v3s, sub.ving, `will ${sub.v3}`];
-      prompt = `${sub.s} ______ ${obj} yesterday. (Câu #${qIdx + 1})`;
-      fullSentence = `${sub.s} ${correct} ${obj} yesterday.`;
-      break;
-    case 8: // Future Simple
-      correct = `will ${sub.v3}`;
-      distractors = [sub.ved, `${sub.be} ${sub.ving}`, sub.v3s];
-      prompt = `${sub.s} ______ ${obj} tomorrow. (Câu #${qIdx + 1})`;
-      fullSentence = `${sub.s} ${correct} ${obj} tomorrow.`;
-      break;
-    default:
-      correct = `will ${sub.v3}`;
-      distractors = [sub.ved, `${sub.be} ${sub.ving}`, sub.v3s];
-      prompt = `[${tense.name}] ${sub.s} ______ ${obj}. (Câu #${qIdx + 1})`;
-      fullSentence = `${sub.s} ${correct} ${obj}.`;
-      break;
-  }
-
-  const options = Array.from(new Set([correct, ...distractors])).slice(0, 4).sort(() => 0.5 - Math.random());
-  return {
-    id: `${tIdx}_${qIdx}`,
-    qType,
-    prompt,
-    hint: `Thì: ${tense.name} — Công thức tham khảo: ${tense.pos}`,
-    answer: correct,
-    options,
-    fullSentence
-  };
-}
-
-function selectExerciseTense() {
-  currentTenseIdx = parseInt(document.getElementById('ex-tense-select').value, 10) || 0;
-  currentExIdx = 0;
-  renderExerciseNav();
-  renderExerciseQuestion();
-}
-
-function renderExerciseNav() {
-  const nav = document.getElementById('ex-question-nav');
-  let okCount = 0;
-  const pills = [];
-  for (let i = 0; i < 100; i++) {
-    const key = `${currentTenseIdx}_${i}`;
-    const res = exerciseResults[key];
-    let cls = 'q-pill';
-    if (i === currentExIdx) cls += ' current';
-    else if (res === true) cls += ' done-ok';
-    else if (res === false) cls += ' done-err';
-    if (res === true) okCount++;
-    pills.push(`<button class="${cls}" onclick="jumpExercise(${i})">${i + 1}</button>`);
-  }
-  nav.innerHTML = pills.join('');
-  document.getElementById('ex-correct-count').textContent = okCount;
-}
-
-function jumpExercise(idx) {
-  currentExIdx = idx;
-  renderExerciseNav();
-  renderExerciseQuestion();
-}
-
-function renderExerciseQuestion() {
-  const item = getExerciseItem(currentTenseIdx, currentExIdx);
-  document.getElementById('ex-q-badge').textContent = `Câu ${currentExIdx + 1} / 100`;
-  document.getElementById('ex-q-type').textContent = `Dạng: ${item.qType}`;
-  document.getElementById('ex-q-text').textContent = item.prompt;
-  document.getElementById('ex-q-hint').textContent = item.hint;
-  document.getElementById('ex-explanation-box').style.display = 'none';
-
-  const box = document.getElementById('ex-options-box');
-  box.innerHTML = '';
-  item.options.forEach(opt => {
-    const btn = document.createElement('button');
-    btn.className = 'option-card';
-    btn.textContent = opt;
-    btn.onclick = () => checkExerciseAnswer(item, opt, btn);
-    box.appendChild(btn);
-  });
-}
-
-function checkExerciseAnswer(item, selected, btnEl) {
-  const expBox = document.getElementById('ex-explanation-box');
-  expBox.style.display = 'block';
-  if (selected === item.answer) {
-    btnEl.classList.add('correct');
-    if (exerciseResults[item.id] !== true) {
-      totalStars += 2;
-    }
-    exerciseResults[item.id] = true;
-    saveProgress();
-    renderExerciseNav();
-    playTone('win');
-    expBox.style.background = '#ECFDF5';
-    expBox.style.borderColor = '#10B981';
-    expBox.style.color = '#065F46';
-    expBox.textContent = `✅ Chính xác! Câu hoàn chỉnh: "${item.fullSentence}"`;
-    speakText(item.fullSentence);
-  } else {
-    btnEl.classList.add('wrong');
-    if (exerciseResults[item.id] !== true) {
-      exerciseResults[item.id] = false;
-      saveProgress();
-      renderExerciseNav();
-    }
-    playTone('err');
-    expBox.style.background = '#FEF2F2';
-    expBox.style.borderColor = '#EF4444';
-    expBox.style.color = '#991B1B';
-    expBox.textContent = `❌ Chưa đúng! Đáp án đúng là "${item.answer}" — "${item.fullSentence}"`;
-  }
-}
-
-function prevExercise() {
-  currentExIdx = (currentExIdx - 1 + 100) % 100;
-  renderExerciseNav();
-  renderExerciseQuestion();
-}
-
-function nextExercise() {
-  currentExIdx = (currentExIdx + 1) % 100;
-  renderExerciseNav();
-  renderExerciseQuestion();
-}
-
-function speakExerciseSentence() {
-  const item = getExerciseItem(currentTenseIdx, currentExIdx);
-  speakText(item.fullSentence);
-}
-
-/* ==================== INIT ==================== */
-(function initApp() {
-  saveProgress();
-  filteredRiddleList = buildRiddlePool('all');
-  renderRiddle();
-  renderAlphabetAndIPA();
-  renderTensesAndStructures();
-  initExercisesUI();
-  resetTurnTimer();
-})();
-</script>
-</body>
-</html>
+  ant
