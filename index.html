@@ -1608,6 +1608,8 @@ function buildCartoonSVG(shape, color, id) {
 }
 
 function renderRiddle() {
+  clearTimeout(riddleAutoNextTimer);
+  riddleLocked = false;
   const r = filteredRiddles[currentRiddlePos];
   if (!r) return;
   document.getElementById('riddle-number-badge').textContent = `Câu #${r.id} / 1000`;
@@ -1629,15 +1631,20 @@ function renderRiddle() {
   });
 }
 
+let riddleAutoNextTimer = null;
+let riddleLocked = false;
+
 function checkRiddleAnswer(selected, btnEl) {
+  if (riddleLocked) return;
   const r = filteredRiddles[currentRiddlePos];
   const isCorrect = selected.toLowerCase() === r.word.toLowerCase();
   const fb = document.getElementById('riddle-feedback');
 
   if (isCorrect) {
+    riddleLocked = true;
     if (btnEl) btnEl.classList.add('correct');
     fb.style.color = '#059669';
-    fb.textContent = `🎉 Chính xác! "${r.word}" (${r.vi})`;
+    fb.textContent = `🎉 Chính xác! "${r.word}" (${r.vi}) — Đang chuyển sang câu tiếp theo...`;
     speakText(`Great job! ${r.word}!`);
     if (!solvedRiddles.has(r.id)) {
       solvedRiddles.add(r.id);
@@ -1647,6 +1654,11 @@ function checkRiddleAnswer(selected, btnEl) {
     } else {
       triggerCelebration('CHÍNH XÁC! 🎉', `${r.word} — ${r.vi}`);
     }
+    clearTimeout(riddleAutoNextTimer);
+    riddleAutoNextTimer = setTimeout(() => {
+      riddleLocked = false;
+      nextRiddle();
+    }, 2000);
   } else {
     if (btnEl) btnEl.classList.add('wrong');
     playTone('wrong');
